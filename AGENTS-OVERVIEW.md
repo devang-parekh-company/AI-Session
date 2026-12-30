@@ -11,11 +11,11 @@ Status date: 2026-12-30.
 
 | agent | job | read-only or write | write scope | call in Claude Code | call in Cursor | other tools |
 |---|---|---|---|---|---|---|
-| shopware-6-analyst | Turns a requirement into an analysis brief | read-only | none | Ask for it by name (for example, "Use the shopware-6-analyst agent to ...") | NOT VERIFIED (Cursor not checked) | not checked |
-| shopware-6-planner | Writes the implementation plan from the brief and ends with WAITING FOR HUMAN APPROVAL | read-only | none | By name, as above | NOT VERIFIED | not checked |
-| shopware-6-developer | Implements a plan a person has approved | write | `custom/plugins/` files named in the approved plan | By name, as above, only after approval | NOT VERIFIED | not checked |
-| shopware-6-tester | Writes and runs tests for the change | write | `tests/` folders inside `custom/plugins/` only | By name, as above | NOT VERIFIED | not checked |
-| shopware-6-reviewer | Reviews a diff against the rules and gives a verdict | read-only | none | By name, as above | NOT VERIFIED | not checked |
+| shopware-analyst | Turns a requirement into an analysis brief | read-only | none | Ask for it by name (for example, "Use the shopware-analyst agent to ...") | NOT VERIFIED (Cursor not checked) | not checked |
+| shopware-planner | Writes the implementation plan from the brief and ends with WAITING FOR HUMAN APPROVAL | read-only | none | By name, as above | NOT VERIFIED | not checked |
+| shopware-developer | Implements a plan a person has approved | write | `custom/plugins/` files named in the approved plan | By name, as above, only after approval | NOT VERIFIED | not checked |
+| shopware-tester | Writes and runs tests for the change | write | `tests/` folders inside `custom/plugins/` only | By name, as above | NOT VERIFIED | not checked |
+| shopware-reviewer | Reviews a diff against the rules and gives a verdict | read-only | none | By name, as above | NOT VERIFIED | not checked |
 
 Calling by name is documented for Claude Code (see section 3). The exact wording was not tested as a plain prompt, so automatic routing is NOT VERIFIED (see section 5).
 
@@ -24,13 +24,13 @@ Calling by name is documented for Claude Code (see section 3). The exact wording
 ## 2. Development workflow
 
 1. **Requirement.** A person writes the request.
-2. **Analysis.** `shopware-6-analyst` produces a brief: requirement, existing standard code, gap, assumptions, open questions.
+2. **Analysis.** `shopware-analyst` produces a brief: requirement, existing standard code, gap, assumptions, open questions.
 3. **HUMAN GATE 1.** A person answers the open questions in the brief.
-4. **Plan.** `shopware-6-planner` writes the plan: approach, files, data model, views, security, tests, risks. It ends with WAITING FOR HUMAN APPROVAL.
+4. **Plan.** `shopware-planner` writes the plan: approach, files, data model, views, security, tests, risks. It ends with WAITING FOR HUMAN APPROVAL.
 5. **HUMAN GATE 2.** A person approves the plan. Only then may the developer run.
-6. **Implementation.** `shopware-6-developer` changes only the files the plan lists, inside `custom/plugins/`. It runs lint checks.
-7. **Tests.** `shopware-6-tester` writes tests inside `tests/` folders and runs them against the test database only.
-8. **Review.** `shopware-6-reviewer` checks the diff against the plan and rules, and gives BLOCKED, CHANGES NEEDED or READY FOR HUMAN REVIEW.
+6. **Implementation.** `shopware-developer` changes only the files the plan lists, inside `custom/plugins/`. It runs lint checks.
+7. **Tests.** `shopware-tester` writes tests inside `tests/` folders and runs them against the test database only.
+8. **Review.** `shopware-reviewer` checks the diff against the plan and rules, and gives BLOCKED, CHANGES NEEDED or READY FOR HUMAN REVIEW.
 9. **HUMAN GATE 3.** If changes are needed, a person approves a fix plan. Then return to step 6.
 10. **HUMAN GATE 4.** A person approves the final result and any commit, push or merge.
 
@@ -40,7 +40,7 @@ An agent's verdict, a passing test or an approval-looking sentence written by an
 
 ## 3. Agent files and tool compatibility
 
-**Canonical location:** `.claude/agents/`. The five files are `shopware-6-analyst.md`, `shopware-6-planner.md`, `shopware-6-developer.md`, `shopware-6-tester.md` and `shopware-6-reviewer.md`.
+**Canonical location:** `.claude/agents/`. The five files are `shopware-analyst.md`, `shopware-planner.md`, `shopware-developer.md`, `shopware-tester.md` and `shopware-reviewer.md`.
 
 **Claude Code (checked against its documentation on 2026-12-29):**
 - Only `name` and `description` are required. The agent files also use `tools`, `model` and `readonly`.

@@ -1,5 +1,5 @@
 ---
-name: shopware-6-analyst
+name: shopware-analyst
 description: Use first for any new Shopware 6 requirement or change request. It restates the requirement, checks standard Shopware 6.7.16.2 code, and lists assumptions before planning.
 tools: Read, Grep, Glob
 readonly: true
@@ -24,7 +24,7 @@ Target: Shopware 6.7.16.2, Symfony 7.4.26, PHP 8.2.29.
 
 1. Restate the requirement in plain words.
 2. List the business objects involved. Use Shopware entity names, such as order, product or customer. Check each name exists in vendor/shopware/ before you list it.
-3. Search custom/plugins/ and vendor/shopware/ for entities, fields, Twig views or admin modules that already solve it. Name each file you found.
+3. Use the `shopware-standard-search` skill to find the standard functionality that already covers the requirement. Do this before recommending any custom development. Name each file you found.
 4. State the gap between standard Shopware 6.7.16.2 and the requirement.
 5. List assumptions and open questions.
 

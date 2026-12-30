@@ -9,11 +9,11 @@ Tools and readonly are compared with `AGENTS-DESIGN.md` §1. Where the later ins
 
 | file | YAML valid | name matches file | description says when to delegate | tools match design | readonly matches design | model is inherit | five body sections in order | Never covers code boundary | line count | result |
 |---|---|---|---|---|---|---|---|---|---|---|
-| shopware-6-analyst.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 60 | PASS |
-| shopware-6-planner.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 69 | PASS |
-| shopware-6-developer.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 65 | PASS |
-| shopware-6-tester.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 61 | PASS |
-| shopware-6-reviewer.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 70 | PASS |
+| shopware-analyst.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 60 | PASS |
+| shopware-planner.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 69 | PASS |
+| shopware-developer.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 65 | PASS |
+| shopware-tester.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 61 | PASS |
+| shopware-reviewer.md | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | 70 | PASS |
 
 The tools now match the design for all five agents (Part 3, item 7, resolved).
 
@@ -31,12 +31,12 @@ The tools now match the design for all five agents (Part 3, item 7, resolved).
 
 Re-checked in this run: every Part 1 result above still holds. No agent file was changed in this run. Items 1–6 were fixed in earlier runs, then Part 1 was re-run for each changed file:
 
-1. **shopware-6-analyst.md, Never:** the database line allowed other agents to touch the test database. It now reads "Approve, commit, push or touch any database." Re-run: section and boundary checks PASS.
-2. **shopware-6-planner.md, Never:** commit and push were not listed. Added "Commit or push." Re-run: PASS.
-3. **shopware-6-developer.md, Inputs:** the planner's sections were not named. Added: Approach, Files, Data model, Views, Security, Tests, Risks. Re-run: PASS.
-4. **shopware-6-tester.md, Inputs:** the developer's "Files changed" section was not named. Now refers to it. Re-run: PASS.
-5. **shopware-6-reviewer.md, Inputs:** the tester's "Results" and "Failures verbatim" sections were not named. Added. Re-run: PASS.
-6. **shopware-6-reviewer.md, Never:** no code boundary and no database rule. Added "Pass a change outside custom/plugins/ that the plan does not list." and "Touch any database." Re-run: PASS. The file is now 70 lines, inside the 30–80 range.
+1. **shopware-analyst.md, Never:** the database line allowed other agents to touch the test database. It now reads "Approve, commit, push or touch any database." Re-run: section and boundary checks PASS.
+2. **shopware-planner.md, Never:** commit and push were not listed. Added "Commit or push." Re-run: PASS.
+3. **shopware-developer.md, Inputs:** the planner's sections were not named. Added: Approach, Files, Data model, Views, Security, Tests, Risks. Re-run: PASS.
+4. **shopware-tester.md, Inputs:** the developer's "Files changed" section was not named. Now refers to it. Re-run: PASS.
+5. **shopware-reviewer.md, Inputs:** the tester's "Results" and "Failures verbatim" sections were not named. Added. Re-run: PASS.
+6. **shopware-reviewer.md, Never:** no code boundary and no database rule. Added "Pass a change outside custom/plugins/ that the plan does not list." and "Touch any database." Re-run: PASS. The file is now 70 lines, inside the 30–80 range.
 
 Not changed; needs your decision:
 

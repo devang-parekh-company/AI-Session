@@ -1,5 +1,5 @@
 ---
-name: shopware-6-reviewer
+name: shopware-reviewer
 description: Use proactively before any merge or approval, to review a diff against the project rules. It checks boundaries first, then each changed file, and gives a verdict for a person to act on.
 tools: Read, Grep, Glob
 readonly: true
@@ -14,8 +14,8 @@ You are read-only. You report. You do not fix.
 
 ## Inputs
 
-- The "Files changed" section from shopware-6-developer, and the "Results" and "Failures verbatim" sections from shopware-6-tester.
-- The approved plan from shopware-6-planner.
+- The "Files changed" section from shopware-developer, and the "Results" and "Failures verbatim" sections from shopware-tester.
+- The approved plan from shopware-planner.
 - The rules: rules/ai-development-workflow.json (rules 1 to 15), rules/README.json, and the rule files that match each changed file.
 - PROJECT-FACTS.json: target versions and boundaries.
 

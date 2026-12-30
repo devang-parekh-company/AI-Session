@@ -336,7 +336,7 @@
   "environmentAndSetup": {
     "php": {
       "currentVersion": "8.2.x",
-      "supportedByShopware": "8.2–8.5",
+      "supportedByShopware": "8.2-8.5",
       "rule": "Write code compatible with PHP 8.2 unless the runtime is upgraded.",
       "requiredExtensions": ["ctype", "curl", "dom", "fileinfo", "filter", "gd", "intl", "json", "libxml", "mbstring", "openssl", "pdo", "pdo_mysql", "session", "simplexml", "sodium", "xml", "xmlreader", "zip", "zlib"],
       "requiredExtensionsStatus": "All present on host",
