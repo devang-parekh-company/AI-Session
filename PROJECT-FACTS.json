@@ -4,7 +4,7 @@
     "description": "Single source of truth for this project's technical overview, architecture, stack, standards and development boundaries. Every developer and AI coding assistant must read this file before starting any task.",
     "sourceDocument": "/var/www/html/sw67162/PROJECT-FACTS.json",
     "projectRoot": "/var/www/html/sw67162",
-    "lastAnalysed": "2026-12-15",
+    "lastAnalysed": "2026-12-30",
     "analysisMethod": "Read-only inspection of files, composer.lock, bin/console and the database",
     "statusLegend": {
       "detected": "Verified at runtime or in lock file",
@@ -38,10 +38,10 @@
       "note": "No README, business documentation or project-specific code exists. The installation looks like a clean / vanilla Shopware 6.7.16.2 instance, most likely a base for plugin development, testing, or a future shop build."
     },
     "currentStatus": {
-      "customPlugins": { "path": "custom/plugins/", "status": "Not Found", "detail": "Directory empty" },
+      "customPlugins": { "path": "custom/plugins/", "status": "Detected", "detail": "5 plugin folders: StaticSalePlugin (custom, 0.1.0), SwagExtensionStore, SwagPayPal, SwagPlatformDemoData, ZeobvGetNotified (third-party or Shopware plugins). Install state in installedPlugins." },
       "staticPlugins": { "path": "custom/static-plugins/", "status": "Not Found", "detail": "Directory empty" },
       "apps": { "path": "custom/apps/", "status": "Not Found", "detail": "0 apps in DB table app" },
-      "installedPlugins": { "source": "bin/console plugin:list", "total": 0, "installed": 0, "active": 0 },
+      "installedPlugins": { "source": "bin/console plugin:list", "total": 5, "installed": 3, "active": 3, "upgradeable": 0, "detail": "Installed and active: StaticSalePlugin, SwagExtensionStore, SwagPlatformDemoData. Present but not installed: SwagPayPal, ZeobvGetNotified." },
       "customAppCodeInSrc": { "status": "Not Found", "detail": "Only src/Controller/.gitignore" },
       "products": 0,
       "customers": 0,
@@ -201,7 +201,7 @@
       ]
     },
     "customizationApproach": {
-      "currentState": "No customizations exist. The project is a vanilla production template.",
+      "currentState": "The Storefront theme has no child theme. Plugin folders exist in custom/plugins/ (see currentStatus.customPlugins); read a plugin's code before relying on it.",
       "intendedMechanism": "Custom code is delivered as Composer path packages (from composer.json repositories)",
       "composerPathRepositories": [
         { "path": "custom/plugins/*", "symlink": true },
@@ -213,8 +213,8 @@
       "srcNamespace": "Project-level Symfony code may live in src/ under namespace App\\ (autowired/autoconfigured per config/services.yaml; attribute routes from src/Controller/). Prefer plugins over src/ for shop functionality."
     },
     "customPluginsAndApps": {
-      "status": "Not Found",
-      "detail": "No custom plugin, app, entity definition, repository, subscriber, decorator, migration, controller, template or admin module exists in the project."
+      "status": "Partly detected",
+      "detail": "StaticSalePlugin (composer static-sale-plugin/static-sale-plugin) is a custom plugin in custom/plugins/. Its code was not inspected for this record, so its entities, subscribers, decorators, migrations, controllers, templates and admin modules are unknown. No custom app exists in custom/apps/."
     },
     "storefront": {
       "themes": "Default Storefront theme only (active on 'shop 1')",
@@ -236,7 +236,7 @@
     "dalEventsMessaging": {
       "entities": "Only core entities/definitions exist",
       "active": ["Core DAL", "Event system", "Messenger", "29 core scheduled tasks"],
-      "custom": "No custom message handlers, scheduled tasks or subscribers"
+      "custom": "Not inspected for custom/plugins/StaticSalePlugin; check its code for message handlers, scheduled tasks or subscribers"
     },
     "mcpEndpoint": {
       "configFiles": ["config/packages/mcp.yaml", "config/routes/mcp.yaml"],
@@ -259,7 +259,7 @@
       { "path": "config/packages/", "purpose": "Package config", "contents": ["http_discovery.yaml", "lock.yaml", "mcp.yaml"] },
       { "path": "config/jwt/", "purpose": "JWT keys", "contents": [], "note": "empty" },
       { "path": "custom/apps/", "purpose": "Shopware apps", "note": "empty" },
-      { "path": "custom/plugins/", "purpose": "Custom/3rd-party plugins (Composer path repo)", "note": "empty" },
+      { "path": "custom/plugins/", "purpose": "Custom/3rd-party plugins (Composer path repo)", "note": "5 plugin folders (see currentStatus.customPlugins)" },
       { "path": "custom/static-plugins/", "purpose": "Static plugins (Composer path repo)", "note": "empty" },
       { "path": "files/", "purpose": "Private filesystem (documents, etc.)" },
       { "path": "public/", "purpose": "Web root", "contents": ["index.php", "bundles/", "theme/", "media/", "sitemap/", "maintenance.html"] },
@@ -324,7 +324,7 @@
       "assets": ["scssphp/scssphp 1.12.0", "pentatrion/vite-bundle 8.2.4"],
       "misc": ["ezyang/htmlpurifier", "jms/serializer", "ramsey/uuid", "cocur/slugify", "zircote/swagger-php", "mcp/sdk"]
     },
-    "shopwarePlugins": { "status": "Not Found", "detail": "None installed (Store or custom)" },
+    "shopwarePlugins": { "status": "Detected", "detail": "3 installed and active: SwagExtensionStore 7.0.2 (Shopware Store), SwagPlatformDemoData 2.1.0 (demo data), StaticSalePlugin 0.1.0 (custom). Present, not installed: SwagPayPal 10.10.1, ZeobvGetNotified 2.4.9. Source: bin/console plugin:list." },
     "externalApisAndIntegrations": { "status": "Not Configured", "detail": "0 integrations, 0 apps, no payment/shipping/ERP plugins" },
     "frontendDependencies": {
       "location": "vendor/shopware/{administration,storefront}/Resources/app/*/package.json",
@@ -511,7 +511,7 @@
     "Never reveal or reuse secret values from environment/config files.",
     "Ask for clarification when requirements conflict with documented restrictions.",
     "Avoid unnecessary refactoring or unrelated modifications.",
-    "Remember that the project currently has no custom code — do not reference plugins, services or entities that do not exist."
+    "Plugins exist in custom/plugins/ (see currentStatus.customPlugins). Read a plugin's code before referencing its services or entities, and do not reference any that you have not confirmed."
   ],
 
   "knownGapsRisksAndUnverifiedItems": [
@@ -530,6 +530,19 @@
     { "item": "BLUE_GREEN_DEPLOYMENT", "status": "Warning", "detail": "Differs between .env (0) and .env.local (1, effective)" },
     { "item": "Test tooling (PHPUnit, PHPStan, ECS)", "status": "Not Found", "detail": "Not installed (0 dev packages)" }
   ],
+
+  "testEnvironment": {
+    "status": "Test database decided (sw_6_7_16_2, live); no test command or PHPUnit yet",
+    "testDatabase": {
+      "name": "sw_6_7_16_2",
+      "status": "Approved by the user 2026-12-30 for testing, without a backup. This is the live shop database.",
+      "detail": "Decision by the user: tests run against sw_6_7_16_2. Each test install runs system:install with --drop-database, which drops and rebuilds this database, so the live shop data is lost on every run. The default TestBootstrapper (vendor/shopware/core/TestBootstrapper.php, getDatabaseUrl) appends '_test' by default, so the test kernel must be configured to resolve to sw_6_7_16_2 before any run."
+    },
+    "testCommand": {
+      "status": "Not Found",
+      "detail": "PHPUnit is not installed (no phpunit in vendor/bin, 0 dev packages). No test command is recorded."
+    }
+  },
 
   "documentMaintenance": {
     "updateTriggers": [

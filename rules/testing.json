@@ -11,7 +11,7 @@
       "title": "Current state [Project]",
       "source": "Project",
       "content": [
-        "No test tooling or tests exist (no PHPUnit, no `phpunit.xml`, no test directories). Tests become runnable after PHPUnit is installed (see code-quality.json) and a test database exists. Shopware's test bootstrapper appends `_test` to the database name from `DATABASE_URL`, so integration tests use a separate database (`sw_6_7_16_2_test`) and never touch shop data."
+        "No test tooling or tests exist (no PHPUnit, no `phpunit.xml`, no test directories). Tests become runnable after PHPUnit is installed (see code-quality.json) and a test database exists. Shopware's test bootstrapper appends `_test` to the database name from `DATABASE_URL`, so the test kernel must be configured to the database named in PROJECT-FACTS.json (testEnvironment)."
       ]
     },
     "mandatoryRules": {
