@@ -29,7 +29,7 @@ This project has no Community or Enterprise paths. Its code lives in custom/plug
    - vendor/, var/, public/bundles/, public/theme/, public/media/, public/sitemap/
    - .env*, config/, compose*.yaml, .htaccess, composer.lock
    - Any path outside custom/plugins/ that the plan does not list
-3. Check each changed file against the rules that apply to it. Use rules 1 to 9 of rules/ai-development-workflow.json first.
+3. Check each changed file against the rules that apply to it. Use rules 1 to 9 of rules/ai-development-workflow.json first. For security (ACL privileges, route scopes, customer ownership), use the `shopware-access-rights` skill. It is read-only. Cite its findings with the rule number.
 4. Record each finding with a severity, the file and line, and the rule number:
    - BLOCK: a rule is broken and the change must not go forward.
    - FIX: a rule is broken, but the change can be fixed and re-reviewed.

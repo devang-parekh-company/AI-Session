@@ -51,25 +51,28 @@ Admin API route (rule 10). The route is protected by an `_acl` privilege:
 #[Route(
     path: '/api/vendor-custom-badge',
     name: 'api.vendor-custom-badge.list',
-    defaults: ['_acl' => ['vendor_custom_badge:read']],
+    defaults: [
+        PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [ApiRouteScope::ID],
+        PlatformRequest::ATTRIBUTE_ACL => ['vendor_custom_badge:read'],
+    ],
     methods: ['GET']
 )]
 ```
 
-UNCERTAIN: confirm the exact `_acl` syntax and the `_routeScope` value in an existing Shopware route under `vendor/shopware/core/`.
+Verified in `vendor/shopware/core/`: `PlatformRequest::ATTRIBUTE_ACL` is `_acl` (`PlatformRequest.php:85`). Admin API routes use `PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [ApiRouteScope::ID]` (`Framework/Routing/ApiRouteScope.php`, value `api`), for example `Framework/Api/Controller/CacheController.php:24`.
 
 Store API route for a logged-in customer (rules 9 and 11). The route requires login. The customer comes from the context, not from the request, and results are filtered by the customer's ID:
 
 ```php
 $customer = $context->getCustomer();
 if ($customer === null) {
-    throw new CustomerNotLoggedInException(); // UNCERTAIN: confirm the exception class in vendor/shopware/
+    throw new CustomerNotLoggedInException(); // Shopware\Core\Checkout\Cart\Exception\CustomerNotLoggedInException (class verified)
 }
 
 $criteria->addFilter(new EqualsFilter('customerId', $customer->getId()));
 ```
 
-UNCERTAIN: confirm the `PlatformRequest::ATTRIBUTE_LOGIN_REQUIRED` usage and the exception class in `vendor/shopware/`.
+Verified in `vendor/shopware/core/`: `PlatformRequest::ATTRIBUTE_LOGIN_REQUIRED` (`PlatformRequest.php:93`) is set as a route default in Store API routes, for example `Checkout/Customer/SalesChannel/LoadWishlistRoute.php:62`. The Store API context is `SalesChannelContext`, and its `getCustomer()` exists (`System/SalesChannel/SalesChannelContext.php:132`).
 
 Never take the customer ID from the request body, the query string or a route parameter (rule 3 of `security.json`).
 

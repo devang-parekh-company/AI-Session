@@ -26,7 +26,7 @@ custom/plugins/{{PluginName}}/
     "version": "0.1.0",
     "license": "proprietary",
     "require": {
-        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "php": "~8.2.0",
         "shopware/core": "~6.7.0"
     },
     "extra": {
@@ -44,7 +44,7 @@ custom/plugins/{{PluginName}}/
 ```
 
 Notes:
-- The PHP range comes from `supportedByShopware` in `PROJECT-FACTS.json`. Update it if that value changes.
+- PHP is pinned to `~8.2.0`. AGENTS.md says never target PHP above 8.2, so do not widen this range without a person's approval.
 - `{{Vendor}}` is the approved vendor prefix. `PROJECT-FACTS.json` recommends a vendor prefix. If none has been approved, stop and ask (UNCERTAIN).
 
 ## Base plugin class: src/{{PluginName}}.php

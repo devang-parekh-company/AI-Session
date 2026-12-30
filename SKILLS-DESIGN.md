@@ -22,7 +22,7 @@ The request asks for rules 00 to 09. This project has no rules numbered 00 to 09
 
 Topic files: `rules/storefront-development.json` (Twig, SCSS, JS), `rules/security.json` (ACL, routes, input), `rules/testing.json` (tests), `rules/shopware-development.json` (plugin structure).
 
-`{CUSTOM_ADDONS_PATH}` = `custom/plugins/` (from `PROJECT-FACTS.json`).
+`{CUSTOM_PLUGINS_PATH}` = `custom/plugins/` (from `PROJECT-FACTS.json`).
 
 ---
 
@@ -30,11 +30,11 @@ Topic files: `rules/storefront-development.json` (Twig, SCSS, JS), `rules/securi
 
 | name | procedure in one line | auto or manual only | used by which agent | inputs | output | supporting files | writes where |
 |---|---|---|---|---|---|---|---|
-| shopware-standard-search | Finds the standard Shopware 6.7.16.2 code, entities, events and Twig blocks that already solve part of a requirement, and checks each one exists in `vendor/shopware/`. | auto | shopware-analyst | Requirement text; `PROJECT-FACTS.json`; `rules/shopware-development.json` | Standard-found list: path, symbol, what it does, verified yes/no | `references/search-paths.md` (where to look per topic) | nowhere (read-only) |
-| shopware-plugin-scaffold | Creates the plugin skeleton (composer.json, plugin class, services config, empty views folder) for an approved plugin name. | **manual only** (a person types it; the agent never loads it) | shopware-developer (only after plan approval) | Approved plugin name and vendor prefix; approved plan reference | List of created skeleton files | `templates/composer.json.tmpl`, `templates/Plugin.php.tmpl`, `templates/services.php.tmpl` | `{CUSTOM_ADDONS_PATH}<VendorName>/` only, or nowhere |
-| shopware-access-rights | Lists the ACL privileges, route scopes and input checks a new route, entity or admin module needs, based on the existing ones in the project. | auto | shopware-planner (security section); shopware-reviewer (security check) | Planned routes, entities and views; `rules/security.json` | Security table: privilege or scope, why, existing example path | `references/acl-patterns.md` | nowhere (read-only) |
-| shopware-view-extend | Chooses the Twig block to extend, writes the `sw_extends` override with `{{ parent() }}` where possible, and checks the block name exists in core. | auto | shopware-developer (Twig and storefront work) | Target page or element; approved plan; `rules/storefront-development.json` | Override plan: source template, block name (verified), override file path, `parent()` use | `references/block-map.md` (common PDP and listing blocks) | nowhere (guidance; the developer writes the file inside `{CUSTOM_ADDONS_PATH}`) |
-| shopware-test-writer | Writes Shopware test cases for an approved change (unit, storefront or DAL) and lists the exact commands, without running them unless the plan allows. | auto | shopware-tester | Approved plan; changed files; `rules/testing.json` | Test files and a test matrix (scenario, expected result, command) | `templates/storefront-test.php.tmpl`, `templates/dal-test.php.tmpl` | `{CUSTOM_ADDONS_PATH}<VendorName>/tests/` only |
+| shopware-standard-search | Finds the standard Shopware 6.7.16.2 code, entities, events and Twig blocks that already solve part of a requirement, and checks each one exists in `vendor/shopware/`. | auto | shopware-analyst | Requirement text; `PROJECT-FACTS.json`; `rules/shopware-development.json` | Standard-found list: path, symbol, what it does, verified yes/no | none (the steps are self-contained) | nowhere (read-only) |
+| shopware-plugin-scaffold | Creates the plugin skeleton (composer.json, plugin class, services config, empty views folder) for an approved plugin name. | **manual only** (a person types it; the agent never loads it) | shopware-developer (only after plan approval) | Approved plugin name and vendor prefix; approved plan reference | List of created skeleton files | `reference.md` (templates for composer.json, plugin class, services.xml, README) | `{CUSTOM_PLUGINS_PATH}<VendorName>/` only, or nowhere |
+| shopware-access-rights | Lists the ACL privileges, route scopes and input checks a new route, entity or admin module needs, based on the existing ones in the project. | auto | shopware-planner (security section); shopware-developer (security implementation); shopware-reviewer (security check) | Planned routes, entities and views; `rules/security.json` | Security table: privilege or scope, why, existing example path | `reference.md` (naming, role mapping, API examples, test checklist) | nowhere (read-only) |
+| shopware-view-extend | Chooses the Twig block to extend, writes the `sw_extends` override with `{{ parent() }}` where possible, and checks the block name exists in core. | auto | shopware-developer (Twig and storefront work) | Target page or element; approved plan; `rules/storefront-development.json` | Override plan: source template, block name (verified), override file path, `parent()` use | none (the steps name the block to verify in `vendor/shopware/`) | nowhere (guidance; the developer writes the file inside `{CUSTOM_PLUGINS_PATH}`) |
+| shopware-test-writer | Writes Shopware test cases for an approved change (unit, storefront or DAL) and lists the exact commands, without running them unless the plan allows. | auto | shopware-tester | Approved plan; changed files; `rules/testing.json` | Test files and a test matrix (scenario, expected result, command) | none | `{CUSTOM_PLUGINS_PATH}<VendorName>/tests/` only |
 
 ---
 
@@ -49,6 +49,7 @@ Agents are in `.claude/agents/`. Steps follow the workflow in `AGENTS-DESIGN.md`
 | 4. Human approval | (human) | none | No skill can approve a plan |
 | 5. Implement — plugin skeleton | shopware-developer | shopware-plugin-scaffold (manual only) | Creates the approved plugin skeleton; only when a person invokes it |
 | 5. Implement — Twig and storefront | shopware-developer | shopware-view-extend | Picks the correct block and `sw_extends` pattern, so core files are never edited |
+| 5. Implement — security | shopware-developer | shopware-access-rights | Implements the approved ACL, route-scope and ownership rules; the skill adds no write permission |
 | 6. Test | shopware-tester | shopware-test-writer | Writes tests to the approved test folder and lists the commands |
 | 7–8. Review and report | shopware-reviewer | shopware-access-rights (read) | Checks the diff's security settings against the verified patterns |
 

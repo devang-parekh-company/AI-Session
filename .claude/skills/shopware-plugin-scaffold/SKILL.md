@@ -34,7 +34,7 @@ disable-model-invocation: true
    - `"type": "shopware-platform-plugin"`;
    - PSR-4 autoloading and the plugin namespace;
    - the correct `shopware-plugin-class`;
-   - `shopware/core` and PHP versions from `PROJECT-FACTS.json`;
+   - `shopware/core` from `PROJECT-FACTS.json`, and PHP `~8.2.0` only (AGENTS.md: never target PHP above 8.2);
    - no dependencies beyond these.
 6. Validate the result: run `composer validate --strict --working-dir=custom/plugins/<PluginName>`, and check that the namespace matches the autoload entry and the class file.
 7. List every created file and folder.
