@@ -1,0 +1,32 @@
+{% block zeobv_prelaunch_waitlist_notification_html %}
+<h2>Gute Neuigkeiten!</h2>
+
+<p>Das Produkt, auf das Sie gewartet haben, ist jetzt verfügbar:</p>
+
+{% if product.cover %}
+    {% if product.cover.media %}
+        <img src="{{ product.cover.media.url }}" height="100" alt="Produktbild" />
+    {% endif %}
+{% endif %}
+
+<h3>{{ product.translated.name }}</h3>
+
+<p>
+    <!--[if mso]>
+    <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" rel="noopener" target="_blank" href="{{ product.url }}" style="height:50px;v-text-anchor:middle;width:170px;" arcsize="10%" stroke="f" fillcolor="#189EFF">
+    <w:anchorlock/>
+    <center>
+    <![endif]-->
+    <a rel="noopener" href="{{ product.url }}" style="background-color:#189EFF;border-radius:5px;color:#ffffff;display:inline-block;font-size: 13px; font-family: Helvetica, Arial, sans-serif;font-weight:bold;line-height:38px;text-align:center;text-decoration:none;width:140px;-webkit-text-size-adjust:none;">
+        Produkt ansehen &rarr;
+    </a>
+    <!--[if mso]>
+    </center>
+    </v:roundrect>
+    <![endif]-->
+</p>
+
+<p>Oder verwenden Sie den folgenden Link: <a rel="noopener" href="{{ product.url }}">{{ product.url }}</a></p>
+
+<p>Vielen Dank für Ihre Geduld!</p>
+{% endblock %}

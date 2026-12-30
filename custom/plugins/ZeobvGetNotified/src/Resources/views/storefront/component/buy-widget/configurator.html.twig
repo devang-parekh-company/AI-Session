@@ -1,0 +1,16 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/configurator.html.twig' %}
+
+{% block buy_widget_configurator_option_radio %}
+    {{ parent() }}
+
+    {% if page.product.extensions.zeobvGetNotifiedConfig
+        and page.product.extensions.zeobvGetNotifiedConfig.allowFormForProductOnCloseout
+        and page.product.extensions.zeobvGetNotifiedConfig.canShowNotificationBell
+        and not page.product.customFields.zeobvGetNotifiedNeverNotify
+        and not option.combinable %}
+        <div
+            class="zeobv-get-notified-bell">
+            {% sw_icon 'bell-bell' %}
+        </div>
+    {% endif %}
+{% endblock %}

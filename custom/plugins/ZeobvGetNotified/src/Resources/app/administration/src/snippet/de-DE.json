@@ -1,0 +1,27 @@
+{
+    "zeobv-waitlist-settings": {
+        "buttonLabel": "Button-Beschriftung",
+        "confirmationLabel": "Bestätigungsnachricht",
+        "comingSoonLabel": "Demnächst-Beschriftung",
+        "snippetInfo": "Wartelisten-Textbausteine können pro Sprache in der Textbausteinverwaltung bearbeitet werden.",
+        "editSnippets": "Textbausteine bearbeiten",
+        "lockedMessage": "Diese Funktion erfordert das Pre-Waitlist-Paket. Bitte kaufen Sie es, um diese Einstellungen freizuschalten.",
+        "toggleLabel": "Pre-Launch Warteliste aktivieren",
+        "lockedHint": "Kaufen Sie das Pre-Waitlist-Paket, um diese Funktion freizuschalten."
+    },
+    "zeobv-pack-purchase": {
+        "infoTitle": "Premium Pre-Launch-Funktionen freischalten",
+        "infoDescription": "Erweitern Sie Ihren Shop mit erweiterten Pre-Launch-Wartelisten-Funktionen. Sammeln Sie Kundeninteresse vor der Produkteinführung und benachrichtigen Sie sie automatisch, wenn Produkte verfügbar werden.",
+        "packName": "Pre-Launch Wartelisten-Paket",
+        "packDescription": "Erzeugen Sie Vorfreude und erfassen Sie die Kundennachfrage vor der Produkteinführung.",
+        "feature1": "Pre-Launch Produkt-Wartelisten-Abonnement",
+        "feature2": "Automatische E-Mail-Benachrichtigungen bei Produkteinführung",
+        "feature3": "Abonnentenverwaltung und Analysen",
+        "premium": "Premium",
+        "purchased": "Gekauft",
+        "purchaseButton": "Jetzt kaufen",
+        "purchasing": "Wird gekauft...",
+        "active": "Aktiv",
+        "viewDetails": "Details anzeigen"
+    }
+}

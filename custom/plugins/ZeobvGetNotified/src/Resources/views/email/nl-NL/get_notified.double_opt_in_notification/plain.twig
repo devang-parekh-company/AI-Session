@@ -1,0 +1,14 @@
+{% block zeobv_get_notified_email_nl_nl_get_notified_double_opt_in_notification_plain %}
+Je e-mailadres is gebruikt om je te abonneren op een melding wanneer een product waarin je geïnteresseerd bent weer op voorraad is.
+Als dit niet voor jou was, negeer dan deze e-mail, anders bevestig je je abonnement met de onderstaande link.
+
+{{ confirmUrl }}
+
+    {% for product in zeoStockSubscriber.products %}
+        {% set nestingLevel = 0 %}
+        {% set nestedItem = product %}
+        {% block product %}
+            - {{ nestedItem.product.translated.name|u.wordwrap(80) }}
+        {% endblock %}
+    {% endfor %}
+{% endblock %}

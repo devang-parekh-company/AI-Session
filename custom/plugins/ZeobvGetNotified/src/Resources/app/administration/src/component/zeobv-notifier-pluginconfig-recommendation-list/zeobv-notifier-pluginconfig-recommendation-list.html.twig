@@ -1,0 +1,14 @@
+<div class="plugin-recommendation-list">
+    <sw-container
+        v-if="plugins"
+        columns="1fr 1fr"
+        gap="24px 0"
+    >
+        <sw-plugin-card
+            v-for="plugin in plugins"
+            :key="plugin.name"
+            :plugin="plugin"
+            :show-description="false"
+        />
+    </sw-container>
+</div>

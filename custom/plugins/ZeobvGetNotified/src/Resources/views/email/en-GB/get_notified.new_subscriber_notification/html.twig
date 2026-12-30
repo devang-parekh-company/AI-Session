@@ -1,0 +1,13 @@
+{% block zeobv_get_notified_email_en_gb_get_notified_new_subscriber_notification_html %}
+<ul>
+    <li>Email: {{ stockSubscriber.email }}</li>
+    {% if customer %}
+    <li>Customer: {{ customer.firstName }} {{ customer.lastName }}</li>
+    {% endif %}
+    {% if salesChannel %}
+    <li>Sales Channel: {{ salesChannel.name }}</li>
+    {% endif %}
+    <li>Product: {{ product.translated.name }}</li>
+    <li>Quantity: {{ subscriptionProduct.quantity }}</li>
+</ul>
+{% endblock %}

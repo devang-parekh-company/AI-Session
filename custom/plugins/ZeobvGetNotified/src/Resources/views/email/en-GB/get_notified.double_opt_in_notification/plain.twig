@@ -1,0 +1,15 @@
+{% block zeobv_get_notified_email_en_gb_get_notified_double_opt_in_notification_plain %}
+Your email was used to subscribe for a back in stock notification
+You have subscribed to receive notifications when a product you are interested in is back in stock.
+If this was not you, please ignore this email, else please confirm your subscription with the link below.
+
+{{ confirmUrl }}
+
+    {% for product in zeoStockSubscriber.products %}
+        {% set nestingLevel = 0 %}
+        {% set nestedItem = product %}
+        {% block product %}
+            - {{ nestedItem.product.translated.name|u.wordwrap(80) }}
+        {% endblock %}
+    {% endfor %}
+{% endblock %}

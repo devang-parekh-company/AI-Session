@@ -1,0 +1,37 @@
+{% block zeobv_waitlist_subscriber_list %}
+    <div class="zeobv-waitlist-subscriber-list">
+        <sw-data-grid
+            v-if="products.length > 0"
+            :dataSource="products"
+            :columns="productColumns"
+            :showSelection="false"
+            :isLoading="isLoading">
+            
+            <template #column-product.translated.name="{ item }">
+                <router-link 
+                    v-if="item && item.product" 
+                    :to="{ name: 'sw.product.detail', params: { id: item.product.id } }">
+                    {{ getProductDisplayName(item.product) }}
+                </router-link>
+                <span v-else>-</span>
+            </template>
+
+            <template #column-subscriberCount="{ item }">
+                {{ (item && item.subscriberCount) || 0 }}
+            </template>
+
+            <template #actions="{ item }">
+                <sw-context-menu-item 
+                    v-if="item"
+                    @click="viewSubscribers(item)">
+                    {{ $tc('zeobv-waitlist.list.viewSubscribers') }}
+                </sw-context-menu-item>
+            </template>
+        </sw-data-grid>
+
+        <sw-empty-state
+            v-if="!isLoading && products.length === 0"
+            :title="$tc('zeobv-waitlist.list.noSubscribers')">
+        </sw-empty-state>
+    </div>
+{% endblock %}

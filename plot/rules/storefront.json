@@ -1,0 +1,16 @@
+{
+  "title": "Storefront rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "custom/**/Resources/views/**",
+    "custom/**/Resources/app/storefront/**",
+    "custom/**/theme.json"
+  ],
+  "rules": [
+    "Storefront work: first read `rules/storefront-development.json` (and `rules/security.json` for output escaping).",
+    "`bin/build-storefront.sh` needs npm ≥ 11.8.0 but npm 10.8.2 is installed: if the build fails on the engine check, report it instead of changing npm or `vendor/`.",
+    "Check both sales channels: shop 1 at `http://localhost/sw67162/public` and the Headless Store API."
+  ],
+  "check": "`bin/console lint:twig <plugin>/src/Resources/views`",
+  "source": "rules/storefront-development.json, PROJECT-FACTS.json (APP_ENV=prod, npm 10.8.2), vendor storefront package.json engines."
+}

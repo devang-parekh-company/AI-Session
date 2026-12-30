@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/zeobvgetnotified/administration/",
+  "entryPoints": {
+    "zeobv-get-notified": {
+      "css": [
+        "/bundles/zeobvgetnotified/administration/css/zeobv-get-notified.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/zeobvgetnotified/administration/js/zeobv-get-notified.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.0.4",
+    7,
+    0,
+    4
+  ],
+  "viteServer": null
+}

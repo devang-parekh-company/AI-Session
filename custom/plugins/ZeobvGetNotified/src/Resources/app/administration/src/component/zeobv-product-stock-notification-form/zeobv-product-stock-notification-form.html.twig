@@ -1,0 +1,89 @@
+{% block zeobv_product_stock_notification_form %}
+    <div class="product-stock-notification-form">
+        <sw-container
+            :loading="loading"
+            columns="1fr"
+            gap="0px 15px"
+        >
+            {% block zeobv_product_stock_notification_form_stock_field %}
+                <sw-inherit-wrapper
+                    class="zeobv-product-basic-form__never-notify-switch"
+                    v-model:value="productZeobvGetNotifiedNeverNotify"
+                    :loading="loading"
+                    :allow-edit="allowEdit"
+                    :hasParent="hasParent"
+                    :inheritedValue="hasParent ? parentProductZeobvGetNotifiedNeverNotify : null">
+                    <template #content="props">
+
+                        <sw-switch-field
+                            :mapInheritance="props"
+                            :disabled="props.isInherited"
+                            :label="$tc('sw-product.settingsForm.labelZeobvGetNotifiedNeverNotify')"
+                            :value="props.currentValue"
+                            @update:value="props.updateCurrentValue">
+                        </sw-switch-field>
+
+                    </template>
+                </sw-inherit-wrapper>
+            {% endblock %}
+        </sw-container>
+
+        <sw-container
+            :loading="loading"
+            columns="1fr"
+            gap="0px 15px"
+        >
+            {% block zeobv_product_stock_notification_form_min_stock_to_notify_field %}
+                <sw-inherit-wrapper
+                    class="zeobv-product-basic-form__min-stock-to-notify"
+                    v-model:value="productZeobvGetNotifiedMinStockToNotify"
+                    :loading="loading"
+                    :allow-edit="allowEdit"
+                    :hasParent="hasParent"
+                    :inheritedValue="hasParent ? parentProductZeobvGetNotifiedMinStockToNotify : null">
+                    <template #content="props">
+
+                        <sw-number-field
+                            type="number"
+                            :mapInheritance="props"
+                            :disabled="props.isInherited"
+                            :label="$tc('sw-product.settingsForm.labelZeobvGetNotifiedMinStockToNotify')"
+                            :value="props.currentValue"
+                            @update:value="props.updateCurrentValue">
+                        </sw-number-field>
+
+                    </template>
+                </sw-inherit-wrapper>
+            {% endblock %}
+        </sw-container>
+
+        <sw-container
+            v-if="stockSubscriberProductCount > 0"
+            columns="1fr"
+            gap="0px 15px"
+        >
+            <sw-alert variant="info" :showIcon="true" :closable="false" style="width: 100%">
+                <span><strong>{{ alertLabel }}</strong></span> <br>
+
+                <p v-if="showStockAlert">{{ $tc('sw-product.stockOptimisationAlert.alertText') }}</p>
+
+                <sw-external-link
+                    v-if="showStockAlert"
+                    :href="alertLink"
+                    class="sw-extension-buy-modal__external-link"
+                >
+                    {{ $tc('sw-product.stockOptimisationAlert.alertActionLabel') }}
+                </sw-external-link>
+
+                <a
+                    v-if="showStockAlert"
+                    href="#"
+                    class="zeobv-dismiss-notification-button"
+                    @click="onDismiss"
+                >
+                    {{ $tc('sw-product.stockOptimisationAlert.alertDismissLabel') }}
+                </a>
+            </sw-alert>
+        </sw-container>
+    </div>
+{% endblock %}

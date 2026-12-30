@@ -1,0 +1,24 @@
+{% block sw_order_detail_details_shipping_tracking_codes %}
+    {% parent %}
+
+    {% block sw_order_detail_details_shipping_paypal_carrier %}
+    <div v-if="payPalResourceId" class="swag-paypal-order-carrier">
+        <mt-text-field
+            v-model="payPalCarrier"
+            disabled
+            :label="$t('sw-order-detail.payPalCarrierLabel')"
+            :helpText="$t('sw-order-detail.payPalCarrierHelpText')"
+            :placeholder="$t('sw-order-detail.payPalCarrierPlaceholder')"
+        />
+
+        <i18n-t tag="div" keypath="sw-order-detail.payPalCarrierDescription" class="swag-paypal-order-carrier__description">
+            <template #orderLink>
+                <a target="_blank" rel="noopener noreferrer" :href="payPalOrderLink">
+                    {{ $t('sw-order-detail.payPalCarrierDescriptionClickHere') }}
+                </a>
+            </template>
+        </i18n-t>
+    </div>
+    {% endblock %}
+
+{% endblock %}

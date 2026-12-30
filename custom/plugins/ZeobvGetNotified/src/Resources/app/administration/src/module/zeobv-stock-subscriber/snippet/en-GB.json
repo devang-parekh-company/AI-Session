@@ -1,0 +1,82 @@
+{
+    "zeobv-get-notified": {
+        "overview": {
+            "tabList": "Overview",
+            "tabInsights": "Insights"
+        },
+        "general": {
+            "mainMenuItemLabel": "Stock subscribers",
+            "mainMenuItemDescription": "",
+            "description": "Gain insight into your product's stock subscribers here.",
+            "listTitle": "Stock subscriber overview",
+            "titleSidebarItemRefresh": "Refresh",
+            "unexpectedErrorTitle": "Whoops, something went wrong...",
+            "statusOK": "The scheduler is active, last run at {datetime}",
+            "statusNOK": "The scheduler is not active, last run at {datetime}. Please reset the status of the 'zeo_get_notified.stock_subscriber_notification_task' to 'scheduled' in the 'scheduled_task' table.",
+            "statusNever": "The scheduled task has never been executed. If this doesn't change in the next couple minutes, please check the 'scheduled_task' table for the 'zeo_get_notified.stock_subscriber_notification_task' task.",
+            "statusDisabled": "Notifications are disabled for this Sales Channel."
+        },
+        "list": {
+            "messageEmpty": "No subscribers to any of your products found",
+            "contextMenuShowDetails": "Show details",
+            "exportCsv": "Export CSV",
+            "column": {
+                "email": "E-mail",
+                "products": "Subscription count",
+                "salesChannelDomain": "Shop",
+                "salesChannel": "Sales channel",
+                "productCount": "Requested quantity",
+                "subscriptionCount": "Subscription count",
+                "doubleOptInAccepted": "Opted-in",
+                "createdAt": "First subscription",
+                "updatedAt": "Latest subscription"
+            }
+        },
+        "stockSubscriberProductDetailsModal": {
+            "modalTitle": "Product overview for ",
+            "loadingPropertyText": "Loading data...",
+            "column": {
+                "productName": "Product",
+                "quantity": "Requested quantity",
+                "notified": "Notified"
+            }
+        },
+        "stockSubscriberDetailsModal": {
+            "modalTitle": "Details",
+            "loadingPropertyText": "Loading data..."
+        },
+        "insights": {
+            "listTitle": "Product stock subscription insights",
+            "searchTypeLabel": "Product subscriptions",
+            "searchTypePlaceholder": "Enter a (part of a) product number or name...",
+            "column": {
+                "columnInStock": "Inventory adequate",
+                "columnAvailableStock": "Available stock",
+                "columnCustomersNotified": "Subscribers Notified",
+                "columnCustomersWaiting": "Customers waiting",
+                "columnQuantityRequested": "Total quantity requested",
+                "columnZeobvFirstSubscribedToAt": "First subscribed to at",
+                "columnZeobvLastSubscribedToAt": "Latest subscribed to at"
+            }
+        },
+        "config": {
+            "info": {
+                "title": "Hi ##userName##, Welcome to the plugin configuration!",
+                "description": "Use the configuration fields below to tweak the plugin to your needs.",
+                "btnSupport": "Contact Support",
+                "descriptionFooter": "If you have any questions, ideas or run into hick-ups, don't hesitate to contact us via the Shopware support portal."
+            }
+        },
+        "vitalsCheck": {
+            "errorTitle": "Back in stock notifications failing",
+            "taskNotFound": "The scheduled task is missing from the scheduled_task table. Please reinstall the plugin or correct the issue manually.",
+            "taskFailed": "The scheduled task failed. Reset the status to 'scheduled' and check the logs for more information to prevent this from occurring again.",
+            "schedulerNotWorking": "The scheduled task is not getting executed. Please ensure the scheduler is configured correctly.",
+            "taskNotScheduled": "The scheduled task is not getting scheduled by the scheduler. Please ensure the scheduler configured correctly.",
+            "repairFailed": "There is an issue with the scheduled task and the automated repair failed. Please contact support."
+        },
+        "knowledgeBasePluginConfig": {
+            "buttonLabel": "Plugin Guide and FAQ's"
+        }
+    }
+}

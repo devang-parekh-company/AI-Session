@@ -1,0 +1,278 @@
+{
+  "title": "PHP Coding Standards",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "How PHP code in plugins (and `src/`) is written. Target runtime: PHP 8.2 [Project]. Formatting is enforced by PHP CS Fixer and analysis by PHPStan (see code-quality.json); this file defines the rules those tools cannot fully check."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "standards": {
+          "title": "Standards",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Official",
+                  "text": "Follow PSR-1, PSR-4 (one class per file, namespace = directory) and PSR-12 / PER coding style."
+                },
+                {
+                  "id": 2,
+                  "source": "Official",
+                  "text": "Follow Symfony coding standards where PSR is silent; Shopware code style (`<?php declare(strict_types=1);` on the first line)."
+                },
+                {
+                  "id": 3,
+                  "source": "Project",
+                  "text": "Use only PHP 8.2 features: readonly properties and classes, enums, first-class callables, `new` in initializers, DNF types. MUST NOT use PHP 8.3+ features (typed class constants, `#[\\Override]`, `json_validate()`), 8.4+ features (property hooks, asymmetric visibility) or newer."
+                }
+              ]
+            }
+          ]
+        },
+        "typing": {
+          "title": "Typing",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 4,
+                  "source": "Official",
+                  "text": "Every new PHP file starts with `declare(strict_types=1);`."
+                },
+                {
+                  "id": 5,
+                  "source": "Quality+",
+                  "text": "Every parameter, property and return value has a native type. Use `void`, `never`, `static`, nullable `?T` and union types as appropriate."
+                },
+                {
+                  "id": 6,
+                  "source": "Quality+",
+                  "text": "`mixed` only when the value is genuinely untyped (e.g. decoded JSON before validation); narrow it immediately."
+                },
+                {
+                  "id": 7,
+                  "source": "Quality+",
+                  "text": "Arrays carry PHPDoc value types (`list<string>`, `array<string, int>`, array shapes). Collections and repositories carry generics (`EntityCollection<ProductEntity>`, `EntityRepository<ProductCollection>`)."
+                }
+              ]
+            }
+          ]
+        },
+        "classesAndDependencies": {
+          "title": "Classes and dependencies",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "Dependencies come through the constructor (promoted, `private readonly`). No static service access, no `new` for services."
+                },
+                {
+                  "id": 9,
+                  "source": "Quality+",
+                  "text": "Classes are `final` unless designed for extension; Shopware extension points (`Abstract*` routes/services) are the exception."
+                },
+                {
+                  "id": 10,
+                  "source": "Quality+",
+                  "text": "Visibility is as narrow as possible: `private` by default, `protected` only for designed inheritance."
+                },
+                {
+                  "id": 11,
+                  "source": "Quality+",
+                  "text": "Value objects and DTOs are `readonly` classes."
+                },
+                {
+                  "id": 12,
+                  "source": "Official",
+                  "text": "Depend on abstractions (interfaces, Shopware `Abstract*` classes) rather than concrete implementations (dependency inversion)."
+                }
+              ]
+            }
+          ]
+        },
+        "namingAndOrganisation": {
+          "title": "Naming and organisation",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 13,
+                  "source": "Quality+",
+                  "text": "Names describe intent: classes are nouns (`BadgeLoader`), methods are verbs (`loadForProduct`), booleans read as questions (`isActive`, `hasStock`)."
+                },
+                {
+                  "id": 14,
+                  "source": "Official",
+                  "text": "Namespaces mirror the plugin structure: `Vendor\\PluginName\\Core\\Content\\…`, `…\\Service`, `…\\Subscriber`."
+                },
+                {
+                  "id": 15,
+                  "source": "Quality+",
+                  "text": "No abbreviations except established ones (`id`, `url`, `dto`, `api`)."
+                }
+              ]
+            }
+          ]
+        },
+        "controlFlowAndComplexity": {
+          "title": "Control flow and complexity",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 16,
+                  "source": "Quality+",
+                  "text": "Use guard clauses and early returns; maximum nesting depth 2 inside a method."
+                },
+                {
+                  "id": 17,
+                  "source": "Quality+",
+                  "text": "One responsibility per method; methods SHOULD stay under ~30 lines and cyclomatic complexity under 10."
+                },
+                {
+                  "id": 18,
+                  "source": "Quality+",
+                  "text": "No magic numbers or strings: use class constants, enums or configuration."
+                }
+              ]
+            }
+          ]
+        },
+        "errorsAndLogging": {
+          "title": "Errors and logging",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 19,
+                  "source": "Official",
+                  "text": "Throw specific exceptions. Follow the Shopware 6.7 domain-exception pattern: one `<Domain>Exception` class per area extending `Shopware\\Core\\Framework\\HttpException`, with static factory methods, an HTTP status and a vendor-prefixed error code (e.g. `VENDOR_PLUGIN__BADGE_NOT_FOUND`)."
+                },
+                {
+                  "id": 20,
+                  "source": "Quality+",
+                  "text": "MUST NOT catch `\\Throwable`/`\\Exception` silently. Catch the narrowest type, log with context via an injected `Psr\\Log\\LoggerInterface`, rethrow or handle meaningfully."
+                },
+                {
+                  "id": 21,
+                  "source": "Official",
+                  "text": "MUST NOT log secrets or personal data (passwords, tokens, full addresses, payment data)."
+                }
+              ]
+            }
+          ]
+        },
+        "designPrinciples": {
+          "title": "Design principles",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 22,
+                  "source": "Quality+",
+                  "text": "SOLID, DRY, KISS, YAGNI: no speculative abstractions, no copy-pasted logic, no \"manager\" classes doing everything."
+                },
+                {
+                  "id": 23,
+                  "source": "Quality+",
+                  "text": "Separation of concerns: controllers/routes handle HTTP, services hold business logic, repositories/DAL handle persistence, subscribers only wire events to services."
+                }
+              ]
+            }
+          ]
+        },
+        "documentationAndCompatibility": {
+          "title": "Documentation and compatibility",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 24,
+                  "source": "Quality+",
+                  "text": "PHPDoc only where it adds information native types cannot express (generics, array shapes, `@throws`, intent). No redundant `@param string $name`."
+                },
+                {
+                  "id": 25,
+                  "source": "Official",
+                  "text": "Public API of a released plugin (public methods, events, Store API responses) MUST stay backward compatible within a major version; deprecate before removing."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD use enums instead of string/int constants for closed value sets.",
+            "SHOULD use named arguments for boolean or ambiguous parameters.",
+            "SHOULD prefer immutable objects and pure functions in business logic."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Missing `declare(strict_types=1);` in new files.",
+            "Untyped parameters/properties, `@var mixed` without narrowing.",
+            "Suppressing errors with `@`.",
+            "`global`, superglobals (`$_GET`, `$_POST`) — use `Request` / `RequestDataBag`.",
+            "`eval`, `extract`, `unserialize` on external data.",
+            "Static state / singletons for services."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct:",
+        {
+          "code": "<?php declare(strict_types=1);\n\nnamespace Vendor\\PluginName\\Service;\n\nuse Psr\\Log\\LoggerInterface;\nuse Shopware\\Core\\Content\\Product\\ProductCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\nfinal class BadgeLoader\n{\n    private const MAX_BADGES = 3;\n\n    /**\n     * @param EntityRepository<ProductCollection> $productRepository\n     */\n    public function __construct(\n        private readonly EntityRepository $productRepository,\n        private readonly LoggerInterface $logger,\n    ) {\n    }\n\n    /**\n     * @return list<string>\n     */\n    public function load(string $productId, SalesChannelContext $context): array\n    {\n        $product = $this->productRepository\n            ->search(new Criteria([$productId]), $context->getContext())\n            ->getEntities()\n            ->first();\n\n        if ($product === null) {\n            $this->logger->info('Badge requested for unknown product', ['productId' => $productId]);\n\n            return [];\n        }\n\n        return \\array_slice($this->badgesFor($product), 0, self::MAX_BADGES);\n    }\n    // ...\n}",
+          "language": "php"
+        },
+        "Incorrect:",
+        {
+          "code": "class badgeHelper\n{\n    public function get($id, $ctx)              // no types, no strict_types\n    {\n        try {\n            if ($id) {\n                if ($ctx) {                       // deep nesting\n                    // ...\n                    return array_slice($b, 0, 3); // magic number\n                }\n            }\n        } catch (\\Exception $e) {}                // swallowed exception\n    }\n}",
+          "language": "php"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "vendor/bin/php-cs-fixer fix --config=custom/plugins/VendorPluginName/.php-cs-fixer.dist.php --dry-run --diff\nvendor/bin/phpstan analyse -c custom/plugins/VendorPluginName/phpstan.neon\nfind custom/plugins/VendorPluginName/src -name '*.php' -exec php -l {} \\;",
+          "language": "bash"
+        },
+        "(The first two require the tools from code-quality.json.)"
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "PSR-1: https://www.php-fig.org/psr/psr-1/ · PSR-4: https://www.php-fig.org/psr/psr-4/ · PSR-12: https://www.php-fig.org/psr/psr-12/ · PER-CS: https://www.php-fig.org/per/coding-style/",
+            "Symfony coding standards: https://symfony.com/doc/current/contributing/code/standards.html",
+            "PHP 8.2 release notes: https://www.php.net/releases/8.2/en.php",
+            "Shopware coding guidelines: https://developer.shopware.com/docs/resources/guidelines/code/"
+          ]
+        }
+      ]
+    }
+  }
+}

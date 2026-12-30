@@ -1,0 +1,26 @@
+{
+    "ZeobvReorder": {
+        "label": "Nachbestellung über Administration",
+        "shortDescription":"Suchen Sie nach einer Möglichkeit, eine Bestellung aus dem Backend einfach zu duplizieren? Erstellen Sie sofort eine neue Bestellung aus einer bestehenden Bestellung mit der zusätzliche"
+    },
+    "ZeobvClickToStorefront": {
+        "label": "Ansicht im Schaufenster Knopf",
+        "shortDescription": "Greifen Sie einfach von der Administration auf die Produktdetailseite zu, um Ihre Änderungen direkt in der Storefront zu sehen. Multi-Vertriebskanal-Unterstützung inklusive!"
+    },
+    "ZeobvUnavailableProductRedirects": {
+        "label": "Umleitung vom Produkt bei Nichtverfügbarkeit",
+        "shortDescription": "Steigern Sie Ihre Konversionen, indem Sie Anfragen für nicht verfügbare Produkte auf eine andere Seite umleiten, die dem Kunden eine gute Alternative bietet."
+    },
+    "ZeobvBestPracticeCheckout": {
+        "label": "Best Practice Checkout",
+        "shortDescription": "Diese Best-Practice-Kaufabwicklung wird Ihnen einen sofortigen Konversionsanstieg von 20 % bescheren - Sie glauben es nicht? Probieren Sie es einen Monat lang kostenlos aus."
+    },
+    "ZeobvCartRecovery": {
+        "label": "Warenkorb nach fehlgeschlagener Kaufabwicklung wiederherstellen",
+        "shortDescription": "Stellen Sie den Warenkorb automatisch für einen Kunden wieder her, der eine Bestellung nicht abgeschlossen hat. Dieses Plugin hilft Ihrem Kunden, seinen Warenkorb zu halten."
+    },
+    "ZeobvFacetedNavigation": {
+        "label": "SEO-freundliche Filter-URLs und Inhalte",
+        "shortDescription": "Haben Sie Schwierigkeiten, einzigartige Inhalte zu erstellen, um die Gunst des Google-Bots zu gewinnen? Dieses Plugin bietet Ihnen SEO-Filter für URLs und Inhalte."
+    }
+}

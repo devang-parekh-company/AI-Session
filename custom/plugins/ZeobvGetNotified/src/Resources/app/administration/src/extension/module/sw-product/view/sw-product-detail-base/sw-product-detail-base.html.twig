@@ -1,0 +1,40 @@
+
+{% block sw_product_detail_deliverability_info_card %}
+    {% parent %}
+
+    <sw-card
+        v-show="showProductCard('deliverability')"
+        class="sw-product-detail-base__stock-notifications"
+        position-identifier="sw-product-detail-base-deliverability"
+        :title="$tc('sw-product.detailBase.cardTitleStockNotificationsInfo')"
+    >
+        {% block sw_product_detail_stock_notification_info_form %}
+            <zeobv-product-stock-notification-form
+                :product="product"
+                :parent-product="parentProduct"
+                :loadin="isLoading"
+                :allow-edit="acl.can('product.editor')"
+                @product-updated="onProductUpdated"
+                @parent-product-updated="onParentProductUpdated"
+            />
+        {% endblock %}
+    </sw-card>
+
+    <sw-card
+        v-if="isPurchased"
+        v-show="showProductCard('deliverability')"
+        class="sw-product-detail-base__prelaunch-waitlist"
+        position-identifier="sw-product-detail-base-prelaunch"
+        :title="$tc('sw-product.preLaunchWaitlist.cardTitle')"
+    >
+        {% block sw_product_detail_prelaunch_waitlist_form %}
+            <zeobv-prelaunch-waitlist-form
+                :product="product"
+                :parent-product="parentProduct"
+                :loading="isLoading"
+                :allow-edit="acl.can('product.editor')"
+                @product-updated="syncCustomFieldsToLanguages"
+            />
+        {% endblock %}
+    </sw-card>
+{% endblock %}

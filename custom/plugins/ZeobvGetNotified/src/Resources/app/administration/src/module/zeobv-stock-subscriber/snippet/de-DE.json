@@ -1,0 +1,82 @@
+{
+    "zeobv-get-notified": {
+        "overview": {
+            "tabList": "Übersicht",
+            "tabInsights": "Analytik"
+        },
+        "general": {
+            "mainMenuItemLabel": "Abonnenten der Lagerbestände",
+            "mainMenuItemDescription": "",
+            "description": "Verschaffen Sie sich hier einen Einblick in die Abonnenten Ihrer Produkte.",
+            "listTitle": "Überblick Abonnenten der Lagerbestände",
+            "titleSidebarItemRefresh": "Aktualisierung",
+            "unexpectedErrorTitle": "Ups! Irgendwas lief schief...",
+            "statusOK": "Der Scheduler ist aktiv, zuletzt ausgeführt am {datetime}",
+            "statusNOK": "Der Planer ist nicht aktiv, zuletzt ausgeführt am {datetime}. Bitte setzen Sie den Status der Aufgabe 'zeo_get_notified.stock_subscriber_notification_task' in der Tabelle 'scheduled_task' auf 'scheduled' zurück.",
+            "statusNever": "Die scheduled task wurde noch nie ausgeführt. Wenn sich dies in den nächsten Minuten nicht ändert, überprüfen Sie bitte die Tabelle 'scheduled_task' für die Aufgabe 'zeo_get_notified.stock_subscriber_notification_task'.",
+            "statusDisabled": "Benachrichtigungen sind für diesen Vertriebskanal deaktiviert."
+        },
+        "list": {
+            "messageEmpty": "Es wurden keine Abonnenten für eines Ihrer Produkte gefunden",
+            "contextMenuShowDetails": "Zeige Details",
+            "exportCsv": "CSV exportieren",
+            "column": {
+                "email": "E-Mail",
+                "products": "Subscription count",
+                "salesChannelDomain": "Shop",
+                "salesChannel": "Verkaufskanäle",
+                "productCount": "Angefragte Menge",
+                "subscriptionCount": "Anzahl der Abonnements",
+                "doubleOptInAccepted": "Opted-in",
+                "createdAt": "erste Registrierung am",
+                "updatedAt": "letzte Registrierung am"
+            }
+        },
+        "stockSubscriberProductDetailsModal": {
+            "modalTitle": "Produktübersicht für",
+            "loadingPropertyText": "Daten werden geladen...",
+            "column": {
+                "productName": "Produkt",
+                "quantity": "Angefragte Menge",
+                "notified": "Benachrichtigt"
+            }
+        },
+        "stockSubscriberDetailsModal": {
+            "modalTitle": "Einzelheiten",
+            "loadingPropertyText": "Daten werden geladen..."
+        },
+        "insights": {
+            "listTitle": "Einblicke in den Produktbestand im Abonnement",
+            "searchTypeLabel": "Produkt-Abonnements",
+            "searchTypePlaceholder": "Geben Sie eine (Teil einer) Produktnummer oder einen Namen ein....",
+            "column": {
+                "columnInStock": "Vorrat ausreichend",
+                "columnAvailableStock": "Verfügbarer Bestand",
+                "columnCustomersNotified": "Abonnenten benachrichtigt",
+                "columnCustomersWaiting": "Kunden warten",
+                "columnQuantityRequested": "Angefragte Gesamtmenge",
+                "columnZeobvFirstSubscribedToAt": "Erstes Abonnement am",
+                "columnZeobvLastSubscribedToAt": "Letztes Abonnement am"
+            }
+        },
+        "config": {
+            "info": {
+                "title": "Hallo ##userName##, Willkommen bei der Plugin-Konfiguration!",
+                "description": "Verwenden Sie die unten stehenden Konfigurationsfelder, um das Plugin an Ihre Bedürfnisse anzupassen.",
+                "btnSupport": "Kontakt Support",
+                "descriptionFooter": "Wenn Sie Fragen, Ideen oder Probleme haben, zögern Sie nicht, uns über das Shopware-Supportportal."
+            }
+        },
+        "vitalsCheck": {
+            "errorTitle": "Es werden keine Benachrichtigungen über die Wiederverfügbarkeit gesendet",
+            "taskNotFound": "Die Aufgabe fehlt in der Tabelle scheduled_task. Bitte installieren Sie das Plugin neu oder beheben Sie das Problem manuell",
+            "taskFailed": "Die Aufgabe ist gescheitert. Setzen Sie den Status auf 'geplant' zurück und prüfen Sie die Protokolle auf weitere Informationen, um ein erneutes Auftreten dieses Problems zu verhindern.",
+            "schedulerNotWorking": "Die geplante Aufgabe wird nicht ausgeführt. Bitte stellen Sie sicher, dass der Scheduler richtig konfiguriert ist.",
+            "taskNotScheduled": "Die Aufgabe wird vom Planer nicht geplant. Vergewissern Sie sich, dass der Scheduler richtig konfiguriert ist.",
+            "repairFailed": "Es gibt ein Problem mit der Aufgabe und die automatische Reparatur ist fehlgeschlagen. Bitte kontaktieren Sie den Support."
+        },
+        "knowledgeBasePluginConfig": {
+            "buttonLabel": "Plugin-Anleitung und FAQ's"
+        }
+    }
+}

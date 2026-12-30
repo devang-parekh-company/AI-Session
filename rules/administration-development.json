@@ -1,0 +1,200 @@
+{
+  "title": "Administration Development",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Extensions to the Shopware 6.7 Administration (Vue 3, Meteor component library, built with Vite). No admin customisations exist yet [Project]."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "structureAndRegistration": {
+          "title": "Structure and registration",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Official",
+                  "text": "Admin code lives in `src/Resources/app/administration/src/`, entry `main.js` or `main.ts`. Modules in `module/<vendor-module>/`, components in `component/` or within the module."
+                },
+                {
+                  "id": 2,
+                  "source": "Official",
+                  "text": "Register new components with `Shopware.Component.register('vendor-name', () => import('./vendor-name'))`; extend with `Shopware.Component.extend()`; change core components with `Shopware.Component.override('sw-…', () => import('./…'))`."
+                },
+                {
+                  "id": 3,
+                  "source": "Official",
+                  "text": "Override Twig blocks in component templates with `{% block … %}{% parent %}…{% endblock %}`; MUST NOT copy full core templates."
+                },
+                {
+                  "id": 4,
+                  "source": "Official",
+                  "text": "New modules use `Shopware.Module.register()` with `name`, `title`, `routes`, `navigation`, and a vendor-prefixed name (`vendor-badge`)."
+                },
+                {
+                  "id": 5,
+                  "source": "Official",
+                  "text": "Use Meteor components (`mt-button`, `mt-text-field`, `mt-card`, …) for new UI; avoid deprecated `sw-*` base components where a Meteor equivalent exists."
+                }
+              ]
+            }
+          ]
+        },
+        "data": {
+          "title": "Data",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 6,
+                  "source": "Official",
+                  "text": "Use `Shopware.Service('repositoryFactory').create('<entity>')` with `Shopware.Data.Criteria`; pass `Shopware.Context.api`. MUST NOT call `/api` endpoints with raw `fetch` when a repository or API service exists."
+                },
+                {
+                  "id": 7,
+                  "source": "Official",
+                  "text": "Custom API endpoints are wrapped in an API service class extending `Shopware.Classes.ApiService` and registered via `Shopware.Service().register()`."
+                }
+              ]
+            }
+          ]
+        },
+        "acl": {
+          "title": "ACL",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "Every new module defines privileges (`viewer`, `editor`, `creator`, `deleter`) with `Shopware.Service('privileges').addPrivilegeMappingEntry()`, and routes declare `meta: { privilege: 'vendor_badge.viewer' }`."
+                },
+                {
+                  "id": 9,
+                  "source": "Official",
+                  "text": "UI actions check permissions with `this.acl.can('vendor_badge.editor')`; the matching Admin API route enforces the same with `_acl`."
+                }
+              ]
+            }
+          ]
+        },
+        "textAndTranslations": {
+          "title": "Text and translations",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 10,
+                  "source": "Official",
+                  "text": "All texts use snippets (`this.$tc('vendor-badge.list.title')`) in `src/Resources/app/administration/src//snippet/{en-GB,de-DE}.json`."
+                }
+              ]
+            }
+          ]
+        },
+        "typescript": {
+          "title": "TypeScript",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 11,
+                  "source": "Quality+",
+                  "text": "New admin code SHOULD be TypeScript; when TS is used it MUST compile with `strict: true` and no `any` without a comment."
+                }
+              ]
+            }
+          ]
+        },
+        "building": {
+          "title": "Building",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 12,
+                  "source": "Project",
+                  "text": "Build with `bin/build-administration.sh` (npm install + Vite build + `assets:install`); develop with `bin/watch-administration.sh`. Built files go to `src/Resources/public/administration/` of the plugin and are copied to `public/bundles/`."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD scaffold with `bin/console make:plugin:admin-module`.",
+            "SHOULD use `Shopware.Store` (Pinia) for shared state instead of global event buses.",
+            "SHOULD use `Shopware.Mixin.getByName('notification')` for user feedback and handle API errors visibly."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Editing files under `vendor/shopware/administration` or `public/bundles/administration`.",
+            "Direct DOM manipulation of core components; use block overrides.",
+            "Hard-coded strings in templates.",
+            "Modules or actions without ACL privileges."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — override with parent block:",
+        {
+          "code": "// src/Resources/app/administration/src/extension/sw-product-detail-base/index.js\nimport template from './sw-product-detail-base.html.twig';\n\nShopware.Component.override('sw-product-detail-base', {\n    template,\n});",
+          "language": "js"
+        },
+        {
+          "code": "{% block sw_product_detail_base_basic_info_card %}\n    {% parent %}\n    <mt-card :title=\"$tc('vendor-badge.card.title')\" v-if=\"acl.can('vendor_badge.viewer')\">\n        <vendor-badge-list :product-id=\"product.id\" />\n    </mt-card>\n{% endblock %}",
+          "language": "twig"
+        },
+        "Correct — repository usage:",
+        {
+          "code": "const repository = Shopware.Service('repositoryFactory').create('vendor_badge');\nconst criteria = new Shopware.Data.Criteria(1, 25);\ncriteria.addFilter(Shopware.Data.Criteria.equals('productId', this.productId));\nconst badges = await repository.search(criteria, Shopware.Context.api);",
+          "language": "js"
+        },
+        "Incorrect:",
+        {
+          "code": "fetch('/api/vendor-badge', { headers: { Authorization: 'Bearer ' + token } }); // bypasses services, leaks token handling",
+          "language": "js"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "bin/build-administration.sh\nbin/console assets:install\n# after tool approval, inside the plugin's administration folder:\nnpx eslint src && npx tsc --noEmit",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Administration guides: https://developer.shopware.com/docs/guides/plugins/plugins/administration/",
+            "ACL: https://developer.shopware.com/docs/guides/plugins/plugins/administration/permissions-error-handling/add-acl-rules.html",
+            "Meteor component library: https://meteor-component-library.vercel.app/"
+          ]
+        }
+      ]
+    }
+  }
+}

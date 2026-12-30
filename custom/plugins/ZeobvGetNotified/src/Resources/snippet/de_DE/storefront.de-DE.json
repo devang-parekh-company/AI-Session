@@ -1,0 +1,56 @@
+{
+    "zeo-get-notified": {
+        "productDetail": {
+            "quantityOption": "%qty% oder mehr %unit%",
+            "unitDefault": "Einheiten",
+            "quantityAriaLabel": "Menge auswählen",
+            "buttonLabel": "Benachrichtige mich",
+            "emailLabel": "Deine E-Mail",
+            "updateSuccessMessage": "Sie sind bereits auf dieses Produkt abonniert. Sie werden benachrichtigt, wenn die angegebene Menge wieder auf Lager ist!",
+            "successMessage": "Sie werden benachrichtigt, wenn die angegebene Menge wieder verfügbar ist!",
+            "doubleOptInSuccessMessage": "Bitte überprüfen Sie Ihre E-Mails und bestätigen Sie Ihr Abonnement.",
+            "doubleOptInUpdateSuccessMessage": "Sie sind bereits auf dieses Produkt abonniert. Bitte überprüfen Sie Ihre E-Mails und bestätigen Sie Ihr Abonnement.",
+            "failedMessage": "Ungültige Eingabe, bitte versuchen Sie es erneut.",
+            "invalidEmailMessage": "Bitte geben Sie eine gültige E-Mail Adresse an.",
+            "exceptionMessage": "Es ist etwas Unerwartetes passiert. Bitte versuchen Sie es später erneut.",
+            "salesChannelDomainsExceptionMessage": "Keine passende Vertriebskanal-Domain gefunden.",
+            "alreadySubscribeProduct" : "Sie haben sich bereits für dieses Produkt angemeldet"
+        },
+        "title": "Benachrichtige mich, sobald das Produkt wieder auf Lager ist.",
+        "privacyNotice": "Mit dem Absenden des Formulars akzeptiere ich die <button type=\"button\" class=\"btn btn-link-inline\" data-ajax-modal=\"true\" data-url=\"%confirmUrl%\" title=\"Allgemeine Geschäftsbedingungen\">Allgemeinen Geschäftsbedingungen</button> sowie die <button type=\"button\" class=\"btn btn-link-inline\" data-ajax-modal=\"true\" data-url=\"%privacyUrl%\" title=\"Informationen zum Datenschutz\">Datenschutzbestimmungen</button>.",
+        "doubleOptIn": {
+            "success": "Danke für deine Bestätigung!",
+            "error": "Etwas ist schief gelaufen, bitte versuchen Sie es später erneut.",
+            "subscriberNotFound" : "Sie haben das Double Opt-in nicht innerhalb der erforderlichen Zeit bestätigt. Bitte abonnieren Sie das Produkt erneut und vervollständigen Sie die Double Opt-in-Bestätigung."
+        }
+    },
+    "prelaunch": {
+        "buttonLabel": "Zur Warteliste hinzufügen",
+        "confirmationMessage": "Vielen Dank! Sie wurden zur Warteliste hinzugefügt.",
+        "comingSoonLabel": "Demnächst verfügbar",
+        "emailRequired": "E-Mail-Adresse ist erforderlich",
+        "invalidEmail": "Ungültige E-Mail-Adresse",
+        "productRequired": "Produkt-ID ist erforderlich",
+        "alreadySubscribed": "Sie stehen bereits auf der Warteliste für dieses Produkt",
+        "errorOccurred": "Ein Fehler ist aufgetreten",
+        "expectedLaunchDate": "Voraussichtliches Startdatum:"
+    },
+    "error": {
+        "captcha": {
+            "basic-captcha-invalid": "Captcha-Überprüfung fehlgeschlagen. Bitte versuchen Sie es erneut."
+        }
+    },
+    "zeobv": {
+            "prelaunch": {
+            "buttonLabel": "Zur Warteliste hinzufügen",
+            "confirmationMessage": "Vielen Dank! Sie wurden zur Warteliste hinzugefügt.",
+            "comingSoonLabel": "Demnächst verfügbar",
+            "emailRequired": "E-Mail-Adresse ist erforderlich",
+            "invalidEmail": "Ungültige E-Mail-Adresse",
+            "productRequired": "Produkt-ID ist erforderlich",
+            "alreadySubscribed": "Sie stehen bereits auf der Warteliste für dieses Produkt",
+            "errorOccurred": "Ein Fehler ist aufgetreten",
+            "expectedLaunchDate": "Voraussichtliches Startdatum:"
+        }
+    }
+}

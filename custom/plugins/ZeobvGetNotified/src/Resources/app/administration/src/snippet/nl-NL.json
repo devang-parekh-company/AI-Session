@@ -1,0 +1,27 @@
+{
+    "zeobv-waitlist-settings": {
+        "buttonLabel": "Knoplabel",
+        "confirmationLabel": "Bevestigingsbericht",
+        "comingSoonLabel": "Binnenkort beschikbaar label",
+        "snippetInfo": "Wachtlijst tekstfragmenten kunnen per taal worden bewerkt in het fragmentbeheer.",
+        "editSnippets": "Fragmenten bewerken",
+        "lockedMessage": "Deze functie vereist het Pre-Waitlist Pack. Koop het om deze instellingen te ontgrendelen.",
+        "toggleLabel": "Pre-Launch Wachtlijst inschakelen",
+        "lockedHint": "Koop het Pre-Waitlist Pack om deze functie te ontgrendelen."
+    },
+    "zeobv-pack-purchase": {
+        "infoTitle": "Ontgrendel Premium Pre-Launch Functies",
+        "infoDescription": "Verbeter uw winkel met geavanceerde pre-launch wachtlijstmogelijkheden. Verzamel klantinteresse vóór de productlancering en breng ze automatisch op de hoogte wanneer producten beschikbaar komen.",
+        "packName": "Pre-Launch Wachtlijst Pack",
+        "packDescription": "Bouw anticipatie op en leg klantvraag vast voordat uw producten worden gelanceerd.",
+        "feature1": "Pre-launch product wachtlijst abonnement",
+        "feature2": "Automatische e-mailmeldingen bij productlancering",
+        "feature3": "Abonneebeheer en analyses",
+        "premium": "Premium",
+        "purchased": "Gekocht",
+        "purchaseButton": "Nu kopen",
+        "purchasing": "Bezig met kopen...",
+        "active": "Actief",
+        "viewDetails": "Bekijk details"
+    }
+}

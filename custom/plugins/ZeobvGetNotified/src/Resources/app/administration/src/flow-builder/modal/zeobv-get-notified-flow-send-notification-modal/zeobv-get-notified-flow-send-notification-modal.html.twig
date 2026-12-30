@@ -1,0 +1,115 @@
+{% block sw_flow_mail_send_modal %}
+<sw-modal
+    class="sw-flow-mail-send-modal"
+    :title="$tc('sw-flow.modals.mail.titleSendMail')"
+    @modal-close="onClose"
+>
+    {% block sw_flow_mail_send_modal_mail_template_select %}
+    <sw-entity-single-select
+        v-model:value="mailTemplateId"
+        class="sw-flow-mail-send-modal__mail-template-select"
+        required
+        entity="mail_template"
+        value-property="title"
+        label-property="description"
+        :criteria="mailTemplateCriteria"
+        :label="$tc('sw-flow.modals.mail.labelEmailTemplate')"
+        :placeholder="$tc('sw-flow.modals.mail.placeholderEmailTemplate')"
+        :error="mailTemplateIdError"
+        @update:value="(id, template) => onChangeMailTemplate(id, template)"
+    >
+
+        <template #before-item-list>
+
+            {% block sw_flow_mail_send_modal_mail_template_select_before_list %}
+            <ul class="sw-select-result__item-list">
+                <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
+                <li
+                    class="sw-select-result sw-select-result__create-new-template"
+                    @click="onCreateMailTemplate"
+                >
+                    {{ $tc('sw-flow.modals.mail.titleNewEmailTemplate') }}
+                </li>
+            </ul>
+            {% endblock %}
+        </template>
+
+        <template #selection-label-property="{ item }">
+            <strong>{{ item.translated.description }}</strong>
+            <template v-if="item.translated.description">
+                -
+            </template>
+            {{ item.mailTemplateType.translated.name }}
+        </template>
+
+        <template #result-label-property="{ item, highlightSearchTerm, labelProperty, searchTerm }">
+            <strong>
+                <sw-highlight-text
+                    :text="item.translated.description"
+                    :search-term="searchTerm"
+                />
+            </strong>
+            {{ item.mailTemplateType.translated.name }}
+        </template>
+    </sw-entity-single-select>
+    {% endblock %}
+
+    {% block sw_flow_mail_send_modal_mail_template_detail_link %}
+    <div class="sw-flow-mail-send-modal__mail-template-detail">
+        <router-link
+            v-if="mailTemplateId"
+            target="_blank"
+            rel="noopener"
+            :to="{ name: 'sw.mail.template.detail', params: { id: mailTemplateId } }"
+        >
+            {{ $tc('sw-flow.modals.mail.fieldMailTemplateDetailLink') }}
+        </router-link>
+    </div>
+    {% endblock %}
+
+    {% block sw_flow_mail_send_create_new_template %}
+    <zeobv-get-notified-flow-create-mail-template-modal
+        v-if="showCreateMailTemplateModal"
+        class="sw-flow-mail-send-modal__create-mail-template"
+        @process-finish="onCreateMailTemplateSuccess"
+        @modal-close="onCloseCreateMailTemplateModal"
+    />
+    {% endblock %}
+
+    {% block sw_flow_mail_send_modal_document_warning %}
+    <sw-alert
+        class="sw-flow-mail-send-modal__document_warning"
+        variant="info"
+    >
+        {{ $tc('sw-flow.modals.mail.documentDescription') }}
+    </sw-alert>
+    {% endblock %}
+
+    {% block sw_flow_mail_send_modal_footer %}
+    <template #modal-footer>
+        {% block sw_flow_mail_send_modal_footer_cancel_button %}
+        <sw-button
+            class="sw-flow-mail-send-modal__cancel-button"
+            size="small"
+            @click="onClose"
+        >
+            {{ $tc('global.default.cancel') }}
+        </sw-button>
+        {% endblock %}
+
+        {% block sw_flow_mail_send_modal_footer_save_button %}
+        <sw-button
+            class="sw-flow-mail-send-modal__save-button"
+            variant="primary"
+            size="small"
+            @click="onAddAction"
+        >
+            {{ sequence.id
+                ? $tc('sw-flow.modals.buttonSaveAction')
+                : $tc('sw-flow.modals.buttonAddAction') }}
+        </sw-button>
+        {% endblock %}
+    </template>
+    {% endblock %}
+</sw-modal>
+{% endblock %}

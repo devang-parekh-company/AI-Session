@@ -1,0 +1,21 @@
+{
+  "title": "Code quality rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "custom/**/phpstan.neon*",
+    "custom/**/phpinsights.php",
+    "custom/**/.php-cs-fixer*.php",
+    "custom/**/phpunit.xml*",
+    "custom/**/composer.json",
+    "custom/**/eslint.config.*",
+    "custom/**/tsconfig.json"
+  ],
+  "rules": [
+    "Quality tooling and plugin composer.json: first read `rules/code-quality.json` (PHPStan level 9, PHP Insights 95/90/95/95, PHP CS Fixer, sample configs).",
+    "None of these tools is installed: installing them (`composer require --dev …` at the project root) needs approval first.",
+    "Never lower the PHPStan level, grow a baseline, add blanket ignores or remove PHP Insights checks to make a run pass.",
+    "Plugin `composer.json` must require `shopware/core: ~6.7.0` and pass `composer validate --strict`."
+  ],
+  "check": "`composer validate --strict --working-dir=<plugin>`",
+  "source": "rules/code-quality.json, inventory 2026-12-15 (0 Composer dev packages, no quality configs)."
+}

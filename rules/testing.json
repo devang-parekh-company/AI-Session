@@ -1,0 +1,200 @@
+{
+  "title": "Testing",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Test requirements for plugins. Every significant business-logic change ships with tests."
+      ]
+    },
+    "currentState": {
+      "title": "Current state [Project]",
+      "source": "Project",
+      "content": [
+        "No test tooling or tests exist (no PHPUnit, no `phpunit.xml`, no test directories). Tests become runnable after PHPUnit is installed (see code-quality.json) and a test database exists. Shopware's test bootstrapper appends `_test` to the database name from `DATABASE_URL`, so integration tests use a separate database (`sw_6_7_16_2_test`) and never touch shop data."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "coverageExpectations": {
+          "title": "Coverage expectations",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Quality+",
+                  "text": "New services and business logic: unit tests for success paths, edge cases (empty, null, boundaries) and failure paths (exceptions, invalid input)."
+                },
+                {
+                  "id": 2,
+                  "source": "Quality+",
+                  "text": "Store API routes, Admin API controllers, storefront controllers: integration/functional tests for response status, payload shape, authentication and ACL."
+                },
+                {
+                  "id": 3,
+                  "source": "Quality+",
+                  "text": "Every bug fix includes a regression test that fails without the fix."
+                },
+                {
+                  "id": 4,
+                  "source": "Quality+",
+                  "text": "Plugin lifecycle: an integration test covering install → activate → update → deactivate → uninstall (with and without `keepUserData`), including migrations and custom-field creation/removal."
+                },
+                {
+                  "id": 5,
+                  "source": "Quality+",
+                  "text": "MUST NOT delete, skip or weaken existing tests to make an implementation pass. A test may change only if the requirement changed; state why."
+                }
+              ]
+            }
+          ]
+        },
+        "unitTests": {
+          "title": "Unit tests",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 6,
+                  "source": "Official",
+                  "text": "Unit tests do not boot the kernel or hit the database. Use Shopware stubs: `Shopware\\Core\\Test\\Stub\\DataAbstractionLayer\\StaticEntityRepository`, `Shopware\\Core\\Test\\Stub\\SystemConfigService\\StaticSystemConfigService`, `Generator::generateSalesChannelContext()`."
+                },
+                {
+                  "id": 7,
+                  "source": "Quality+",
+                  "text": "Mock external services (HTTP clients, ERP, payment providers) with test doubles or `MockHttpClient`; tests MUST NOT call real external APIs."
+                }
+              ]
+            }
+          ]
+        },
+        "integrationTests": {
+          "title": "Integration tests",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "Integration tests use `IntegrationTestBehaviour` (kernel + DB transaction rollback); Store API tests use `SalesChannelApiTestBehaviour`; Admin API tests use `AdminApiTestBehaviour`."
+                },
+                {
+                  "id": 9,
+                  "source": "Official",
+                  "text": "Build test data with `Shopware\\Core\\Test\\Stub\\Framework\\IdsCollection` and builders such as `Shopware\\Core\\Content\\Test\\Product\\ProductBuilder` (more in `Shopware\\Core\\Test\\Integration\\Builder\\`), not with hard-coded IDs from the shop database."
+                }
+              ]
+            }
+          ]
+        },
+        "storefrontE2E": {
+          "title": "Storefront / E2E",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 10,
+                  "source": "Quality+",
+                  "text": "Storefront rendering changes get a functional test (request page, assert HTML fragment). Critical checkout or customer flows SHOULD have Playwright E2E tests using Shopware's acceptance test suite."
+                },
+                {
+                  "id": 11,
+                  "source": "Quality+",
+                  "text": "Administration components with logic get Jest unit tests (`@vue/test-utils`), following the core administration test setup."
+                }
+              ]
+            }
+          ]
+        },
+        "running": {
+          "title": "Running",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 12,
+                  "source": "Quality+",
+                  "text": "Run the affected test suites before handing over work and report the actual result; never claim tests passed if they were not run."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "setup": {
+      "title": "Setup",
+      "content": [
+        "`custom/plugins/VendorPluginName/phpunit.xml.dist`:",
+        {
+          "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<phpunit xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:noNamespaceSchemaLocation=\"../../../vendor/phpunit/phpunit/phpunit.xsd\"\n         bootstrap=\"tests/TestBootstrap.php\"\n         cacheDirectory=\"../../../var/cache/phpunit/VendorPluginName\"\n         executionOrder=\"random\"\n         failOnWarning=\"true\"\n         failOnRisky=\"true\">\n    <php>\n        <env name=\"APP_ENV\" value=\"test\" force=\"true\"/>\n        <env name=\"KERNEL_CLASS\" value=\"Shopware\\Core\\Kernel\"/>\n        <env name=\"SYMFONY_DEPRECATIONS_HELPER\" value=\"disabled\"/>\n    </php>\n    <testsuites>\n        <testsuite name=\"unit\"><directory>tests/Unit</directory></testsuite>\n        <testsuite name=\"integration\"><directory>tests/Integration</directory></testsuite>\n    </testsuites>\n    <source>\n        <include><directory>src</directory></include>\n    </source>\n</phpunit>",
+          "language": "xml"
+        },
+        "`tests/TestBootstrap.php`:",
+        {
+          "code": "<?php declare(strict_types=1);\n\nuse Shopware\\Core\\TestBootstrapper;\n\n$loader = (new TestBootstrapper())\n    ->addCallingPlugin()\n    ->addActivePlugins('VendorPluginName')\n    ->setForceInstallPlugins(true)\n    ->bootstrap()\n    ->getClassLoader();\n\n$loader->addPsr4('Vendor\\\\PluginName\\\\Tests\\\\', __DIR__);",
+          "language": "php"
+        },
+        "Test layout mirrors `src/`: `tests/Unit/Service/BadgeLoaderTest.php` tests `src/Service/BadgeLoader.php`."
+      ]
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD follow Arrange–Act–Assert and one behaviour per test; name tests after behaviour (`testReturnsEmptyListForUnknownProduct`).",
+            "SHOULD use data providers (`#[DataProvider]`) for input variations.",
+            "SHOULD scaffold with `bin/console make:plugin:tests`."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Tests against the live shop database.",
+            "Real network calls in tests.",
+            "`markTestSkipped` / `@group disabled` to hide failures.",
+            "Asserting only that \"no exception was thrown\" for logic with observable output."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — unit test with Shopware stub:",
+        {
+          "code": "<?php declare(strict_types=1);\n\nnamespace Vendor\\PluginName\\Tests\\Unit\\Service;\n\nuse PHPUnit\\Framework\\Attributes\\CoversClass;\nuse PHPUnit\\Framework\\TestCase;\nuse Psr\\Log\\NullLogger;\nuse Shopware\\Core\\Content\\Product\\ProductCollection;\nuse Shopware\\Core\\Test\\Generator;\nuse Shopware\\Core\\Test\\Stub\\DataAbstractionLayer\\StaticEntityRepository;\nuse Vendor\\PluginName\\Service\\BadgeLoader;\n\n#[CoversClass(BadgeLoader::class)]\nfinal class BadgeLoaderTest extends TestCase\n{\n    public function testReturnsEmptyListForUnknownProduct(): void\n    {\n        $repository = new StaticEntityRepository([new ProductCollection()]);\n        $loader = new BadgeLoader($repository, new NullLogger());\n\n        $result = $loader->load('0190a1b2c3d4e5f6a7b8c9d0e1f2a3b4', Generator::generateSalesChannelContext());\n\n        static::assertSame([], $result);\n    }\n}",
+          "language": "php"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "P=custom/plugins/VendorPluginName\nvendor/bin/phpunit -c $P/phpunit.xml.dist                                  # all suites\nvendor/bin/phpunit -c $P/phpunit.xml.dist --testsuite unit                 # unit only\nvendor/bin/phpunit -c $P/phpunit.xml.dist --filter testReturnsEmptyListForUnknownProduct   # single test",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Plugin testing: https://developer.shopware.com/docs/guides/plugins/plugins/testing/",
+            "PHPUnit: https://docs.phpunit.de/",
+            "Shopware acceptance test suite (Playwright): https://github.com/shopware/acceptance-test-suite"
+          ]
+        }
+      ]
+    }
+  }
+}

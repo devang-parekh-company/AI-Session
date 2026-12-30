@@ -1,0 +1,34 @@
+{
+    "sw-product": {
+        "detailBase": {
+            "cardTitleStockNotificationsInfo": "Lagerbenachrichtigungen"
+        },
+        "settingsForm": {
+            "labelZeobvGetNotifiedNeverNotify": "Deaktivieren Sie Bestandsbenachrichtigungen",
+            "labelZeobvGetNotifiedMinStockToNotify": "Mindestbestand zum Versenden der Benachrichtigung"
+        },
+         "stockOptimisationNotification": {
+            "notificationTitle": "Viele Menschen warten auf Lager",
+            "notificationText": "Viele Menschen warten darauf, dass dieses Produkt wieder auf Lager ist. Verpasse diese Bestellungen nicht, wir haben die Lösung für dich.",
+            "notificationActionLabel": "Demo-anfrage",
+            "notificationActionLink": "https://go.shpwr.nl/Q01jkxJ_0?utm_source=%source%&utm_medium=notification"
+        },
+        "stockOptimisationAlert": {
+            "alertTitle": "Es gibt %amount% Menschen, die auf dieses Produkt warten.",
+            "alertTitleSingular": "Jemand wartet auf dieses Produkt.",
+            "alertText": "Wenn Sie Probleme damit haben, die richtigen Produkte auf Lager zu haben, haben wir vielleicht eine Lösung für Sie.",
+            "alertDismissLabel": "Nicht mehr anzeigen",
+            "alertActionLabel": "Mehr Details",
+            "alertActionLink": "https://go.shpwr.nl/Q01jkxJ_0?utm_source=%source%&utm_medium=alert"
+        },
+        "preLaunchWaitlist": {
+            "cardTitle": "Pre-Launch Warteliste",
+            "labelPreLaunch": "Pre-Launch",
+            "helpPreLaunch": "<ul style='margin-left:10px'><li>Wenn der Administrator die Vorabveröffentlichung aktiviert und der Lagerbestand größer als 0 ist, wird das Anmeldeformular für die Vorabveröffentlichung im Frontend angezeigt.</li><br><li>Wenn der Administrator die Vorbestellungsfunktion deaktiviert, wird unabhängig davon, ob der Lagerbestand 0 oder größer als 0 ist, eine E-Mail-Benachrichtigung an die Kunden gesendet, die sich während des Vorbestellungszeitraums angemeldet haben.</ul>",
+            "labelExpectedLaunchDate": "Erwartetes Startdatum(optional)",
+            "helpExpectedLaunchDate": "Legen Sie das erwartete Startdatum fest, das den Kunden angezeigt wird",
+            "statusActive": "Pre-Launch aktiv",
+            "statusSubscribers": "{count} Abonnenten"
+        }
+    }
+}

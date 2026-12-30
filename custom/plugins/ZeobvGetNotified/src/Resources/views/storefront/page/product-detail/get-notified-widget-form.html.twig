@@ -1,0 +1,274 @@
+{% block page_product_detail_get_notified_form_inner %}
+
+    {% set allowedDomains = config('ZeobvGetNotified.config.allowedEmailDomains') %}
+    {% set b2bEmployee = context.customer is defined and context.customer and context.customer.extensions.b2bEmployee is defined ? context.customer.extensions.b2bEmployee : null %}
+    {% set isCustomerLoggedIn = context.customer is not null %}
+
+    <script>
+        window.allowedEmailDomains = '{{ allowedDomains|escape('js') }}';
+        window.salesChannelContextCustomerLoggedIn = {{ isCustomerLoggedIn ? 'true' : 'false' }};
+        window.currentCustomerEmail = {% if isCustomerLoggedIn %}
+                {% if b2bEmployee %}
+            '{{ b2bEmployee.email|e('js') }}'
+        {% else %}
+        '{{ context.customer.email|e('js') }}'
+        {% endif %}
+        {% else %}
+        null
+        {% endif %};
+    </script>
+
+    {% set notificationConfirmationMessageTime = config('ZeobvGetNotified.config.notificationConfirmationMessageTime') | json_encode %}
+
+    <form
+        data-zeobv-stock-notification-form
+        data-zeobv-stock-notification-form-options='{"snippets": { "updateSuccessMessage": "{{ "zeo-get-notified.productDetail.updateSuccessMessage"|trans }}", "successMessage": "{{ "zeo-get-notified.productDetail.successMessage"|trans }}", "doubleOptInSuccessMessage": "{{ "zeo-get-notified.productDetail.doubleOptInSuccessMessage"|trans }}", "doubleOptInUpdateSuccessMessage": "{{ "zeo-get-notified.productDetail.doubleOptInUpdateSuccessMessage"|trans }}", "failedMessage": "{{ "zeo-get-notified.productDetail.failedMessage"|trans }}", "invalidEmailMessage": "{{ "zeo-get-notified.productDetail.invalidEmailMessage"|trans }}", "exceptionMessage": "{{ "zeo-get-notified.productDetail.exceptionMessage"|trans }}", "salesChannelDomainsExceptionMessage": "{{ "zeo-get-notified.productDetail.salesChannelDomainsExceptionMessage"|trans }}", "notificationConfirmationMessageTime": {{ notificationConfirmationMessageTime }} }, "subscribeData": { "productId": "{{ product.id }}", "checkProductSubscribedUrl": "{{ url('frontend.zeobv.get-notified.check.product.subscribed.status') }}"}}'
+        action="{{ seoUrl('frontend.zeobv.get-notified.subscribe') }}"
+        data-action="{{ seoUrl('frontend.zeobv.get-notified.subscribe') }}" class="get-notified-widget"
+        id="{{ replaceAddToCart ? 'productDetailPageBuyProductForm' : 'productDetailPageGetNotifiedForm' }}" method="post"
+        novalidate>
+        {% block page_product_detail_get_notified_container %}
+            {% if product.extensions.zeobvGetNotifiedConfig.showTitle %}
+                <div
+                    class="row gx-2">
+                    <div
+                        class="col-12">
+                        <span
+                            class="get-notified-widget-title">{{ "zeo-get-notified.title"|trans|sw_sanitize }}</span>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div
+                class="row gx-2 get-notified-widget-container">
+                {% block page_product_detail_get_notified_quantity_container %}
+                    <div
+                        {% if product.extensions.zeobvGetNotifiedConfig.showQuantityInput %} class="col-4"
+                        {% endif %}>
+                        {% if product.maxPurchase %}
+                            {% set maxQuantity = product.maxPurchase %}
+                        {% else %}
+                            {% set maxQuantity = config('core.cart.maxQuantity') %}
+                        {% endif %}
+
+                        {% if product.minPurchase and product.minPurchase > 0 %}
+                            {% set minQuantity = product.minPurchase %}
+                        {% else %}
+                            {% set minQuantity = 1 %}
+                        {% endif %}
+
+                        {% block page_product_detail_get_notified_quantity %}
+                            {% if product.extensions.zeobvGetNotifiedConfig.showQuantityInput %}
+                                <select
+                                    name="items[{{ product.id }}][quantity]"
+                                    class="form-select product-detail-quantity-select"
+                                    aria-label="{{ "zeo-get-notified.productDetail.quantityAriaLabel"|trans }}"
+                                >
+                                    {% for quantity in range(minQuantity, maxQuantity, product.purchaseSteps) %}
+                                        {% if product.packUnitPlural and quantity > 1 %}
+                                            {% set packUnit = product.packUnitPlural %}
+                                        {% elseif product.packUnit %}
+                                            {% set packUnit = product.packUnit %}
+                                        {% else %}
+                                            {% set packUnit = 'zeo-get-notified.productDetail.unitDefault'|trans %}
+                                        {% endif %}
+
+                                        <option
+                                            value="{{ quantity }}">
+                                            {{ 'zeo-get-notified.productDetail.quantityOption'|trans({'%qty%': quantity, '%unit%': packUnit})|sw_sanitize }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            {% else %}
+                                <input
+                                    type="hidden"
+                                    name="items[{{ product.id }}][quantity]"
+                                    value="{{ product.minPurchase ?? 1 }}">
+                            {% endif %}
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+
+                {% block page_product_detail_get_notified_id_input %}
+                    <input
+                        type="hidden"
+                        name="items[{{ product.id }}][id]"
+                        value="{{ product.id }}"/>
+                {% endblock %}
+
+                {% if not context.customer %}
+                    {% block page_product_detail_get_notified_email_container %}
+                        <div class="col">
+                            <div class="input-group">
+                                <label class="js-form-label form-label visually-hidden" for="backInStockEmail{{ product.id }}">
+                                    {{ "zeo-get-notified.productDetail.emailLabel"|trans }}
+                                </label>
+                                <input
+                                    class="form-control"
+                                    id="backInStockEmail{{ product.id }}"
+                                    type="email"
+                                    name="email"
+                                    required
+                                    placeholder="{{ "zeo-get-notified.productDetail.emailLabel"|trans }}">
+                            </div>
+                        </div>
+                    {% endblock %}
+                {% else %}
+                    <input type="hidden" name="email" value="{{ context.customer.email }}">
+                {% endif %}
+
+                <div class="{% if not context.customer %}col-12 mt-2{% elseif product.extensions.zeobvGetNotifiedConfig.showQuantityInput %}col-8{% else %}col-12{% endif %}">
+                    {% sw_include '@Storefront/storefront/component/captcha/base.html.twig' with { additionalClass : 'col-md-12'} %}
+
+                    {% block page_product_detail_get_notified_button %}
+                        <div
+                            class="d-grid">
+                            <button
+                                class="btn btn-outline-primary btn-notify">
+                                {{ "zeo-get-notified.productDetail.buttonLabel"|trans }}
+                            </button>
+                        </div>
+                    {% endblock %}
+                </div>
+
+                {% if product.extensions.zeobvGetNotifiedConfig.showPrivacyStatement %}
+                    <div
+                        class="col-12">
+                        <span
+                            class="get-notified-widget-conditions">
+                            {{ "zeo-get-notified.privacyNotice"|trans({
+                                '%privacyUrl%': path('frontend.cms.page',{ id: config('core.basicInformation.privacyPage') }),
+                                '%confirmUrl%': path('frontend.cms.page',{ id: config('core.basicInformation.tosPage') })
+                            })|raw }}
+                        </span>
+                    </div>
+                {% endif %}
+            </div>
+        {% endblock %}
+
+        {% block page_product_detail_get_notified_message %}
+            <div
+                id="message-container"
+                role="alert"
+                class="alert d-none">
+                <span
+                    class="icon icon-checkmark-circle">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewbox="0 0 24 24">
+                        <path
+                            fill="#758CA3"
+                            fill-rule="evenodd"
+                            d="M24,12 C24,18.627417 18.627417,24 12,24 C5.372583,24 -7.65539184e-17,18.627417 -8.8817842e-16,12 C5.40562444e-15,5.372583 5.372583,1.21743707e-15 12,0 C18.627417,5.58919772e-16 24,5.372583 24,12 Z M12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 Z M7.70710678,12.2928932 L10,14.5857864 L16.2928932,8.29289322 C16.6834175,7.90236893 17.3165825,7.90236893 17.7071068,8.29289322 C18.0976311,8.68341751 18.0976311,9.31658249 17.7071068,9.70710678 L10.7071068,16.7071068 C10.3165825,17.0976311 9.68341751,17.0976311 9.29289322,16.7071068 L6.29289322,13.7071068 C5.90236893,13.3165825 5.90236893,12.6834175 6.29289322,12.2928932 C6.68341751,11.9023689 7.31658249,11.9023689 7.70710678,12.2928932 Z"></path>
+                    </svg>
+                </span>
+
+                <span
+                    class="icon icon-blocked">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewbox="0 0 24 24">
+                        <path
+                            fill="#758CA3"
+                            fill-rule="evenodd"
+                            d="M12,24 C5.372583,24 -8.8817842e-16,18.627417 -8.8817842e-16,12 C-8.8817842e-16,5.372583 5.372583,-8.8817842e-16 12,-8.8817842e-16 C18.627417,-8.8817842e-16 24,5.372583 24,12 C24,18.627417 18.627417,24 12,24 Z M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M16.2928932,6.29289322 C16.6834175,5.90236893 17.3165825,5.90236893 17.7071068,6.29289322 C18.0976311,6.68341751 18.0976311,7.31658249 17.7071068,7.70710678 L7.70710678,17.7071068 C7.31658249,18.0976311 6.68341751,18.0976311 6.29289322,17.7071068 C5.90236893,17.3165825 5.90236893,16.6834175 6.29289322,16.2928932 L16.2928932,6.29289322 Z"></path>
+                    </svg>
+                </span>
+
+                <div
+                    class="alert-content-container">
+                    <div
+                        id="message-label"
+                        class="alert-content"></div>
+                </div>
+            </div>
+            <div
+                id="message-container-{{ product.id }}"
+                role="alert"
+                class="alert d-none">
+                <span
+                    class="icon icon-checkmark-circle">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewbox="0 0 24 24">
+                        <path
+                            fill="#758CA3"
+                            fill-rule="evenodd"
+                            d="M24,12 C24,18.627417 18.627417,24 12,24 C5.372583,24 -7.65539184e-17,18.627417 -8.8817842e-16,12 C5.40562444e-15,5.372583 5.372583,1.21743707e-15 12,0 C18.627417,5.58919772e-16 24,5.372583 24,12 Z M12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 Z M7.70710678,12.2928932 L10,14.5857864 L16.2928932,8.29289322 C16.6834175,7.90236893 17.3165825,7.90236893 17.7071068,8.29289322 C18.0976311,8.68341751 18.0976311,9.31658249 17.7071068,9.70710678 L10.7071068,16.7071068 C10.3165825,17.0976311 9.68341751,17.0976311 9.29289322,16.7071068 L6.29289322,13.7071068 C5.90236893,13.3165825 5.90236893,12.6834175 6.29289322,12.2928932 C6.68341751,11.9023689 7.31658249,11.9023689 7.70710678,12.2928932 Z"></path>
+                    </svg>
+                </span>
+
+                <div
+                    class="alert-content-container">
+                    <div
+                        id="message-label"
+                        class="alert-content">
+                        {{ "zeo-get-notified.productDetail.alreadySubscribeProduct"|trans }}
+                    </div>
+                </div>
+            </div>
+
+        {% endblock %}
+
+        {% set product = product %}
+
+        {% block page_product_detail_buy_redirect_input %}
+            {# fallback redirect back to detail page is deactivated via js #}
+            <input
+                type="hidden"
+                name="redirectTo"
+                value="frontend.detail.page">
+
+            <input
+                type="hidden"
+                name="redirectParameters"
+                data-redirect-parameters="true"
+                value='{"productId": "{{ product.id }}"}'>
+            <input
+                    type="hidden"
+                    name="domainId"
+                    value="{{ app.request.attributes.get('sw-domain-id') }}">
+
+        {% endblock %}
+
+        {% block page_product_detail_buy_product_buy_info %}
+            <input
+                type="hidden"
+                name="lineItems[{{ product.id }}][id]"
+                value="{{ product.id }}">
+            <input
+                type="hidden"
+                name="lineItems[{{ product.id }}][type]"
+                value="product">
+            <input
+                type="hidden"
+                name="lineItems[{{ product.id }}][referencedId]"
+                value="{{ product.id }}">
+            <input
+                type="hidden"
+                name="lineItems[{{ product.id }}][stackable]"
+                value="1">
+            <input
+                type="hidden"
+                name="lineItems[{{ product.id }}][removable]"
+                value="1">
+        {% endblock %}
+
+        {% block page_product_detail_product_buy_meta %}
+            <input
+                type="hidden"
+                name="product-name"
+                value="{{ product.translated.name }}">
+            <input
+                type="hidden"
+                name="brand-name"
+                value="{{ product.manufacturer.name }}">
+        {% endblock %}
+    </form>
+{% endblock %}

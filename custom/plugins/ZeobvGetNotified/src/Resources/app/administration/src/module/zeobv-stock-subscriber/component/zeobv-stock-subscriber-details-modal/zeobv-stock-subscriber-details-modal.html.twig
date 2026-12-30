@@ -1,0 +1,36 @@
+{% block zeo_stock_subscriber_details_modal %}
+    <sw-modal :title="$tc('zeobv-get-notified.stockSubscriberDetailsModal.modalTitle')"
+              :isLoading="isLoading"
+              @modal-close="onClose">
+        {% block zeo_stock_subscriber_details_modal_products_grid %}
+            <sw-container type="row" class="zeo-stock-subscriber-products-grid">
+
+                {% block zeo_stock_subscriber_details_modal_products_grid_grid %}
+                    <sw-entity-listing :items="entities"
+                                       :columns="columns"
+                                       :fullPage="false"
+                                       :repository="stockSubscriberRepository"
+                                       :criteriaLimit="defaultLimit"
+                                       :showSelection="false"
+                                       :isLoading="isLoading"
+                                       class="zeo-stock-subscriber-products-grid__data-grid">
+
+                        {% block zeo_stock_subscriber_details_modal_products_grid_grid_columns %}
+                            <template #column-salesChannelDomain="{ item }">
+                                {{ item.salesChannelDomain.url }}
+                            </template>
+
+                            <template #column-salesChannel="{ item }">
+                                {{ item.salesChannel.name }}
+                            </template>
+
+                            <template #column-productCount="{ item }">
+                                {{ getQuantityForSubscriber(item) }}
+                            </template>
+                        {% endblock %}
+                    </sw-entity-listing>
+                {% endblock %}
+            </sw-container>
+        {% endblock %}
+    </sw-modal>
+{% endblock %}

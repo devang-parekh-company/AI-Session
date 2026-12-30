@@ -1,0 +1,28 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{% block buy_widget_buy_form %}
+
+    {% if product.extensions.preLaunchConfig and product.extensions.preLaunchConfig.show %}
+        {% sw_include '@ZeobvGStorefrontetNotified/storefront/page/product-detail/prelaunch-widget.html.twig' %}
+    {% elseif product.extensions.zeobvGetNotifiedConfig.show %}
+        {% if not product.extensions.zeobvGetNotifiedConfig.replaceAddToCart %}
+            {{ parent() }}
+        {% endif %}
+
+        {% block buy_widget_buy_form_get_notified %}
+            {% if not product.extensions.zeobvGetNotifiedConfig.replaceAddToCart %}
+                <hr>
+            {% endif %}
+
+            <div class="product-get-notified-form-container">
+                {% sw_include '@Storefront/storefront/page/product-detail/get-notified-widget-form.html.twig' with {
+                    replaceAddToCart: product.extensions.zeobvGetNotifiedConfig.replaceAddToCart,
+                    product: product
+                } %}
+            </div>
+        {% endblock %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+

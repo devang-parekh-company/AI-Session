@@ -1,0 +1,27 @@
+{
+    "zeobv-waitlist-settings": {
+        "buttonLabel": "Button label",
+        "confirmationLabel": "Confirmation message",
+        "comingSoonLabel": "Coming Soon label",
+        "snippetInfo": "Waitlist text snippets can be edited per language in the snippet management.",
+        "editSnippets": "Edit Snippets",
+        "lockedMessage": "This feature requires the Pre-Waitlist Pack. Please purchase it to unlock these settings.",
+        "toggleLabel": "Enable Pre-Launch Waitlist",
+        "lockedHint": "Purchase the Pre-Waitlist Pack to unlock this feature."
+    },
+    "zeobv-pack-purchase": {
+        "infoTitle": "Unlock Premium Pre-Launch Features",
+        "infoDescription": "Enhance your store with advanced pre-launch waitlist capabilities. Collect customer interest before product launch and notify them automatically when products become available.",
+        "packName": "Pre-Launch Waitlist Pack",
+        "packDescription": "Build anticipation and capture customer demand before your products launch.",
+        "feature1": "Pre-launch product waitlist subscription",
+        "feature2": "Automatic email notifications on product launch",
+        "feature3": "Subscriber management and analytics",
+        "premium": "Premium",
+        "purchased": "Purchased",
+        "purchaseButton": "Purchase Now",
+        "purchasing": "Purchasing...",
+        "active": "Active",
+        "viewDetails": "View Details"
+    }
+}

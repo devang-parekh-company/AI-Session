@@ -1,0 +1,99 @@
+{% block zeo_stock_subscriber_list %}
+    <div class="zeobv-stock-subscriber-list">
+        {% block zeo_stock_subscriber_list_content %}
+        
+            {% block zeo_stock_subscriber_list_toolbar %}
+                <div class="zeobv-stock-subscriber-list__toolbar">
+                    <sw-button
+                        variant="primary" 
+                        size="small"
+                        @click="exportData"
+                        :disabled="!total || total === 0">
+                        {{ $tc('zeobv-get-notified.list.exportCsv') }}
+                    </sw-button>
+                </div>
+            {% endblock %}
+
+            <div class="zeobv-stock-subscriber-list__content">
+                {% block zeo_stock_subscriber_list_grid %}
+                    <sw-entity-listing
+                        v-if="entities.length > 0"
+                        ref="zeoEntityGrid"
+                        class="zeobv-stock-subscriber-list-grid"
+                        :items="entities"
+                        :columns="columns"
+                        :fullPage="false"
+                        :repository="repository"
+                        :criteriaLimit="defaultLimit"
+                        :showSelection="true"
+                        :isLoading="isLoading"
+                        @column-sort="onStartSortColumn"
+                        @page-change="onPageChange"
+                        @update-records="updateTotal">
+                        <template #column-salesChannelDomain="{ item }">
+                            {{ item.salesChannelDomain.url }}
+                        </template>
+
+                        <template #column-salesChannel="{ item }">
+                            {{ item.salesChannel.translated.name }}
+                        </template>
+
+                        <template #column-doubleOptInAccepted="{ item }">
+                            <sw-icon
+                                v-if="doubleOptInEnabled && item.doubleOptInAccepted"
+                                name="regular-checkmark"
+                                small
+                                class="is--active"
+                            />
+                            <sw-icon
+                                v-else
+                                name="regular-times"
+                                small
+                                class="is--inactive"
+                            />
+                        </template>
+
+                        <template #column-zeobvStockSubscriptionCount="{ item }">
+                            {{ item.zeobvStockSubscriptionCount }}
+                        </template>
+
+                        <template #column-createdAt="{ item }">
+                            {{ dateFilter(item.createdAt) }}
+                        </template>
+
+                        <template #column-updatedAt="{ item }">
+                            {{ dateFilter(item.updatedAt) }}
+                        </template>
+
+                        <template #actions="{ item }">
+                            {% block zeo_stock_subscriber_list_grid_grid_actions_show %}
+                                <sw-context-menu-item icon="regular-eye"
+                                                      @click="openStockSubscriberProductDetailsModalForItem(item)">
+                                    {% block sw_order_line_items_grid_grid_actions_show_label %}
+                                        {{ $tc('zeobv-get-notified.list.contextMenuShowDetails') }}
+                                    {% endblock %}
+                                </sw-context-menu-item>
+                            {% endblock %}
+                        </template>
+                    </sw-entity-listing>
+                {% endblock %}
+
+                {% block zeobv_stock_subscriber_list_empty_state %}
+                    <sw-empty-state
+                        v-if="!isLoading && !total"
+                        :absolute="false"
+                        :title="$tc('zeobv-get-notified.list.messageEmpty')"
+                    ></sw-empty-state>
+                {% endblock %}
+            </div>
+
+            {% block zeo_stock_subscriber_list_details_modal %}
+                <zeobv-stock-subscriber-product-details-modal 
+                    v-if="detailsModalOpen"
+                    :stockSubscriber="detailsModalItem"
+                    :onClose="closeDetailsModal"
+                ></zeobv-stock-subscriber-product-details-modal>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

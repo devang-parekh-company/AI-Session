@@ -1,0 +1,19 @@
+{
+    "zeobv-get-notified": {
+        "flowBuilder": {
+            "action": {
+                "titleSendNotification": "Benachrichtigung senden",
+                "titleSendDoubleOptIn": "Double Opt-In senden",
+                "descriptionSendNotification": "Senden einer Benachrichtigung an die Abonnenten",
+                "descriptionSendDoubleOptIn": "Senden Sie ein Double-Opt-In an den Abonnenten"
+            }
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "product": "Produkt",
+            "subscriber": "Produktbestand Abonnent",
+            "backInStock": "Wieder auf Lager"
+        }
+    }
+}

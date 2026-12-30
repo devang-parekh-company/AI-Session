@@ -1,0 +1,17 @@
+{% block zeobv_prelaunch_waitlist_confirmation_html %}
+<h2>Vielen Dank für Ihre Anmeldung zur Warteliste!</h2>
+
+{% if product.cover %}
+    {% if product.cover.media %}
+        <img src="{{ product.cover.media.url }}" height="100" alt="Produktbild" />
+    {% endif %}
+{% endif %}
+
+<p>Sie haben sich erfolgreich für die Warteliste angemeldet für:</p>
+
+<h3>{{ product.translated.name }}</h3>
+
+<p>Wir benachrichtigen Sie, sobald dieses Produkt verfügbar ist.</p>
+
+<p>Vielen Dank für Ihr Interesse!</p>
+{% endblock %}

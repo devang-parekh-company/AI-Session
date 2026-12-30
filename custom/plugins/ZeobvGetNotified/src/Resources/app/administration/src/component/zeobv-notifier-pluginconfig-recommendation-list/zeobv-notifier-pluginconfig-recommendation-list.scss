@@ -1,0 +1,29 @@
+.plugin-recommendation-list {
+    .sw-plugin-card__icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .sw-plugin-card__label {
+        font-size: 15px;
+        line-height: 18px;
+    }
+
+    .sw-plugin-card__manufacturer {
+        display: none;
+    }
+
+    .sw-plugin-card__info {
+        justify-content: space-between;
+    }
+
+    .bottom {
+        display: flex;
+        flex: 1;
+        align-items: flex-end;
+    }
+
+    .sw-container {
+        grid-template-columns: 92px 1fr;
+    }
+}

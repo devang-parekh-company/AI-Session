@@ -1,0 +1,43 @@
+{% block zeobv_waitlist_subscriber_overview %}
+    <sw-page class="zeobv-waitlist-subscriber-overview">
+        {% block zeobv_waitlist_subscriber_overview_smart_bar_header %}
+            <template #smart-bar-header>
+                <h2>
+                    <sw-icon
+                        v-if="isDetailPage"
+                        name="regular-chevron-left-xs"
+                        small
+                        class="sw-page__smart-bar-back-btn"
+                        style="cursor: pointer;"
+                        @click="$router.push({ name: 'zeobv.waitlist.subscriber.index.list' })"
+                    />
+                    {{ $tc('zeobv-waitlist.general.mainMenuItemLabel') }}
+                </h2>
+            </template>
+        {% endblock %}
+
+        {% block zeobv_waitlist_subscriber_overview_smart_bar_actions %}
+            <template #smart-bar-actions>
+                <sw-button 
+                    v-if="isListPage" 
+                    @click="onExportAllCSV" 
+                    variant="primary">
+                    {{ $tc('zeobv-waitlist.list.exportAllCSV') }}
+                </sw-button>
+                
+                <sw-button 
+                    v-if="isDetailPage" 
+                    @click="onExportCSV" 
+                    variant="primary">
+                    {{ $tc('zeobv-waitlist.detail.exportCSV') }}
+                </sw-button>
+            </template>
+        {% endblock %}
+
+        {% block zeobv_waitlist_subscriber_overview_content %}
+            <template #content>
+                <router-view ref="routerView"></router-view>
+            </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

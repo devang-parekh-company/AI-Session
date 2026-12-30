@@ -1,0 +1,53 @@
+.get-notified-widget {
+    #message-container {
+        margin: 15px 0 15px;
+        &.alert-success {
+            .icon-checkmark-circle {
+                display: block;
+            }
+            .icon-blocked {
+                display: none;
+            }
+        }
+        &.alert-danger {
+            .icon-blocked {
+                display: block;
+            }
+            .icon-checkmark-circle {
+                display: none;
+            }
+        }
+    }
+
+    &-title {
+        font-weight: 700;
+    }
+
+    &-container {
+        margin-bottom: 1rem;
+    }
+
+    &-conditions {
+        color: $text-muted;
+        font-size: 11px;
+    }
+}
+
+.btn-notify {
+    font-size: 1rem;
+    border-radius: 3px;
+}
+
+.product-detail-configurator-option {
+    position: relative;
+}
+
+.zeobv-get-notified-bell {
+    position: absolute;
+    right: 5px;
+    top: 0;
+
+    .icon {
+        width: 10px;
+    }
+}

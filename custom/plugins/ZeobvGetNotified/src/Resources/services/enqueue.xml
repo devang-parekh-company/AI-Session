@@ -1,0 +1,71 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <service id="Zeobv\GetNotified\ScheduledTasks\Tasks\StockSubscriber\NotificationTask">
+            <tag name="shopware.scheduled.task" />
+        </service>
+
+        <service id="Zeobv\GetNotified\ScheduledTasks\Handlers\StockSubscriber\NotificationTaskHandler">
+            <argument>%kernel.environment%</argument>
+            <argument type="service" id="scheduled_task.repository" />
+            <argument type="service" id="sales_channel.repository" />
+            <argument type="service" id="sales_channel.product.repository" />
+            <argument type="service" id="zeo_stock_subscriber_product.repository" />
+            <argument type="service" id="Zeobv\GetNotified\Service\StockSubscriptionService" />
+            <argument type="service" id="Shopware\Core\System\SalesChannel\Context\CachedSalesChannelContextFactory" />
+            <argument type="service" id="Shopware\Core\Checkout\Cart\CartRuleLoader" />
+            <argument type="service" id="logger" />
+
+            <tag name="messenger.message_handler" />
+        </service>
+
+        <service id="Zeobv\GetNotified\MessageBus\Handler\DoubleOptInHandler">
+            <argument type="service" id="Zeobv\GetNotified\Service\MailService" />
+            <argument type="service" id="logger" />
+
+            <tag name="messenger.message_handler" />
+        </service>
+
+        <service id="Zeobv\GetNotified\MessageBus\Handler\ProductSubCountHandler">
+            <argument type="service" id="product.repository" />
+            <argument type="service" id="Doctrine\DBAL\Connection" />
+
+            <tag name="messenger.message_handler" />
+        </service>
+
+
+        <service id="Zeobv\GetNotified\ScheduledTasks\Tasks\RemoveDoubleOptinNotConfim\RemoveDoubleOptinNotConfimTask">
+            <tag name="shopware.scheduled.task" />
+        </service>
+
+        <service id="Zeobv\GetNotified\ScheduledTasks\Handlers\RemoveDoubleOptinNotConfim\RemoveDoubleOptinNotConfimTaskHandler">
+            <argument>%kernel.environment%</argument>
+            <argument type="service" id="scheduled_task.repository" />
+            <argument type="service" id="sales_channel.repository" />
+
+            <argument type="service" id="Zeobv\GetNotified\Service\StockSubscriptionService" />
+
+            <argument type="service" id="logger" />
+            <argument type="service" id="zeo_stock_subscriber.repository" />
+
+            <tag name="messenger.message_handler" />
+        </service>
+
+        <service id="Zeobv\GetNotified\ScheduledTasks\Tasks\WaitlistSubscriber\LaunchNotificationTask">
+            <tag name="shopware.scheduled.task" />
+        </service>
+
+        <service id="Zeobv\GetNotified\ScheduledTasks\Handlers\WaitlistSubscriber\LaunchNotificationTaskHandler">
+            <argument type="service" id="scheduled_task.repository" />
+            <argument type="service" id="logger" />
+            <argument type="service" id="zeo_waitlist_subscriber.repository" />
+            <argument type="service" id="product.repository" />
+            <argument type="service" id="Zeobv\GetNotified\Service\WaitlistEmailService" />
+
+            <tag name="messenger.message_handler" />
+        </service>
+    </services>
+</container>

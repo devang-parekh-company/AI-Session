@@ -1,0 +1,50 @@
+.zeobv-pack-purchase {
+    .pack-box {
+        padding: 16px;
+        border: 1px solid #ffc107;
+        border-radius: 4px;
+        background: #fffbf0;
+        text-align: center;
+        max-width: 250px;
+
+        &--purchased {
+            border-color: #37d046;
+            background: #f0fdf4;
+        }
+
+        &__icon {
+            margin-bottom: 12px;
+            color: #ffc107;
+
+            .pack-box--purchased & {
+                color: #37d046;
+            }
+        }
+
+        &__title {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 0 8px;
+        }
+
+        &__description {
+            font-size: 12px;
+            color: #52667a;
+            margin: 0 0 12px;
+        }
+
+        &__badge {
+            margin-bottom: 12px;
+        }
+
+        &__button {
+            width: 100%;
+        }
+
+        &__purchased-info {
+            color: #37d046;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    }
+}

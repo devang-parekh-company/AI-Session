@@ -1,0 +1,19 @@
+{
+    "zeobv-get-notified": {
+        "flowBuilder": {
+            "action": {
+                "titleSendNotification": "Notificatie verzenden",
+                "titleSendDoubleOptIn": "Dubbele opt-in verzenden",
+                "descriptionSendNotification": "Een melding naar de abonnees sturen",
+                "descriptionSendDoubleOptIn": "Stuur een dubbele opt-in naar de abonnee"
+            }
+        }
+    },
+    "sw-flow": {
+        "triggers": {
+            "product": "Product",
+            "subscriber": "Voorraad abonnee",
+            "backInStock": "Terug in voorraad"
+        }
+    }
+}

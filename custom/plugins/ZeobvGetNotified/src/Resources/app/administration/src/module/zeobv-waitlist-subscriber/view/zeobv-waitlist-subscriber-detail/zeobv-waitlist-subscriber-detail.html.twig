@@ -1,0 +1,46 @@
+{% block zeobv_waitlist_subscriber_detail %}
+    <div class="zeobv-waitlist-subscriber-detail">
+    
+        <sw-card 
+            v-if="product" 
+            :title="$tc('zeobv-waitlist.detail.productInfo')"
+            position-identifier="zeobv-product-info"
+            class="zeobv-product-info-card">
+            <router-link :to="{ name: 'sw.product.detail', params: { id: product.id } }">
+                {{ getProductDisplayName() }}
+            </router-link>
+        </sw-card>
+
+        <sw-card 
+            :title="$tc('zeobv-waitlist.detail.subscribers')"
+            position-identifier="zeobv-subscribers-list">
+            <template #grid>
+                <sw-data-grid
+                    v-if="subscribers.length > 0"
+                    :dataSource="subscribers"
+                    :columns="subscriberColumns"
+                    :showSelection="false"
+                    :isLoading="isLoading">
+                    
+                    <template #column-createdAt="{ item }">
+                        {{ item && item.createdAt ? new Date(item.createdAt).toLocaleString() : '-' }}
+                    </template>
+
+                    <template #actions="{ item }">
+                        <sw-context-menu-item 
+                            v-if="item"
+                            variant="danger" 
+                            @click="onDeleteSubscriber(item)">
+                            {{ $tc('global.default.delete') }}
+                        </sw-context-menu-item>
+                    </template>
+                </sw-data-grid>
+            </template>
+
+            <sw-empty-state
+                v-if="!isLoading && subscribers.length === 0"
+                :title="$tc('zeobv-waitlist.list.noSubscribers')">
+            </sw-empty-state>
+        </sw-card>
+    </div>
+{% endblock %}

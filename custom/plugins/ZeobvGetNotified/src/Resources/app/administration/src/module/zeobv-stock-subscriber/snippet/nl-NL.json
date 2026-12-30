@@ -1,0 +1,82 @@
+{
+    "zeobv-get-notified": {
+        "overview": {
+            "tabList": "Overzicht",
+            "tabInsights": "Analyse"
+        },
+        "general": {
+            "mainMenuItemLabel": "Voorraad abonnees",
+            "mainMenuItemDescription": "",
+            "description": "Krijg hier inzicht in de aandelenabonnees van uw product.",
+            "listTitle": "Voorraad abonnees overzicht",
+            "titleSidebarItemRefresh": "Verversen",
+            "unexpectedErrorTitle": "Oeps, er is iets mis gegaan...",
+            "statusOK": "De scheduler is actief, voor het laatst uitgevoerd op {datetime}",
+            "statusNOK": "De scheduler is niet actief, voor het laatst uitgevoerd op {datetime}. Zet alstublieft de status van de 'zeo_get_notified.stock_subscriber_notification_task' terug naar 'scheduled' in de tabel 'scheduled_task'.",
+            "statusNever": "De notificatie taak is nog nooit uitgevoerd. Als dit niet verandert in de komende paar minuten, controleer dan de 'scheduled_task' tabel voor de 'zeo_get_notified.stock_subscriber_notification_task' taak.",
+            "statusDisabled": "Notificaties zijn uitgeschakeld voor dit verkoopkanaal."
+        },
+        "list": {
+            "messageEmpty": "Geen abonnees op een van uw producten gevonden",
+            "contextMenuShowDetails": "Toon details",
+            "exportCsv": "CSV exporteren",
+            "column": {
+                "email": "E-mail",
+                "products": "Subscription count",
+                "salesChannelDomain": "Shop",
+                "salesChannel": "Sales channel",
+                "productCount": "Gevraagde hoeveelheid",
+                "subscriptionCount": "Aantal inschrijvingen",
+                "doubleOptInAccepted": "Opted-in",
+                "createdAt": "Eerste inschrijving op",
+                "updatedAt": "Laatste inschrijving op"
+            }
+        },
+        "stockSubscriberProductDetailsModal": {
+            "modalTitle": "Product overzicht voor",
+            "loadingPropertyText": "Data wordt geladen...",
+            "column": {
+                "productName": "Product",
+                "quantity": "Gevraagde hoeveelheid",
+                "notified": "Op de hoogte gesteld"
+            }
+        },
+        "stockSubscriberDetailsModal": {
+            "modalTitle": "Details",
+            "loadingPropertyText": "Data wordt geladen..."
+        },
+        "insights": {
+            "listTitle": "Inzicht in abonnementen op productvoorraden",
+            "searchTypeLabel": "Product abonnementen",
+            "searchTypePlaceholder": "Voer een (deel van een) productnummer or naam in...",
+            "column": {
+                "columnInStock": "Voorraad toerijkend",
+                "columnAvailableStock": "Beschikbare voorraad",
+                "columnCustomersNotified": "Notificaties verstuurd",
+                "columnCustomersWaiting": "Wachtende klanten",
+                "columnQuantityRequested": "Voorraad in afwachting",
+                "columnZeobvFirstSubscribedToAt": "Eerste abonnement op",
+                "columnZeobvLastSubscribedToAt": "Laatste abonnement op"
+            }
+        },
+        "config": {
+            "info": {
+                "title": "Hallo ##userName##, Welkom bij de plugin configuratie!",
+                "description": "Gebruik de configuratievelden hieronder om de plugin aan uw wensen aan te passen.",
+                "btnSupport": "Neem contact op",
+                "descriptionFooter": "Hebt u vragen, ideeën of loopt u tegen een probleem aan, aarzel dan niet om contact met ons op te nemen via het Shopware support portal."
+            }
+        },
+        "vitalsCheck": {
+            "errorTitle": "Terug op voorraad notificaties worden niet verzonden",
+            "taskNotFound": "De taak ontbreekt in de scheduled_task tabel. Installeer de plugin opnieuw of corrigeer het probleem handmatig.",
+            "taskFailed": "De taak is mislukt. Zet de status terug naar 'scheduled' en controleer de logs voor meer informatie om te voorkomen dat dit opnieuw gebeurt.",
+            "schedulerNotWorking": "De geplande taak wordt niet uitgevoerd. Controleer of de planner correct is geconfigureerd.",
+            "taskNotScheduled": "De taak wordt niet gepland door de planner. Zorg ervoor dat de scheduler correct is geconfigureerd.",
+            "repairFailed": "Er is een probleem met de taak en de automatische reparatie is mislukt. Neem contact op met support."
+        },
+        "knowledgeBasePluginConfig": {
+            "buttonLabel": "Plugin-gids en veelgestelde vragen"
+        }
+    }
+}

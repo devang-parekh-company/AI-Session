@@ -1,0 +1,22 @@
+{% block zeobv_pack_purchase %}
+<div class="zeobv-pack-purchase" id="zeobv-premium-pack-card">
+    <div class="pack-box" :class="{ 'pack-box--purchased': isPurchased }">
+        <div class="pack-box__icon">
+            <sw-icon :name="isPurchased ? 'regular-check-circle' : 'regular-lock'" size="24"></sw-icon>
+        </div>
+        <h3 class="pack-box__title">{{ pack.name }}</h3>
+        <p class="pack-box__description">{{ pack.description }}</p>
+        <div class="pack-box__badge">
+            <sw-label :variant="isPurchased ? 'success' : 'warning'" size="small">
+                {{ isPurchased ? 'Purchased' : 'Premium' }}
+            </sw-label>
+        </div>
+        <sw-button v-if="!isPurchased" variant="primary" size="small" class="pack-box__button" @click="purchasePack" :disabled="pack.purchasing">
+            {{ pack.purchasing ? 'Purchasing...' : 'Purchase' }}
+        </sw-button>
+        <div v-else class="pack-box__purchased-info">
+            ✓ Active
+        </div>
+    </div>
+</div>
+{% endblock %}

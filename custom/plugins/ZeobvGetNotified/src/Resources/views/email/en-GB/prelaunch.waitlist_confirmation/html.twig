@@ -1,0 +1,17 @@
+{% block zeobv_prelaunch_waitlist_confirmation_html %}
+<h2>Thank you for joining the waitlist!</h2>
+
+{% if product.cover %}
+    {% if product.cover.media %}
+        <img src="{{ product.cover.media.url }}" height="100" alt="Product image" />
+    {% endif %}
+{% endif %}
+
+<p>You've successfully joined the waitlist for:</p>
+
+<h3>{{ product.translated.name }}</h3>
+
+<p>We'll notify you as soon as this product becomes available.</p>
+
+<p>Thank you for your interest!</p>
+{% endblock %}

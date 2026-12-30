@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-product-description-reviews.html.twig' %}
+
+{% block element_product_description_reviews_tabs_content_container %}
+    {% block element_product_description_reviews_static_sale_banner %}
+        {% if element.data.product %}
+            <div class="static-sale-banner alert alert-info" role="note">
+                {{ 'Sale on Christmas'|e }}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {{ parent() }}
+{% endblock %}

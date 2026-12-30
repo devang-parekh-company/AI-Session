@@ -1,0 +1,31 @@
+{
+    "zeobv-waitlist": {
+        "general": {
+            "mainMenuItemLabel": "Pre-Launch Waitlist",
+            "mainMenuItemDescription": "Manage pre-launch waitlist subscribers"
+        },
+        "detail": {
+            "productInfo": "Product Information",
+            "subscribers": "Subscribers",
+            "exportCSV": "Export CSV"
+        },
+        "list": {
+            "title": "Pre-Launch Waitlist Subscribers",
+            "columnProduct": "Product",
+            "columnSubscribers": "Subscribers",
+            "columnActions": "Actions",
+            "viewSubscribers": "View Subscribers",
+            "subscriberEmail": "Email",
+            "subscriberStatus": "Status",
+            "subscriberDate": "Date Subscribed",
+            "subscriberProduct": "Product",
+            "noSubscribers": "No subscribers yet",
+            "exportAllCSV": "Export All to CSV",
+            "columnLanguage": "Language"
+        },
+        "notification": {
+            "deleteSuccess": "Subscriber deleted successfully",
+            "deleteError": "Failed to delete subscriber"
+        }
+    }
+}

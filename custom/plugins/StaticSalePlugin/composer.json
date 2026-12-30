@@ -1,0 +1,27 @@
+{
+    "name": "static-sale-plugin/static-sale-plugin",
+    "description": "static-sale-plugin/static-sale-plugin",
+    "type": "shopware-platform-plugin",
+    "version": "0.1.0",
+    "license": "proprietary",
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "StaticSalePlugin\\StaticSalePlugin",
+        "label": {
+            "de-DE": "StaticSalePlugin",
+            "en-GB": "StaticSalePlugin"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "StaticSalePlugin\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "StaticSalePlugin\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "js/zeobv-get-notified.js",
+    "name": "zeobv-get-notified",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "css/zeobv-get-notified.css"
+    ]
+  }
+}

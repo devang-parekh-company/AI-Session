@@ -1,0 +1,366 @@
+{
+  "title": "Shopware Development",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Architecture rules for Shopware 6.7 plugins in `/var/www/html/sw67162/custom/plugins/`. Covers structure, lifecycle, DI, decoration, events, APIs, scheduled tasks, queues, configuration, custom fields, sales-channel compatibility and upgrade safety. Database, storefront and administration details live in their own files."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "coreProtection": {
+          "title": "Core protection",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Official",
+                  "text": "MUST NOT modify files in `vendor/` or Shopware core. Use extension points: events, decoration, entity extensions, Twig block overrides, admin component overrides."
+                },
+                {
+                  "id": 2,
+                  "source": "Project",
+                  "text": "MUST NOT edit generated output in `public/bundles/`, `public/theme/` or `var/`."
+                }
+              ]
+            }
+          ]
+        },
+        "pluginStructure": {
+          "title": "Plugin structure",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 3,
+                  "source": "Official",
+                  "text": "One plugin per feature domain, in `custom/plugins/<VendorPluginName>/`. Scaffold with `bin/console plugin:create <VendorPluginName>` and the `make:plugin:*` commands."
+                },
+                {
+                  "id": 4,
+                  "source": "Official",
+                  "text": "Plugin `composer.json` MUST contain:",
+                  "examples": [
+                    {
+                      "code": "{\n    \"name\": \"vendor/plugin-name\",\n    \"type\": \"shopware-platform-plugin\",\n    \"license\": \"proprietary\",\n    \"version\": \"1.0.0\",\n    \"require\": { \"shopware/core\": \"~6.7.0\" },\n    \"autoload\": { \"psr-4\": { \"Vendor\\\\PluginName\\\\\": \"src/\" } },\n    \"extra\": {\n        \"shopware-plugin-class\": \"Vendor\\\\PluginName\\\\VendorPluginName\",\n        \"label\": { \"en-GB\": \"Plugin label\", \"de-DE\": \"Plugin-Bezeichnung\" }\n    }\n}",
+                      "language": "json"
+                    }
+                  ]
+                },
+                {
+                  "id": 5,
+                  "source": "Project",
+                  "text": "Install plugins through the Composer path repository: `composer require vendor/plugin-name` from the project root, then `bin/console plugin:refresh && bin/console plugin:install --activate VendorPluginName`."
+                },
+                {
+                  "id": 6,
+                  "source": "Quality+",
+                  "text": "Use a vendor prefix consistently in class names, DB tables (`vendor_*`), config keys, snippet keys, custom field names and event names."
+                }
+              ]
+            },
+            "Standard layout:",
+            {
+              "code": "custom/plugins/VendorPluginName/\n├── composer.json  CHANGELOG.md  README.md\n├── phpstan.neon  phpinsights.php  .php-cs-fixer.dist.php  phpunit.xml.dist\n├── src/\n│   ├── VendorPluginName.php\n│   ├── Core/Content/<Entity>/          # Definition, Entity, Collection\n│   ├── Extension/                      # EntityExtensions\n│   ├── Migration/\n│   ├── Service/  Subscriber/  Controller/  Route/\n│   ├── ScheduledTask/  MessageQueue/\n│   └── Resources/\n│       ├── config/ (services.xml, config.xml, routes.xml)\n│       ├── views/  snippet/\n│       └── app/ (storefront/, administration/)\n└── tests/",
+              "language": "text"
+            }
+          ]
+        },
+        "lifecycle": {
+          "title": "Lifecycle",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 7,
+                  "source": "Official",
+                  "text": "Lifecycle methods (`install`, `postInstall`, `update`, `postUpdate`, `activate`, `deactivate`, `uninstall`) MUST call `parent::` and MUST be idempotent."
+                },
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "`uninstall()` MUST return early when `$uninstallContext->keepUserData()` is true; only then drop tables, custom fields, config and media."
+                },
+                {
+                  "id": 9,
+                  "source": "Official",
+                  "text": "Schema changes MUST go into migrations, never into lifecycle methods."
+                }
+              ]
+            }
+          ]
+        },
+        "dependencyInjection": {
+          "title": "Dependency injection",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 10,
+                  "source": "Official",
+                  "text": "Register services in `src/Resources/config/services.xml` (or `services.php`). Use constructor injection; MUST NOT pull services from the container at runtime."
+                },
+                {
+                  "id": 11,
+                  "source": "Official",
+                  "text": "Inject repositories by service ID `<entity_name>.repository` and type `EntityRepository`."
+                },
+                {
+                  "id": 12,
+                  "source": "Official",
+                  "text": "Services are private by default; make a service public only when Shopware requires it (e.g. controllers via `setContainer`)."
+                },
+                {
+                  "id": 13,
+                  "source": "Project",
+                  "text": "Verify that every service ID, class and event exists in 6.7.16.2 before using it: `bin/console debug:container <id>`, `bin/console debug:event-dispatcher <event>`, or search `vendor/shopware/`."
+                }
+              ]
+            }
+          ]
+        },
+        "decoration": {
+          "title": "Decoration",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 14,
+                  "source": "Official",
+                  "text": "Decorate services that expose an `Abstract*` class (Store API routes, many core services): extend the abstract class, implement `getDecorated()`, delegate to the inner service, and register with `decorates=\"...\"`."
+                },
+                {
+                  "id": 15,
+                  "source": "Official",
+                  "text": "MUST NOT extend concrete core classes to override behaviour, and MUST NOT decorate services marked `@internal` or `@final`."
+                }
+              ]
+            }
+          ]
+        },
+        "events": {
+          "title": "Events",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 16,
+                  "source": "Official",
+                  "text": "Subscribers implement `EventSubscriberInterface`, contain no business logic and delegate to services."
+                },
+                {
+                  "id": 17,
+                  "source": "Official",
+                  "text": "Prefer specific events (e.g. `ProductEvents::PRODUCT_LOADED_EVENT`, `CheckoutOrderPlacedEvent`, page-loaded events) over generic kernel events."
+                },
+                {
+                  "id": 18,
+                  "source": "Official",
+                  "text": "Use the Flow Builder (flow actions) for configurable business automation instead of hard-coded subscriber chains where the merchant should control behaviour."
+                }
+              ]
+            }
+          ]
+        },
+        "storeAPIAndAdminAPI": {
+          "title": "Store API and Admin API",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 19,
+                  "source": "Official",
+                  "text": "Store API routes: abstract route class + concrete route, class-level `#[Route(defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [StoreApiRouteScope::ID]])]`, path `/store-api/...`, name `store-api.<area>.<action>`, return a `StoreApiResponse` subclass."
+                },
+                {
+                  "id": 20,
+                  "source": "Official",
+                  "text": "Admin API controllers use `ApiRouteScope::ID`, path `/api/_action/<vendor>/...`, and enforce ACL with `_acl` route defaults."
+                },
+                {
+                  "id": 21,
+                  "source": "Official",
+                  "text": "Store API routes MUST respect `SalesChannelContext` (sales channel, language, currency, customer)."
+                }
+              ]
+            }
+          ]
+        },
+        "scheduledTasksAndQueues": {
+          "title": "Scheduled tasks and queues",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 22,
+                  "source": "Official",
+                  "text": "Scheduled task = `ScheduledTask` subclass (`getTaskName()`, `getDefaultInterval()`) + handler extending `ScheduledTaskHandler` with `#[AsMessageHandler(handles: MyTask::class)]` and implementing `run()`."
+                },
+                {
+                  "id": 23,
+                  "source": "Official",
+                  "text": "Scheduled task interval MUST be at least 3600 s (Shopware PHPStan rule `ScheduledTaskTooLowIntervalRule`)."
+                },
+                {
+                  "id": 24,
+                  "source": "Official",
+                  "text": "For custom rescheduling implement `DynamicallyScheduledTaskHandler`; MUST NOT override the deprecated `rescheduleTask()` hook."
+                },
+                {
+                  "id": 25,
+                  "source": "Official",
+                  "text": "Expensive work runs asynchronously: messages implement `AsyncMessageInterface` (or `LowPriorityMessageInterface`), handlers use `#[AsMessageHandler]`. Messages carry IDs, not entities."
+                }
+              ]
+            }
+          ]
+        },
+        "systemConfiguration": {
+          "title": "System configuration",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 26,
+                  "source": "Official",
+                  "text": "Plugin settings are defined in `src/Resources/config/config.xml` and read with `SystemConfigService` typed getters (`getString`, `getInt`, `getFloat`, `getBool`) using key `VendorPluginName.config.<key>` and the current sales channel ID."
+                }
+              ]
+            }
+          ]
+        },
+        "customFields": {
+          "title": "Custom fields",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 27,
+                  "source": "Official",
+                  "text": "Custom field sets are created in `install()`/`update()` via the `custom_field_set.repository` with deterministic IDs or a name check (idempotent), and removed in `uninstall()` only when user data is not kept."
+                },
+                {
+                  "id": 28,
+                  "source": "Official",
+                  "text": "Use custom fields for simple, merchant-visible extra data; use entity extensions with own tables for relational or high-volume data."
+                }
+              ]
+            }
+          ]
+        },
+        "salesChannelsLanguagesCurrencies": {
+          "title": "Sales channels, languages, currencies",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 29,
+                  "source": "Official",
+                  "text": "Code MUST work for any number of sales channels, languages and currencies: read config per sales channel, use translated fields, use `$salesChannelContext->getCurrency()` and price objects, never hard-coded IDs."
+                },
+                {
+                  "id": 30,
+                  "source": "Project",
+                  "text": "Changes MUST keep both existing sales channels working: shop 1 (Storefront) and Headless (Store API only)."
+                }
+              ]
+            }
+          ]
+        },
+        "upgradeSafety": {
+          "title": "Upgrade safety",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 31,
+                  "source": "Official",
+                  "text": "MUST NOT use APIs annotated `@internal` or `@deprecated tag:v6.8.0` when a replacement exists."
+                },
+                {
+                  "id": 32,
+                  "source": "Quality+",
+                  "text": "Follow semantic versioning in plugin `composer.json` and record every release in `CHANGELOG.md`."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD use `make:plugin:*` generators, then adapt the output to these rules.",
+            "SHOULD keep controllers and subscribers thin; business logic in services with interfaces.",
+            "SHOULD use attribute-based entities (`#[Entity]`) for simple new entities; classic definitions remain fully supported.",
+            "SHOULD provide a plugin `README.md` with features, configuration and dependencies."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Editing core/vendor files, or copying core classes into a plugin to change them.",
+            "`$container->get()` / service locator in business code.",
+            "Hard-coded sales channel, language, currency or entity IDs.",
+            "Schema changes in lifecycle methods.",
+            "Decorating `@internal` services."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — Store API route with decoration support:",
+        {
+          "code": "<?php declare(strict_types=1);\n\nnamespace Vendor\\PluginName\\Route;\n\nuse Shopware\\Core\\Framework\\Routing\\StoreApiRouteScope;\nuse Shopware\\Core\\PlatformRequest;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Symfony\\Component\\HttpFoundation\\Request;\nuse Symfony\\Component\\Routing\\Attribute\\Route;\n\n#[Route(defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [StoreApiRouteScope::ID]])]\nfinal class BadgeRoute extends AbstractBadgeRoute\n{\n    public function __construct(private readonly BadgeLoader $loader)\n    {\n    }\n\n    public function getDecorated(): AbstractBadgeRoute\n    {\n        throw new DecorationPatternException(self::class);\n    }\n\n    #[Route(path: '/store-api/vendor/badge', name: 'store-api.vendor.badge', methods: [Request::METHOD_POST])]\n    public function load(Request $request, SalesChannelContext $context): BadgeRouteResponse\n    {\n        return new BadgeRouteResponse($this->loader->load($context));\n    }\n}",
+          "language": "php"
+        },
+        "(`DecorationPatternException`: `Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException`.)",
+        "Correct — uninstall respecting user data:",
+        {
+          "code": "public function uninstall(UninstallContext $uninstallContext): void\n{\n    parent::uninstall($uninstallContext);\n\n    if ($uninstallContext->keepUserData()) {\n        return;\n    }\n\n    $this->removeCustomFields($uninstallContext->getContext());\n}",
+          "language": "php"
+        },
+        "Incorrect:",
+        {
+          "code": "// Service locator, hard-coded ID, no sales-channel scope\n$repo = $this->container->get('product.repository');\n$enabled = $this->systemConfig->get('VendorPluginName.config.enabled'); // ignores sales channel, untyped",
+          "language": "php"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "bin/console plugin:refresh && bin/console plugin:list\nbin/console plugin:install --activate VendorPluginName\nbin/console lint:container\nbin/console debug:container --tag=kernel.event_subscriber\nbin/console dal:validate\nbin/console scheduled-task:register && bin/console scheduled-task:list",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Plugin base guide: https://developer.shopware.com/docs/guides/plugins/plugins/plugin-base-guide.html",
+            "Plugin fundamentals (DI, events, decoration, scheduled tasks, configuration): https://developer.shopware.com/docs/guides/plugins/plugins/plugin-fundamentals/",
+            "Store API routes: https://developer.shopware.com/docs/guides/plugins/plugins/framework/store-api/",
+            "Custom fields: https://developer.shopware.com/docs/guides/plugins/plugins/framework/custom-field/",
+            "Message queue: https://developer.shopware.com/docs/guides/hosting/infrastructure/message-queue.html"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{% block zeobv_stock_subscriber_product_details_modal %}
+    <sw-modal :title="$tc('zeobv-get-notified.stockSubscriberProductDetailsModal.modalTitle') + ' ' + stockSubscriber.email"
+              :isLoading="isLoading"
+              @modal-close="onClose">
+        {% block zeobv_stock_subscriber_product_details_modal_products_grid %}
+            <sw-container type="row" class="zeo-stock-subscriber-products-grid">
+
+                {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid %}
+                    <sw-entity-listing class="zeobv-stock-subscriber-insights-grid"
+                                       :items="entities"
+                                       :columns="columns"
+                                       :criteriaLimit="defaultLimit"
+                                       :fullPage="false"
+                                       :repository="stockSubscriberProductRepository"
+                                       :showSelection="false"
+                                       :isLoading="isLoading">
+
+                        {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_columns %}
+                            {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_columns_product_name %}
+                                <template #column-product.name="{ item, isInlineEdit}">
+                                    {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_columns_product_name_content %}
+                                        <template>
+                                            {{ item.product.translated.name }}
+                                        </template>
+                                    {% endblock %}
+                                </template>
+                            {% endblock %}
+
+                            {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_columns_quantity %}
+                                <template #column-quantity="{ item, isInlineEdit}">
+                                    {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_columns_quantity_content %}
+                                        <template>
+                                            {{ item.quantity }}
+                                        </template>
+                                    {% endblock %}
+                                </template>
+                            {% endblock %}
+
+                            {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_columns_notified %}
+                                <template #column-notified="{ item, isInlineEdit }">
+                                    {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_columns_notified_content %}
+                                        <template>
+                                            <sw-icon v-if="item.notified " :title="$tc('global.default.yes')" name="regular-checkmark" small class="is--active"></sw-icon>
+                                            <sw-icon v-else name="regular-times" small :title="$tc('global.default.no')" class="is--inactive"></sw-icon>
+                                        </template>
+                                    {% endblock %}
+                                </template>
+                            {% endblock %}
+
+                            {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_actions %}
+                                <template #actions="{ item }">
+                                    {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_actions_show %}
+                                        <sw-context-menu-item icon="regular-eye"
+                                                              @click="navigateToProduct(item.productId)">
+                                            {% block zeobv_stock_subscriber_product_details_modal_products_grid_grid_actions_show_label %}
+                                                {{ $tc('sw-order.detailBase.contextMenuShowProduct') }}
+                                            {% endblock %}
+                                        </sw-context-menu-item>
+                                    {% endblock %}
+                                </template>
+                            {% endblock %}
+                        {% endblock %}
+                    </sw-entity-listing>
+                {% endblock %}
+            </sw-container>
+        {% endblock %}
+    </sw-modal>
+{% endblock %}

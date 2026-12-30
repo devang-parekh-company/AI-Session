@@ -1,0 +1,244 @@
+{
+  "title": "Database and DAL",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Data access, entity design and schema changes in plugins. Database: MySQL 8.0.46 [Project]; Doctrine DBAL 4.4.5."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "dataAccess": {
+          "title": "Data access",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Official",
+                  "text": "Business reads and writes go through the DAL (`EntityRepository` / `SalesChannelRepository`) with `Criteria`. Writes through the DAL trigger events, indexers and cache invalidation; raw SQL does not."
+                },
+                {
+                  "id": 2,
+                  "source": "Official",
+                  "text": "Always pass the correct context: `SalesChannelContext` (or its `getContext()`) in storefront/Store API flows, the incoming `Context` in admin/API flows, `Context::createCLIContext()` in CLI commands, scheduled tasks and message handlers. MUST NOT call `Context::createDefaultContext()` in CLI code (Shopware PHPStan rule `shopware.cliContext`) or inside storefront request flows."
+                },
+                {
+                  "id": 3,
+                  "source": "Official",
+                  "text": "Use `sales_channel.<entity>.repository` (`SalesChannelRepository`) when data must respect sales-channel visibility (e.g. products)."
+                },
+                {
+                  "id": 4,
+                  "source": "Official",
+                  "text": "Add only associations you use (`$criteria->addAssociation('cover.media')`); use `addFields()` (partial loading) for read-only, large result sets."
+                },
+                {
+                  "id": 5,
+                  "source": "Official",
+                  "text": "Use `searchIds()` when only IDs are needed and aggregations instead of loading entities to count/sum."
+                },
+                {
+                  "id": 6,
+                  "source": "Quality+",
+                  "text": "MUST NOT query inside loops (N+1). Collect IDs, load once with `new Criteria($ids)`."
+                },
+                {
+                  "id": 7,
+                  "source": "Official",
+                  "text": "Batch writes: pass arrays of payloads to `upsert()`/`create()`/`delete()`; for large datasets iterate with `RepositoryIterator` and a limit."
+                }
+              ]
+            }
+          ]
+        },
+        "directSQL": {
+          "title": "Direct SQL",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "Raw SQL via `Doctrine\\DBAL\\Connection` only when justified (performance-critical read, bulk maintenance, migrations). Document the reason in a comment."
+                },
+                {
+                  "id": 9,
+                  "source": "Official",
+                  "text": "Always use parameters (`:id`, typed with `ArrayParameterType::BINARY` / `ParameterType::BINARY` for IDs); MUST NOT concatenate input into SQL."
+                },
+                {
+                  "id": 10,
+                  "source": "Official",
+                  "text": "IDs are stored as `BINARY(16)`: convert with `Uuid::fromHexToBytes()` / `Uuid::fromBytesToHex()`."
+                },
+                {
+                  "id": 11,
+                  "source": "Official",
+                  "text": "Raw writes that bypass the DAL MUST trigger the needed indexing / cache invalidation explicitly."
+                }
+              ]
+            }
+          ]
+        },
+        "entities": {
+          "title": "Entities",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 12,
+                  "source": "Official",
+                  "text": "New entity: `EntityDefinition` (or `#[Entity]` attribute class), `Entity`, `EntityCollection`; `ENTITY_NAME` is vendor-prefixed snake_case (`vendor_badge`); register with tag `shopware.entity.definition` (classic) or `shopware.entity` (attribute entities)."
+                },
+                {
+                  "id": 13,
+                  "source": "Official",
+                  "text": "Translatable fields use `TranslatedField` + a `<entity>_translation` definition; inheritable fields respect parent/child products."
+                },
+                {
+                  "id": 14,
+                  "source": "Official",
+                  "text": "Extend core entities with `EntityExtension` (implement `getEntityName()`), adding fields with `Runtime` or an association to your own table. MUST NOT add columns to core tables."
+                },
+                {
+                  "id": 15,
+                  "source": "Official",
+                  "text": "Versioned entities (e.g. `order`, `product`) need a `ReferenceVersionField` next to each foreign key to them."
+                },
+                {
+                  "id": 16,
+                  "source": "Official",
+                  "text": "Expose fields to the Store API with the `ApiAware` flag deliberately; never mark sensitive fields `ApiAware`."
+                }
+              ]
+            }
+          ]
+        },
+        "migrations": {
+          "title": "Migrations",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 17,
+                  "source": "Official",
+                  "text": "Every schema change is a migration in `src/Migration/Migration<timestamp><Name>.php` extending `MigrationStep`, implementing `getCreationTimestamp()` and `update()`."
+                },
+                {
+                  "id": 18,
+                  "source": "Official",
+                  "text": "Migrations are idempotent (`CREATE TABLE IF NOT EXISTS`, column-existence checks) and MUST NOT be edited after release; fix with a new migration."
+                },
+                {
+                  "id": 19,
+                  "source": "Project",
+                  "text": "`BLUE_GREEN_DEPLOYMENT=1` is effective: destructive changes (drop/rename column or table) go only into `updateDestructive()`, so old and new code can run against the same schema."
+                },
+                {
+                  "id": 20,
+                  "source": "Official",
+                  "text": "Tables use `utf8mb4` / `utf8mb4_unicode_ci`, `BINARY(16)` IDs, `created_at DATETIME(3) NOT NULL`, `updated_at DATETIME(3) NULL`, named foreign keys with explicit `ON DELETE`."
+                },
+                {
+                  "id": 21,
+                  "source": "Quality+",
+                  "text": "MUST preserve existing customer and business data on update. Destructive operations (dropping data, truncating, irreversible transforms) need explicit approval."
+                }
+              ]
+            }
+          ]
+        },
+        "transactions": {
+          "title": "Transactions",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 22,
+                  "source": "Official",
+                  "text": "A single DAL write call is already transactional. For multi-step raw SQL use `$connection->transactional(fn () => ...)`; keep transactions short and free of external calls."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD generate entity scaffolding with `bin/console make:plugin:entity` and verify with `bin/console dal:validate`.",
+            "SHOULD add database indexes for columns used in filters and joins.",
+            "SHOULD use `Criteria::setTitle()` to label queries for profiling."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Raw SQL for business writes that need events or indexing.",
+            "String-concatenated SQL.",
+            "Altering core tables or core migrations.",
+            "Loading full entities (and every association) to read one field.",
+            "Using `Context::createDefaultContext()` to bypass sales-channel or ACL rules."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — batched load, no N+1:",
+        {
+          "code": "$criteria = (new Criteria($productIds))\n    ->addAssociation('manufacturer')\n    ->setTitle('vendor-badge::load-products');\n\n/** @var ProductCollection $products */\n$products = $this->productRepository->search($criteria, $context)->getEntities();",
+          "language": "php"
+        },
+        "Incorrect — query per item:",
+        {
+          "code": "foreach ($productIds as $id) {\n    $product = $this->productRepository->search(new Criteria([$id]), $context)->first();\n}",
+          "language": "php"
+        },
+        "Correct — migration:",
+        {
+          "code": "<?php declare(strict_types=1);\n\nnamespace Vendor\\PluginName\\Migration;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\n\nclass Migration1765800000CreateBadgeTable extends MigrationStep\n{\n    public function getCreationTimestamp(): int\n    {\n        return 1765800000;\n    }\n\n    public function update(Connection $connection): void\n    {\n        $connection->executeStatement(<<<'SQL'\n            CREATE TABLE IF NOT EXISTS `vendor_badge` (\n                `id` BINARY(16) NOT NULL,\n                `product_id` BINARY(16) NOT NULL,\n                `product_version_id` BINARY(16) NOT NULL,\n                `created_at` DATETIME(3) NOT NULL,\n                `updated_at` DATETIME(3) NULL,\n                PRIMARY KEY (`id`),\n                CONSTRAINT `fk.vendor_badge.product_id` FOREIGN KEY (`product_id`, `product_version_id`)\n                    REFERENCES `product` (`id`, `version_id`) ON DELETE CASCADE ON UPDATE CASCADE\n            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;\n        SQL);\n    }\n}",
+          "language": "php"
+        },
+        "Correct — parameterised raw SQL:",
+        {
+          "code": "$this->connection->fetchFirstColumn(\n    'SELECT LOWER(HEX(id)) FROM vendor_badge WHERE product_id IN (:ids)',\n    ['ids' => Uuid::fromHexToBytesList($productIds)],\n    ['ids' => ArrayParameterType::BINARY],\n);",
+          "language": "php"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "bin/console dal:validate\nbin/console database:migrate VendorPluginName --all\nbin/console database:migrate-destructive VendorPluginName --all   # only with approval\nbin/console framework:schema -s entity-schema /tmp/schema.json     # inspect entity schema",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Data handling: https://developer.shopware.com/docs/guides/plugins/plugins/framework/data-handling/",
+            "Database migrations: https://developer.shopware.com/docs/guides/plugins/plugins/plugin-fundamentals/database-migrations.html",
+            "DAL concept: https://developer.shopware.com/docs/concepts/framework/data-abstraction-layer.html",
+            "Entity extensions: https://developer.shopware.com/docs/guides/plugins/plugins/framework/data-handling/add-complex-data-to-existing-entities.html"
+          ]
+        }
+      ]
+    }
+  }
+}

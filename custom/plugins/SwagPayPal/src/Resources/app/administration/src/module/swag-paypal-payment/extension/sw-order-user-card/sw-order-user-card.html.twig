@@ -1,0 +1,27 @@
+{% block sw_order_detail_base_secondary_info_order_overview_right_column_slot %}
+    {% parent %}
+
+    {% block sw_detail_base_secondary_info_order_overview_paypal_carrier %}
+    <template v-if="payPalResourceId">
+        <dt>
+            {{ $t('sw-order-detail.payPalCarrierLabel') }}
+            <sw-help-text :text="$t('sw-order-detail.payPalCarrierHelpText')" />
+        </dt>
+
+        <dd>
+            <div>
+                {{ payPalCarrier ? payPalCarrier : $t('sw-order-detail.payPalCarrierPlaceholder') }}
+            </div>
+
+            <i18n-t tag="div" keypath="sw-order-detail.payPalCarrierDescription" class="sw-user-card__paypal-carrier-description">
+                <template #orderLink>
+                    <a target="_blank" rel="noopener noreferrer" :href="payPalOrderLink">
+                        {{ $t('sw-order-detail.payPalCarrierDescriptionClickHere') }}
+                    </a>
+                </template>
+            </i18n-t>
+        </dd>
+    </template>
+    {% endblock %}
+
+{% endblock %}

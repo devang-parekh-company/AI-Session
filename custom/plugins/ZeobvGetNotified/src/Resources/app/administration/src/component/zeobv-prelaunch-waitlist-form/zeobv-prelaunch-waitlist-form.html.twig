@@ -1,0 +1,48 @@
+{% block zeobv_prelaunch_waitlist_form %}
+    <sw-container columns="1fr" gap="0 32px">
+        <sw-inherit-wrapper
+            v-model:value="productPreLaunchEnabled"
+            :has-parent="!!parentProduct && !!parentProduct.id"
+            :inherited-value="parentProduct && parentProduct.customFields && parentProduct.customFields.zeobvPreLaunchEnabled"
+        >
+            <template #content="props">
+                <sw-switch-field
+                    :map-inheritance="props"
+                    :label="$tc('sw-product.preLaunchWaitlist.labelPreLaunch')"
+                    :help-text="$tc('sw-product.preLaunchWaitlist.helpPreLaunch')"
+                    :disabled="props.isInherited || !allowEdit"
+                    :value="props.currentValue"
+                    @update:value="props.updateCurrentValue"
+                    bordered
+                />
+            </template>
+        </sw-inherit-wrapper>
+
+        <sw-inherit-wrapper
+            v-model:value="productPreLaunchExpectedDate"
+            :has-parent="!!parentProduct && !!parentProduct.id"
+            :inherited-value="parentProduct && parentProduct.customFields && parentProduct.customFields.zeobvPreLaunchExpectedDate"
+        >
+            <template #content="props">
+                <sw-datepicker
+                    :map-inheritance="props"
+                    :label="$tc('sw-product.preLaunchWaitlist.labelExpectedLaunchDate')"
+                    :disabled="props.isInherited || !allowEdit"
+                    :value="props.currentValue"
+                    :config="datepickerConfig"
+                    :required="false"
+                    dateType="datetime"
+                    @update:value="props.updateCurrentValue"
+                />
+            </template>
+        </sw-inherit-wrapper>
+
+        <div v-if="product.customFields && product.customFields.zeobvPreLaunchEnabled" class="sw-field">
+            <label class="sw-field__label">Status</label>
+            <div>
+                <sw-label variant="success">{{ $tc('sw-product.preLaunchWaitlist.statusActive') }}</sw-label>
+                <sw-label>{{ $tc('sw-product.preLaunchWaitlist.statusSubscribers', subscriberCount, { count: subscriberCount }) }}</sw-label>
+            </div>
+        </div>
+    </sw-container>
+{% endblock %}

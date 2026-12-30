@@ -1,0 +1,218 @@
+{
+  "title": "Performance",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Rules that keep plugins fast under catalogue size, traffic and background load. DAL query rules are in database-dal.json; this file adds caching, async work, subscribers, external calls and frontend assets."
+      ]
+    },
+    "infrastructureContext": {
+      "title": "Infrastructure context [Project]",
+      "source": "Project",
+      "content": [
+        {
+          "list": [
+            "HTTP cache enabled (`SHOPWARE_HTTP_CACHE_ENABLED=1`, TTL 7200 s); no reverse proxy (Varnish) configured.",
+            "OpenSearch installed but disabled (`SHOPWARE_ES_ENABLED=0`): product search and listings run on MySQL.",
+            "Redis not used; message transport uses Shopware defaults; queue worker / cron setup unverified."
+          ]
+        }
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "queries": {
+          "title": "Queries",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Official",
+                  "text": "No N+1 queries; no repository calls inside loops; load only needed associations/fields (details in database-dal.json)."
+                },
+                {
+                  "id": 2,
+                  "source": "Official",
+                  "text": "Listing and search changes MUST work without OpenSearch (current state) and with it (future activation): extend via Criteria events (`ProductListingCriteriaEvent`, `ProductSearchCriteriaEvent`), not raw SQL."
+                }
+              ]
+            }
+          ]
+        },
+        "caching": {
+          "title": "Caching",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 3,
+                  "source": "Official",
+                  "text": "Do not break the HTTP cache: never add per-customer data to cacheable pages; load personalised fragments asynchronously from Store API routes after the page is rendered."
+                },
+                {
+                  "id": 4,
+                  "source": "Official",
+                  "text": "When a plugin's data changes what a cached page shows, add cache tags while rendering (dispatch `Shopware\\Core\\Framework\\Adapter\\Cache\\Event\\AddCacheTagEvent`) and invalidate them on write with `CacheInvalidator::invalidate([...tags])`."
+                },
+                {
+                  "id": 5,
+                  "source": "Official",
+                  "text": "Cache expensive computed data with Symfony cache pools (`cache.object`) and explicit invalidation; MUST NOT cache data that depends on context without including context (sales channel, language, currency, customer group) in the key."
+                }
+              ]
+            }
+          ]
+        },
+        "eventSubscribers": {
+          "title": "Event subscribers",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 6,
+                  "source": "Official",
+                  "text": "Subscribers on hot events (`product.loaded`, `*PageLoadedEvent`, `Kernel*`) MUST be cheap: early-return when not applicable, no external calls, batch any loading over all entities in the event at once."
+                },
+                {
+                  "id": 7,
+                  "source": "Official",
+                  "text": "`EntityWrittenEvent` subscribers MUST filter for their own entity/fields before doing work."
+                }
+              ]
+            }
+          ]
+        },
+        "asyncProcessing": {
+          "title": "Async processing",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "Work that takes longer than a request should (imports, exports, external sync, mass updates, emails) runs in message handlers (`AsyncMessageInterface`, `LowPriorityMessageInterface` for non-urgent work) or scheduled tasks."
+                },
+                {
+                  "id": 9,
+                  "source": "Official",
+                  "text": "Process large datasets in batches (e.g. 50–500 IDs per message) with `RepositoryIterator`; messages carry IDs only."
+                },
+                {
+                  "id": 10,
+                  "source": "Project",
+                  "text": "Async work requires a running worker (`bin/console messenger:consume async low_priority`) and `scheduled-task:run`; the admin worker is the fallback in development. Document worker requirements in the plugin README."
+                }
+              ]
+            }
+          ]
+        },
+        "externalAPIs": {
+          "title": "External APIs",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 11,
+                  "source": "Quality+",
+                  "text": "Every external HTTP call has a timeout (connect + total), retries with back-off only for idempotent requests, and is never made synchronously in storefront page rendering unless the result is cached."
+                }
+              ]
+            }
+          ]
+        },
+        "storefrontAndAdministrationAssets": {
+          "title": "Storefront and administration assets",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 12,
+                  "source": "Official",
+                  "text": "Register storefront JS plugins with async imports (`() => import(...)`) so code loads only on pages that use it."
+                },
+                {
+                  "id": 13,
+                  "source": "Quality+",
+                  "text": "Do not add large libraries for small tasks; check bundle impact before adding an npm dependency."
+                },
+                {
+                  "id": 14,
+                  "source": "Official",
+                  "text": "Use `sw_thumbnails` (responsive images, lazy loading) for media."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD measure with the Symfony profiler / Shopware profiling (`APP_ENV=dev`) and `Criteria::setTitle()` before and after optimising.",
+            "SHOULD prefer `searchIds()` and aggregations over loading entities.",
+            "SHOULD warm only what is needed; avoid cache clears in plugin code."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "External API calls in hot subscribers or page loaders without caching.",
+            "Long-running loops in request handlers.",
+            "`cache:clear` or full cache invalidation triggered by plugin code paths.",
+            "Loading complete collections (all products, all customers) into memory."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — dispatch async work:",
+        {
+          "code": "$this->messageBus->dispatch(new SyncBadgesMessage(\\array_values($productIds)));",
+          "language": "php"
+        },
+        {
+          "code": "final class SyncBadgesMessage implements AsyncMessageInterface\n{\n    /** @param list<string> $productIds */\n    public function __construct(public readonly array $productIds)\n    {\n    }\n}",
+          "language": "php"
+        },
+        "Incorrect — synchronous external call per product during page load:",
+        {
+          "code": "public function onProductLoaded(EntityLoadedEvent $event): void\n{\n    foreach ($event->getEntities() as $product) {\n        $product->addExtension('stock', $this->erpClient->fetchStock($product->getId())); // N external calls per page\n    }\n}",
+          "language": "php"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "bin/console messenger:stats                     # queue backlog\nbin/console scheduled-task:list\nbin/console debug:event-dispatcher product.loaded",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Performance tweaks: https://developer.shopware.com/docs/guides/hosting/performance/performance-tweaks.html",
+            "HTTP cache: https://developer.shopware.com/docs/concepts/framework/http_cache.html",
+            "Message queue: https://developer.shopware.com/docs/guides/hosting/infrastructure/message-queue.html"
+          ]
+        }
+      ]
+    }
+  }
+}

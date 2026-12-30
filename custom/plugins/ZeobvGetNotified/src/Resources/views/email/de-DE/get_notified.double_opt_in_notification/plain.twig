@@ -1,0 +1,15 @@
+{% block zeobv_get_notified_email_de_de_get_notified_double_opt_in_notification_plain %}
+Ihre E-Mail-Adresse wurde verwendet, um eine Benachrichtigung über die Wiederverfügbarkeit zu abonnieren
+Sie haben sich angemeldet, um Benachrichtigungen zu erhalten, wenn ein Produkt, an dem Sie interessiert sind, wieder verfügbar ist.
+Wenn dies nicht Sie waren, ignorieren Sie bitte diese E-Mail, andernfalls bestätigen Sie bitte Ihr Abonnement mit dem folgenden Link.
+
+{{ confirmUrl }}
+
+    {% for product in zeoStockSubscriber.products %}
+        {% set nestingLevel = 0 %}
+        {% set nestedItem = product %}
+        {% block product %}
+            - {{ nestedItem.product.translated.name|u.wordwrap(80) }}
+        {% endblock %}
+    {% endfor %}
+{% endblock %}

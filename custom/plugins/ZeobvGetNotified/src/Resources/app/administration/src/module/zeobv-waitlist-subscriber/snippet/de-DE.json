@@ -1,0 +1,31 @@
+{
+    "zeobv-waitlist": {
+        "general": {
+            "mainMenuItemLabel": "Pre-Launch Warteliste",
+            "mainMenuItemDescription": "Verwalten Sie Pre-Launch Wartelisten-Abonnenten"
+        },
+        "detail": {
+            "productInfo": "Produktinformationen",
+            "subscribers": "Abonnenten",
+            "exportCSV": "CSV exportieren"
+        },
+        "list": {
+            "title": "Pre-Launch Wartelisten-Abonnenten",
+            "columnProduct": "Produkt",
+            "columnSubscribers": "Abonnenten",
+            "columnActions": "Aktionen",
+            "viewSubscribers": "Abonnenten anzeigen",
+            "subscriberEmail": "E-Mail",
+            "subscriberStatus": "Status",
+            "subscriberDate": "Anmeldedatum",
+            "subscriberProduct": "Produkt",
+            "noSubscribers": "Noch keine Abonnenten",
+            "exportAllCSV": "Alle als CSV exportieren",
+            "columnLanguage": "Sprache"
+        },
+        "notification": {
+            "deleteSuccess": "Abonnent erfolgreich gelöscht",
+            "deleteError": "Abonnent konnte nicht gelöscht werden"
+        }
+    }
+}

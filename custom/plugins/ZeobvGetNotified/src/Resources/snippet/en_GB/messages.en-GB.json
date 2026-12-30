@@ -1,0 +1,26 @@
+{
+    "ZeobvReorder": {
+        "label": "Reorder via the administration",
+        "shortDescription":"Looking for a way to easily duplicate an order from the backend? Instantly create a new order from an existing order with the extra option to directly cancel the existing one."
+    },
+    "ZeobvClickToStorefront": {
+        "label": "Click to storefront button",
+        "shortDescription": "Easily access the product detail page from the administration to view your changes directly on the storefront. Multi sales channel support included! Make it yourself easy with one click"
+    },
+    "ZeobvUnavailableProductRedirects": {
+        "label": "Redirect from product when unavailable",
+        "shortDescription": "Boost your conversions by redirecting requests for unavailable products to another page offering the customer a good alternative. Redirect to other products, categories or custom paths."
+    },
+    "ZeobvBestPracticeCheckout": {
+        "label": "Best Practice Checkout",
+        "shortDescription": "This best practice checkout will provide you an out of the box conversion boost of 20%, don't believe it? Try it out one month for free and be ready to be blown away. Read more here."
+    },
+    "ZeobvCartRecovery": {
+        "label": "Recover cart after failed checkout",
+        "shortDescription": "Automatically recover the cart for a customer that failed to complete an order. Whether  a customer can't pay an order or just wants to make some adjustments this plugin saves the day."
+    },
+    "ZeobvFacetedNavigation": {
+        "label": "SEO friendly filter URL's and content",
+        "shortDescription": "Struggling creating unique content to gain the favor of the Google bot? This plugin provides you with SEO filter URLs and content. Generating quality unique content. Find out more here"
+    }
+}

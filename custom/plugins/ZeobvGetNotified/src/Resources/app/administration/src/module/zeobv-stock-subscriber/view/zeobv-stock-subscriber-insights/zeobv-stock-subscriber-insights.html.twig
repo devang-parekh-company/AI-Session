@@ -1,0 +1,110 @@
+{% block zeobv_stock_subscriber_insights %}
+    <div class="zeobv-stock-subscriber-insights">
+        {% block zeobv_stock_subscriber_insights_search_bar %}
+            <sw-search-bar
+                :initial-search-type="$tc('zeobv-get-notified.insights.searchTypeLabel')"
+                :placeholder="$tc('zeobv-get-notified.insights.searchTypePlaceholder')"
+                :initial-search="term"
+                @search="onSearch"
+            ></sw-search-bar>
+        {% endblock %}
+
+        {% block zeobv_stock_subscriber_insights_content %}
+            <div class="zeobv-stock-subscriber-insights__content">
+                {% block zeobv_stock_subscriber_insights_grid %}
+                    <sw-entity-listing
+                        v-if="entities.length > 0"
+                        ref="zeoEntityGrid"
+                        class="zeobv-stock-subscriber-insights-grid"
+                        :items="entities"
+                        :repository="productRepository"
+                        :columns="columns"
+                        :criteriaLimit="limit"
+                        :steps="steps"
+                        :fullPage="false"
+                        :showSelection="false"
+                        :isLoading="isLoading"
+                        @column-sort="onStartSortColumn"
+                        @page-change="onPageChange"
+                        @update-records="updateTotal">
+                        <template #preview-name="{ item }">
+                            <sw-media-preview-v2 :source="item.cover ? item.cover.media : null" />
+                        </template>
+
+                        <template #column-name="{ item, isInlineEdit }">
+                            <router-link :to="{ name: 'sw.product.detail', params: { id: item.id } }">
+                                {{ item.translated ? item.translated.name : item.name }}
+                            </router-link>
+                        </template>
+
+                        <template #column-inStock="{ item }">
+                            <sw-icon
+                                v-if="item.availableStock >= getNumOfProductsRequested(item)"
+                                name="regular-checkmark"
+                                small
+                                class="is--active"
+                            />
+                            <sw-icon
+                                v-else
+                                name="regular-times"
+                                small
+                                class="is--inactive"
+                            />
+                        </template>
+
+                        <template #column-availableStock="{ item }">
+                            {{ item.availableStock }}
+                        </template>
+
+                        <template #column-zeobvGetNotifiedStockSubscriberCount="{ item }">
+                            {{ item.customFields.zeobvGetNotifiedStockSubscriberCount !== undefined
+                                ? item.customFields.zeobvGetNotifiedStockSubscriberCount
+                                : item.zeobvNumOfCustomersWaiting }}
+                        </template>
+
+                        <template #column-zeobvNumOfProductsRequested="{ item }">
+                            {{ item.zeobvNumOfProductsRequested }}
+                        </template>
+
+                        <template #column-zeobvFirstSubscribedToAt="{ item }">
+                            {{ dateFilter(item.zeobvFirstSubscribedToAt) }}
+                        </template>
+
+                        <template #column-zeobvLastSubscribedToAt="{ item }">
+                            {{ item.zeobvLastSubscribedToAt 
+                            ? dateFilter(item.zeobvLastSubscribedToAt)
+                            : '-' }}
+                        </template>
+
+                        <template #actions="{ item }">
+                            {% block zeobv_stock_subscriber_insights_grid_grid_actions_show %}
+                                <sw-context-menu-item icon="regular-eye"
+                                                      @click="openStockSubscriberDetailsModalForItem(item)">
+                                    {% block sw_order_line_items_grid_grid_actions_show_label %}
+                                        {{ $tc('zeobv-get-notified.list.contextMenuShowDetails') }}
+                                    {% endblock %}
+                                </sw-context-menu-item>
+                            {% endblock %}
+                        </template>
+                    </sw-entity-listing>
+                {% endblock %}
+
+                {% block zeobv_stock_subscriber_insights_empty_state %}
+                    <sw-empty-state
+                        v-if="!isLoading && !total"
+                        :absolute="false"
+                        :title="$tc('zeobv-get-notified.list.messageEmpty')">
+                    </sw-empty-state>
+                {% endblock %}
+            </div>
+
+            {% block zeobv_stock_subscriber_insights_details_modal %}
+                <zeobv-stock-subscriber-details-modal
+                    v-if="detailsModalOpen"
+                    :product="detailsModalItem"
+                    :onClose="closeDetailsModal">
+                </zeobv-stock-subscriber-details-modal>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

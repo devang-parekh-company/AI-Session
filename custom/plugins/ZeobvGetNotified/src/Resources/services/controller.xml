@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="Zeobv\GetNotified\Controller\PluginVitalsController" public="true">
+            <argument type="service" id="zeobv.get_notified.service.plugin_vitals_service" />
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="Zeobv\GetNotified\Controller\SubscribeController" public="true">
+            <argument type="service" id="Zeobv\GetNotified\Service\StockSubscriptionService" />
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="Zeobv\GetNotified\Controller\DoubleOptInController" public="true">
+            <argument type="service" id="zeo_stock_subscriber.repository" />
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="Zeobv\GetNotified\Recommendations\RecommendationController"
+                 decorates="Shopware\Core\Framework\Store\Api\FirstRunWizardController"
+                 decoration-inner-name="zeobv.get_notified.recommendations.controller.inner"
+                 public="true">
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Translation\Translator" />
+            <argument type="service" id="zeobv.get_notified.recommendations.controller.inner" />
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="Zeobv\GetNotified\Controller\CheckProductSubscribeController" public="true">
+            <argument type="service" id="zeo_stock_subscriber.repository" />
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+    </services>
+</container>

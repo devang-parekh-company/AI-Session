@@ -1,0 +1,284 @@
+{
+  "title": "Code Quality and Static Analysis",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Tools, thresholds and commands that every new or changed plugin file must pass. All checks in this file are [Quality+] unless marked otherwise."
+      ]
+    },
+    "currentState": {
+      "title": "Current state [Project]",
+      "source": "Project",
+      "content": [
+        "No quality tooling is installed: 0 Composer dev packages, no `phpstan.neon`, `phpinsights.php`, `.php-cs-fixer.dist.php`, `phpunit.xml`, ESLint or TypeScript config in the project. Until the tools are installed, these checks cannot be run and MUST be reported as \"not run\"."
+      ]
+    },
+    "toolInstallation": {
+      "title": "Tool installation",
+      "content": [
+        "Requires explicit approval before running. Install the tools once at the project root as dev dependencies (plugins are symlinked path packages, so a root install covers all plugins):",
+        {
+          "code": "composer require --dev \\\n  phpstan/phpstan \\\n  phpstan/extension-installer \\\n  shopware/phpstan-extension \\\n  phpstan/phpstan-symfony \\\n  phpstan/phpstan-phpunit \\\n  nunomaduro/phpinsights \\\n  friendsofphp/php-cs-fixer \\\n  phpunit/phpunit",
+          "language": "bash"
+        },
+        "Each plugin keeps its own config files in its root: `phpstan.neon`, `phpinsights.php`, `.php-cs-fixer.dist.php`, `phpunit.xml.dist`.",
+        {
+          "note": "Shopware core itself uses ECS (`symplify/easy-coding-standard`). This project standardises on PHP CS Fixer for plugins; do not mix both in one plugin."
+        }
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "phpstanLevel9": {
+          "title": "PHPStan — level 9",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 1,
+                  "text": "All new and modified PHP code MUST pass PHPStan level 9 with the Shopware extension (`shopware/phpstan-extension`)."
+                },
+                {
+                  "id": 2,
+                  "text": "MUST NOT lower the level, add paths to `excludePaths`, or add baseline entries to hide new errors."
+                },
+                {
+                  "id": 3,
+                  "text": "`@phpstan-ignore` is allowed only with an identifier and a reason: `// @phpstan-ignore shopware.cliContext (reason)`. Bare `@phpstan-ignore-line` is prohibited."
+                },
+                {
+                  "id": 4,
+                  "text": "Handle nullability explicitly (`?->`, `=== null` guards); never assume a DAL search returns an entity."
+                },
+                {
+                  "id": 5,
+                  "text": "Declare generics for repositories and collections and value types for arrays (see php-coding-standards.json)."
+                },
+                {
+                  "id": 6,
+                  "text": "Narrow types safely with `instanceof`, `is_*` checks or `\\assert()` only where a runtime guarantee exists; MUST NOT cast blindly (`(string) $mixed`)."
+                }
+              ]
+            },
+            "Plugin `phpstan.neon`:",
+            {
+              "code": "parameters:\n    level: 9\n    paths:\n        - src\n        - tests\n    tmpDir: ../../../var/cache/phpstan/VendorPluginName\n    treatPhpDocTypesAsCertain: false\n    reportUnmatchedIgnoredErrors: true",
+              "language": "neon"
+            },
+            "With `phpstan/extension-installer`, the Shopware, Symfony and PHPUnit extensions are included automatically. Without it, add:",
+            {
+              "code": "includes:\n    - ../../../vendor/shopware/phpstan-extension/extension.neon\n    - ../../../vendor/shopware/phpstan-extension/rules.neon",
+              "language": "neon"
+            }
+          ]
+        },
+        "phpInsights": {
+          "title": "PHP Insights",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 7,
+                  "text": "Minimum scores (the project defines no stricter values):"
+                }
+              ]
+            },
+            {
+              "table": [
+                {
+                  "metric": "Code Quality",
+                  "minimum": "95%"
+                },
+                {
+                  "metric": "Complexity",
+                  "minimum": "90%"
+                },
+                {
+                  "metric": "Architecture",
+                  "minimum": "95%"
+                },
+                {
+                  "metric": "Style",
+                  "minimum": "95%"
+                }
+              ]
+            },
+            {
+              "steps": [
+                {
+                  "id": 8,
+                  "text": "MUST NOT add exclusions or remove insights just to reach the thresholds. Any removed insight needs a comment explaining why it conflicts with Shopware conventions."
+                }
+              ]
+            },
+            "Plugin `phpinsights.php`:",
+            {
+              "code": "<?php declare(strict_types=1);\n\nreturn [\n    'preset' => 'symfony',\n    'exclude' => ['src/Resources', 'tests/_fixtures'],\n    // Add removed insights here only with a comment explaining the conflict with Shopware conventions.\n    'remove' => [],\n    'requirements' => [\n        'min-quality' => 95,\n        'min-complexity' => 90,\n        'min-architecture' => 95,\n        'min-style' => 95,\n    ],\n];",
+              "language": "php"
+            }
+          ]
+        },
+        "phpCSFixer": {
+          "title": "PHP CS Fixer",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 9,
+                  "text": "Code MUST pass the plugin's PHP CS Fixer config with no diff."
+                },
+                {
+                  "id": 10,
+                  "text": "Run the fixer only on files you changed; MUST NOT reformat unrelated files."
+                },
+                {
+                  "id": 11,
+                  "text": "Unused imports removed; imports ordered alphabetically (classes, functions, constants)."
+                }
+              ]
+            },
+            "Plugin `.php-cs-fixer.dist.php`:",
+            {
+              "code": "<?php declare(strict_types=1);\n\n$finder = (new PhpCsFixer\\Finder())->in([__DIR__ . '/src', __DIR__ . '/tests']);\n\nreturn (new PhpCsFixer\\Config())\n    ->setRiskyAllowed(true)\n    ->setRules([\n        '@PER-CS' => true,\n        '@Symfony' => true,\n        'declare_strict_types' => true,\n        'no_unused_imports' => true,\n        'ordered_imports' => ['imports_order' => ['class', 'function', 'const']],\n        'global_namespace_import' => ['import_classes' => false, 'import_functions' => false],\n        'native_function_invocation' => ['include' => ['@compiler_optimized'], 'scope' => 'namespaced'],\n        'phpdoc_to_comment' => false,\n        'yoda_style' => false,\n    ])\n    ->setFinder($finder);",
+              "language": "php"
+            }
+          ]
+        },
+        "composer": {
+          "title": "Composer",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 12,
+                  "source": "Official",
+                  "text": "Plugin `composer.json` MUST pass `composer validate --strict`."
+                },
+                {
+                  "id": 13,
+                  "text": "`composer audit` MUST report no known vulnerabilities for added dependencies."
+                },
+                {
+                  "id": 14,
+                  "text": "MUST NOT hand-edit `composer.lock` or files in `vendor/`."
+                }
+              ]
+            }
+          ]
+        },
+        "deprecations": {
+          "title": "Deprecations",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 15,
+                  "source": "Official",
+                  "text": "MUST NOT introduce calls to APIs annotated `@deprecated` in 6.7.16.2 when a replacement exists. Check with `grep -rn \"@deprecated\" vendor/shopware/core/<area>` and by running in `APP_ENV=dev` with the deprecation log."
+                }
+              ]
+            }
+          ]
+        },
+        "javascriptTypeScriptTwig": {
+          "title": "JavaScript / TypeScript / Twig",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 16,
+                  "source": "Official",
+                  "text": "Administration and storefront JS/TS MUST pass ESLint following the Shopware flat ESLint configs in `vendor/shopware/administration/Resources/app/administration/eslint.config.ts` and `vendor/shopware/storefront/Resources/app/storefront/eslint.config.js` (use them as the reference; do not edit them)."
+                },
+                {
+                  "id": 17,
+                  "text": "TypeScript code MUST pass `tsc --noEmit` with `strict: true`."
+                },
+                {
+                  "id": 18,
+                  "source": "Official",
+                  "text": "Twig templates MUST pass `bin/console lint:twig`."
+                },
+                {
+                  "id": 19,
+                  "source": "Official",
+                  "text": "Service definitions MUST pass `bin/console lint:container`; DAL definitions MUST pass `bin/console dal:validate`."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD run the full check sequence (below) before handing over work.",
+            "SHOULD keep PHPStan cache under `var/cache/phpstan/` (already git-ignored via `/var/*`)."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Lowering PHPStan level, growing a baseline, blanket ignores.",
+            "Disabling PHP Insights checks without a written reason.",
+            "Formatting files unrelated to the task.",
+            "Claiming a check passed when it was not run."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — narrowing instead of ignoring:",
+        {
+          "code": "$product = $result->getEntities()->first();\nif ($product === null) {\n    throw BadgeException::productNotFound($productId);\n}\nreturn $product->getName() ?? '';",
+          "language": "php"
+        },
+        "Incorrect — hiding the error:",
+        {
+          "code": "/** @phpstan-ignore-next-line */\nreturn $result->first()->getName();",
+          "language": "php"
+        },
+        "Incorrect — growing the baseline or lowering the level:",
+        {
+          "code": "parameters:\n    level: 6                     # lowered from 9\n    ignoreErrors:\n        - '#Cannot call method getName\\(\\) on .*null#'",
+          "language": "neon"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        "Run from `/var/www/html/sw67162` (replace `VendorPluginName`):",
+        {
+          "code": "P=custom/plugins/VendorPluginName\n\ncomposer validate --strict --working-dir=$P\ncomposer audit\nvendor/bin/php-cs-fixer fix --config=$P/.php-cs-fixer.dist.php --dry-run --diff\nvendor/bin/phpstan analyse -c $P/phpstan.neon --memory-limit=2G\nvendor/bin/phpinsights analyse $P/src --config-path=$P/phpinsights.php --no-interaction \\\n  --min-quality=95 --min-complexity=90 --min-architecture=95 --min-style=95\nbin/console lint:container\nbin/console lint:twig $P/src/Resources/views\nbin/console lint:yaml $P/src/Resources/config\nbin/console dal:validate",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "PHPStan rule levels: https://phpstan.org/user-guide/rule-levels",
+            "Shopware PHPStan extension: https://github.com/shopware/phpstan-extension",
+            "PHP Insights: https://phpinsights.com/",
+            "PHP CS Fixer rules: https://cs.symfony.com/",
+            "Composer audit: https://getcomposer.org/doc/03-cli.md#audit"
+          ]
+        }
+      ]
+    }
+  }
+}

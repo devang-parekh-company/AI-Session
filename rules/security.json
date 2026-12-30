@@ -1,0 +1,288 @@
+{
+  "title": "Security",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Mandatory security rules for plugin code, APIs, templates, configuration and dependencies. Every rule here is mandatory; there is no \"recommended\" level for security defects."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "input": {
+          "title": "Input",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Official",
+                  "text": "Validate all external input (request data, Store/Admin API payloads, CSV/XML imports, webhook bodies, third-party API responses) with `DataValidator` + `DataValidationDefinition` or Symfony constraints before use."
+                },
+                {
+                  "id": 2,
+                  "source": "Official",
+                  "text": "Read request data through `Request` / `RequestDataBag` / `QueryDataBag`; MUST NOT use superglobals."
+                },
+                {
+                  "id": 3,
+                  "source": "Quality+",
+                  "text": "Whitelist allowed values (enums, IDs checked with `Uuid::isValid()`); never trust client-provided prices, totals, customer IDs or sales-channel IDs."
+                }
+              ]
+            }
+          ]
+        },
+        "injection": {
+          "title": "Injection",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 4,
+                  "source": "Official",
+                  "text": "SQL only via DAL or parameterised DBAL queries (see database-dal.json). No string concatenation of input into SQL, DQL, Criteria field names or sorting fields."
+                },
+                {
+                  "id": 5,
+                  "source": "Official",
+                  "text": "No `eval`, `unserialize()` on external data (Shopware PHPStan rule `NoUnserializeUsageRule`), `exec`/`shell_exec` with user input, or dynamic `include` paths."
+                }
+              ]
+            }
+          ]
+        },
+        "xss": {
+          "title": "XSS",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 6,
+                  "source": "Official",
+                  "text": "Rely on Twig auto-escaping. `|raw` only for trusted, generated HTML; merchant/customer HTML goes through `|sw_sanitize`. Do not use `strip_tags()` for sanitising (Shopware PHPStan rule `NoStripTagsRule`); use `HtmlSanitizer`."
+                },
+                {
+                  "id": 7,
+                  "source": "Official",
+                  "text": "In JS, write text with `textContent`, not `innerHTML`, for dynamic values."
+                }
+              ]
+            }
+          ]
+        },
+        "csrfAndRequestMethods": {
+          "title": "CSRF and request methods",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "Shopware 6.7 has no CSRF token mechanism; protection relies on SameSite session cookies. Therefore every state-changing action MUST use `POST`/`PATCH`/`DELETE` — never `GET`."
+                }
+              ]
+            }
+          ]
+        },
+        "authenticationAndAuthorization": {
+          "title": "Authentication and authorization",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 9,
+                  "source": "Official",
+                  "text": "Customer-bound Store API/storefront routes set `PlatformRequest::ATTRIBUTE_LOGIN_REQUIRED => true` and read the customer from `SalesChannelContext`, never from request parameters."
+                },
+                {
+                  "id": 10,
+                  "source": "Official",
+                  "text": "Admin API routes set `_acl` privileges; admin modules define ACL privileges (see administration-development.json)."
+                },
+                {
+                  "id": 11,
+                  "source": "Official",
+                  "text": "Check ownership: a customer may only read/modify their own orders, addresses and wishlists (filter by `customerId` from context)."
+                },
+                {
+                  "id": 12,
+                  "source": "Official",
+                  "text": "Use `Context::createCLIContext()` only in CLI/system code, never to bypass ACL in request handling."
+                }
+              ]
+            }
+          ]
+        },
+        "credentialsAndSecrets": {
+          "title": "Credentials and secrets",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 13,
+                  "source": "Official",
+                  "text": "MUST NOT hard-code credentials, API keys, tokens or customer data. Store merchant API credentials in plugin config (`config.xml`, type `password`) or environment variables."
+                },
+                {
+                  "id": 14,
+                  "source": "Project",
+                  "text": "MUST NOT print, log, commit or copy values from `.env`, `.env.local`, `compose.yaml` (contains local Docker passwords) or `config/jwt`."
+                },
+                {
+                  "id": 15,
+                  "source": "Official",
+                  "text": "Hash passwords only via Shopware/Symfony hashers (Shopware PHPStan rule `UseHasherRule`); never store reversible passwords."
+                }
+              ]
+            }
+          ]
+        },
+        "customerDataAndGDPR": {
+          "title": "Customer data and GDPR",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 16,
+                  "source": "Official",
+                  "text": "Store only personal data the feature needs; delete it when the customer is deleted (foreign key `ON DELETE CASCADE` or a subscriber on `customer.deleted`)."
+                },
+                {
+                  "id": 17,
+                  "source": "Official",
+                  "text": "Do not expose personal fields via `ApiAware` unless required; exclude them from logs and error messages."
+                },
+                {
+                  "id": 18,
+                  "source": "Official",
+                  "text": "Third-party tracking / external calls with personal data require cookie consent (register cookies by listening to `Shopware\\Core\\Content\\Cookie\\Event\\CookieGroupCollectEvent`; the older `CookieProviderInterface` decoration is `@deprecated tag:v6.8.0`)."
+                }
+              ]
+            }
+          ]
+        },
+        "fileUploads": {
+          "title": "File uploads",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 19,
+                  "source": "Official",
+                  "text": "Uploads go through Shopware media services (`MediaService` / `FileSaver`), which validate type and store via Flysystem. Validate extension and MIME type against a whitelist and enforce size limits; never write uploads to `public/` directly."
+                }
+              ]
+            }
+          ]
+        },
+        "externalAPIs": {
+          "title": "External APIs",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 20,
+                  "source": "Quality+",
+                  "text": "Use HTTPS, set timeouts, verify TLS, and never forward Shopware tokens to third parties."
+                }
+              ]
+            }
+          ]
+        },
+        "dependencies": {
+          "title": "Dependencies",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 21,
+                  "source": "Official",
+                  "text": "Run `composer audit` (and `npm audit` for plugin JS dependencies) when adding or updating dependencies; do not add packages with known vulnerabilities."
+                }
+              ]
+            }
+          ]
+        },
+        "mcpEndpoint": {
+          "title": "MCP endpoint",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 22,
+                  "source": "Project",
+                  "text": "The Symfony MCP server at `/mcp` (`config/packages/mcp.yaml`, `registry: '*'`) is localhost-only. MUST NOT widen `allowed_hosts`, enable remote transports, or register MCP tools that expose customer data without explicit approval."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD protect public, abuse-prone endpoints (forms, login-like actions, expensive searches) with Shopware's rate limiter (`Shopware\\Core\\Framework\\RateLimiter\\RateLimiter`) and the storefront captcha.",
+            "SHOULD log security-relevant events (failed authorisation, rejected input) without personal data.",
+            "SHOULD review `composer audit` output on every dependency change, not only when adding packages."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "`GET` routes that change state.",
+            "Trusting client-sent prices, IDs or roles.",
+            "`|raw` on user input, `innerHTML` with dynamic values.",
+            "Secrets in code, config committed to VCS, logs or exception messages.",
+            "Disabling ACL or login requirements for convenience."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — validated, login-required, ownership-scoped:",
+        {
+          "code": "#[Route(\n    path: '/store-api/vendor/wishlist-note',\n    name: 'store-api.vendor.wishlist-note.save',\n    defaults: [PlatformRequest::ATTRIBUTE_LOGIN_REQUIRED => true],\n    methods: [Request::METHOD_POST],\n)]\npublic function save(RequestDataBag $data, SalesChannelContext $context): NoContentResponse\n{\n    $definition = (new DataValidationDefinition('vendor.wishlist_note'))\n        ->add('note', new NotBlank(), new Length(max: 500));\n    $this->validator->validate($data->all(), $definition);\n\n    $customerId = $context->getCustomerId(); // never from the request\n    // ...\n}",
+          "language": "php"
+        },
+        "Incorrect:",
+        {
+          "code": "$sql = \"SELECT * FROM customer WHERE email = '\" . $request->get('email') . \"'\"; // SQL injection\n$this->logger->info('Login', ['password' => $password]);                           // secret in log",
+          "language": "php"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "composer audit\nbin/console lint:container\nvendor/bin/phpstan analyse -c custom/plugins/VendorPluginName/phpstan.neon   # includes Shopware security rules\ngrep -rnE \"\\|raw|innerHTML|unserialize\\(|strip_tags\\(\" custom/plugins/VendorPluginName/src",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Shopware security guidelines: https://developer.shopware.com/docs/guides/plugins/plugins/framework/",
+            "Input validation (DataValidator): https://developer.shopware.com/docs/guides/plugins/plugins/framework/data-handling/",
+            "OWASP Top 10: https://owasp.org/www-project-top-ten/",
+            "Symfony security: https://symfony.com/doc/current/security.html"
+          ]
+        }
+      ]
+    }
+  }
+}

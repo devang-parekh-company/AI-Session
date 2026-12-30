@@ -1,0 +1,219 @@
+{
+  "title": "AI Development Workflow",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "How AI coding assistants (Claude Code and others) work on `/var/www/html/sw67162`. These rules add to — and never relax — the rules in the other files."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "beforeChangingAnything": {
+          "title": "Before changing anything",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 1,
+                  "text": "Read `/var/www/html/sw67162/PROJECT-FACTS.json` and the rule files relevant to the task (start from README.json)."
+                },
+                {
+                  "id": 2,
+                  "text": "Inspect the existing implementation and related plugins before writing code; reuse existing services, components and utilities."
+                },
+                {
+                  "id": 3,
+                  "text": "Verify every class, service ID, method, event, Twig block and config key in the installed version (`vendor/shopware/*`, `bin/console debug:container`, `debug:event-dispatcher`) — never assume it exists or behaves like another Shopware version."
+                },
+                {
+                  "id": 4,
+                  "text": "Target Shopware 6.7.16.2, Symfony 7.4, PHP 8.2. Never assume the latest Shopware or PHP version."
+                },
+                {
+                  "id": 5,
+                  "text": "If requirements are ambiguous or conflict with these rules, ask before implementing. Do not invent business requirements."
+                }
+              ]
+            }
+          ]
+        },
+        "whileChanging": {
+          "title": "While changing",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 6,
+                  "text": "Modify only files the task needs; no unrelated refactoring, renaming or formatting."
+                },
+                {
+                  "id": 7,
+                  "text": "Never modify `vendor/`, Shopware core, or generated output (`public/bundles`, `public/theme`, `var/`)."
+                },
+                {
+                  "id": 8,
+                  "text": "Follow existing project conventions and the patterns in these rules; no new architectural layers or dependencies without approval."
+                },
+                {
+                  "id": 9,
+                  "text": "Get explicit approval before: destructive database operations or migrations, deleting files or data, installing/updating dependencies, changing `.env*`, `config/`, `compose*.yaml`, `.htaccess`, or major architectural changes."
+                },
+                {
+                  "id": 10,
+                  "text": "Never read out, log or copy secret values from environment or config files."
+                }
+              ]
+            }
+          ]
+        },
+        "qualityGates": {
+          "title": "Quality gates",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 11,
+                  "text": "Never suppress static-analysis errors (ignores, baselines, lowered levels, removed insights) without a written justification accepted by the user."
+                },
+                {
+                  "id": 12,
+                  "text": "Never skip, delete or weaken tests or quality checks to get a passing result."
+                },
+                {
+                  "id": 13,
+                  "text": "After implementation, run the relevant checks from code-quality.json and testing.json, plus `bin/console cache:clear` and builds where the change requires them."
+                }
+              ]
+            }
+          ]
+        },
+        "reporting": {
+          "title": "Reporting",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 14,
+                  "text": "Report at the end of every task:",
+                  "details": [
+                    "Files changed (paths) and what changed.",
+                    "Checks run with their actual results; checks not run and why (e.g. \"PHPStan not installed\").",
+                    "Manual verification done (pages, API calls, sales channels).",
+                    "Limitations, open questions and unresolved issues."
+                  ]
+                },
+                {
+                  "id": 15,
+                  "text": "Never claim a check, build or test passed unless it was executed and succeeded in this session."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "taskWorkflow": {
+      "title": "Task workflow",
+      "content": [
+        {
+          "steps": [
+            {
+              "id": 1,
+              "text": "Understand the request; read project facts and relevant rules."
+            },
+            {
+              "id": 2,
+              "text": "Investigate existing code and the installed Shopware source."
+            },
+            {
+              "id": 3,
+              "text": "Plan the minimal change; name the extension points used."
+            },
+            {
+              "id": 4,
+              "text": "Ask for approval where rule 9 applies."
+            },
+            {
+              "id": 5,
+              "text": "Implement."
+            },
+            {
+              "id": 6,
+              "text": "Run checks and tests; fix issues properly."
+            },
+            {
+              "id": 7,
+              "text": "Self-review the diff against the Definition of Done (README.json)."
+            },
+            {
+              "id": 8,
+              "text": "Report (rule 14). Update `PROJECT-FACTS.json` if project-level facts changed (new plugin, new service, version change)."
+            }
+          ]
+        }
+      ]
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD state the plan (files, extension points, checks) before large changes.",
+            "SHOULD prefer Shopware scaffolding (`plugin:create`, `make:plugin:*`) and then adapt the output.",
+            "SHOULD keep answers and reports short and factual; link files as paths."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Guessing APIs or copying examples from other Shopware versions without verification.",
+            "\"Fixing\" failures by editing tests, configs or baselines.",
+            "Large unrequested rewrites.",
+            "Reporting success without evidence."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct report:",
+        {
+          "code": "Changed\n- custom/plugins/VendorBadge/src/Route/BadgeRoute.php — new Store API route\n- custom/plugins/VendorBadge/src/Resources/config/services.xml — route registered\n\nChecks\n- bin/console lint:container — passed\n- vendor/bin/phpstan — NOT RUN (PHPStan not installed; see code-quality.json)\n- vendor/bin/phpunit — NOT RUN (PHPUnit not installed)\n\nManual\n- POST /store-api/vendor/badge on \"Headless\" returned 200 with 2 badges\n\nOpen\n- Badge colour should be configurable per sales channel? (needs decision)",
+          "language": "text"
+        },
+        "Incorrect report:",
+        {
+          "code": "Done, all tests pass.        # no tests exist / none were run",
+          "language": "text"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "bin/console plugin:list\nbin/console debug:container <service-id>\nbin/console debug:event-dispatcher <event-name>\ngrep -rn \"<ClassName>\" vendor/shopware/",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Project facts: `/var/www/html/sw67162/PROJECT-FACTS.json`",
+            "Project instructions for Claude Code: `/var/www/html/sw67162/CLAUDE.md`"
+          ]
+        }
+      ]
+    }
+  }
+}

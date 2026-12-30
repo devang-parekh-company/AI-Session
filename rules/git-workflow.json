@@ -1,0 +1,183 @@
+{
+  "title": "Git Workflow and Code Review",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Branching, commits, pull requests and review for plugin work."
+      ]
+    },
+    "currentState": {
+      "title": "Current state [Project]",
+      "source": "Project",
+      "content": [
+        "`/var/www/html/sw67162` is not a git repository and has no CI/CD. There are no existing conventions, so every rule in this file is a proposed [Quality+] convention. When a repository is created, keep the existing `.gitignore` (it already excludes `vendor/`, `var/*`, `public/bundles/*`, `public/theme/*`, `public/media/*`, `files/*`, `.env.local`, `install.lock`, `auth.json`). Creating the repository requires approval."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "branches": {
+          "title": "Branches",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 1,
+                  "text": "Branch from the default branch (`main`); never commit directly to it."
+                },
+                {
+                  "id": 2,
+                  "text": "Branch names: `<type>/<ticket>-<short-description>` in lowercase kebab-case.",
+                  "details": [
+                    "Types: `feature`, `fix`, `hotfix`, `refactor`, `chore`, `docs`, `test`.",
+                    "Example: `feature/SHOP-123-product-badges`."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "commits": {
+          "title": "Commits",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 3,
+                  "text": "Conventional Commits: `<type>(<scope>): <summary>`, scope = plugin or area, summary in imperative mood, ≤ 72 characters.",
+                  "details": [
+                    "Example: `feat(VendorBadge): add badge Store API route`"
+                  ]
+                },
+                {
+                  "id": 4,
+                  "text": "Reference the ticket in the body or footer (`Refs: SHOP-123`)."
+                },
+                {
+                  "id": 5,
+                  "text": "Small, focused commits: one logical change each; formatting-only changes in separate commits."
+                },
+                {
+                  "id": 6,
+                  "text": "MUST NOT commit secrets, `.env.local`, `vendor/`, build artefacts outside the plugin's `Resources/public/`, or IDE files."
+                }
+              ]
+            }
+          ]
+        },
+        "pullRequests": {
+          "title": "Pull requests",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 7,
+                  "text": "One task per PR; no unrelated changes or drive-by refactoring."
+                },
+                {
+                  "id": 8,
+                  "text": "PR description template:",
+                  "examples": [
+                    {
+                      "code": "## What\n<summary of the change> (Refs: SHOP-123)\n\n## Why\n<problem / requirement>\n\n## How\n<key implementation decisions, extension points used, alternatives rejected>\n\n## Testing\n- Commands run and results (PHPStan, PHP Insights, CS Fixer, PHPUnit)\n- Manual checks (storefront / admin / Store API, both sales channels)\n- Checks not run, and why\n\n## Compatibility & risks\nShopware 6.7.16.2 / PHP 8.2, migrations (destructive?), config changes, BC breaks",
+                      "language": "markdown"
+                    }
+                  ]
+                },
+                {
+                  "id": 9,
+                  "text": "Self-review the full diff before requesting review; the Definition of Done in README.json is satisfied or exceptions are listed."
+                },
+                {
+                  "id": 10,
+                  "text": "Plugin version bumped (semver) and `CHANGELOG.md` updated for user-visible changes."
+                }
+              ]
+            }
+          ]
+        },
+        "review": {
+          "title": "Review",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 11,
+                  "text": "Reviewers check, in order: correctness → security (security.json) → compatibility (version, deprecations, BC) → performance (performance.json) → maintainability and standards."
+                },
+                {
+                  "id": 12,
+                  "text": "Blocking findings are resolved before merge; non-blocking findings are marked as such."
+                },
+                {
+                  "id": 13,
+                  "text": "Merge with squash or rebase so the default branch history stays linear and every commit builds."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD open draft PRs early for architectural changes.",
+            "SHOULD document non-obvious decisions in the PR and, if lasting, in the plugin README."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Force-pushing shared branches; rewriting the default branch history.",
+            "PRs mixing features, refactoring and formatting.",
+            "Merging with failing checks or unanswered blocking comments."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct:",
+        {
+          "code": "feat(VendorBadge): add badge Store API route\n\nAdds POST /store-api/vendor/badge returning badges for the current\nsales channel. Uses AbstractBadgeRoute so other plugins can decorate it.\n\nRefs: SHOP-123",
+          "language": "text"
+        },
+        "Incorrect:",
+        {
+          "code": "fixed stuff + formatting",
+          "language": "text"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "git status && git diff --stat            # confirm only intended files changed\ngit log --oneline -n 10                  # commit messages follow the convention",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Conventional Commits: https://www.conventionalcommits.org/",
+            "Semantic Versioning: https://semver.org/",
+            "Keep a Changelog: https://keepachangelog.com/"
+          ]
+        }
+      ]
+    }
+  }
+}

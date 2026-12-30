@@ -1,0 +1,36 @@
+<div class="zeobv-get-notified-pluginconfig-info">
+    <sw-container
+        columns="3fr 1fr"
+        gap="16px 0"
+    >
+        <div>
+            <div class="title">
+                {{ title }}
+            </div>
+            
+            <div class="description">
+                {{ description }}
+            </div>
+            
+            <div class="description-footer">
+                {{ descriptionFooter }}
+            </div>
+        </div>
+        
+        <div class="col-right">
+            <sw-button class="btn-action" link="https://account.shopware.com/shops/support">
+                <sw-icon name="regular-comments"></sw-icon>
+                
+                {{ $tc('zeobv-get-notified.config.info.btnSupport') }}
+            </sw-button>
+        </div>
+    </sw-container>
+    
+    <sw-alert variant="info" :showIcon="true" class="premium-info-alert" id="premium-waitlist-info">
+        <strong>{{ $tc('zeobv-pack-purchase.infoTitle') }}</strong>
+        <p>{{ $tc('zeobv-pack-purchase.infoDescription') }}</p>
+        <sw-button size="small" variant="primary" @click="scrollToPremiumCard">
+            {{ $tc('zeobv-pack-purchase.viewDetails') }}
+        </sw-button>
+    </sw-alert>
+</div>

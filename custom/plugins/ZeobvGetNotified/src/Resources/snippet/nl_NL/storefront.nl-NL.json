@@ -1,0 +1,57 @@
+{
+    "zeo-get-notified": {
+        "productDetail": {
+            "quantityOption": "%qty% of meer %unit%",
+            "unitDefault": "stuks",
+            "quantityAriaLabel": "Selecteer hoeveelheid",
+            "buttonLabel": "Informeer mij bij nieuwe voorraad",
+            "emailLabel": "Uw E-mail",
+            "updateSuccessMessage": "Je bent al ingeschreven op dit product. Je krijgt bericht als de opgegeven hoeveelheid weer in voorraad is!",
+            "successMessage": "Je krijgt een melding wanneer de opgegeven hoeveelheid weer op voorraad is!",
+            "doubleOptInSuccessMessage": "Controleer uw e-mail en bevestig uw abonnement.",
+            "doubleOptInUpdateSuccessMessage": "Je bent al ingeschreven op dit product. Controleer uw e-mail en bevestig uw abonnement.",
+            "failedMessage": "Ongeldige invoer, probeer het opnieuw.",
+            "invalidEmailMessage": "Voer een geldig e-mail adres in.",
+            "exceptionMessage": "Er is iets onverwachts gebeurd, probeer het later opnieuw.",
+            "salesChannelDomainsExceptionMessage": "Geen overeenkomend verkoopkanaaldomein gevonden.",
+            "alreadySubscribeProduct" : "Je hebt je al geabonneerd op dit product"
+        },
+        "title": "Vul uw e-mailadres in het onderstaande veld in en wij laten u weten wanneer het product weer op voorraad is.",
+        "privacyNotice": "Door het formulier in te dienen accepteer ik de <button type=\"button\" class=\"btn btn-link-inline\" data-ajax-modal=\"true\" data-url=\"%confirmUrl%\" title=\"algemene voorwaarden\">algemene voorwaarden</button> evenals de <button type=\"button\" class=\"btn btn-link-inline\" data-ajax-modal=\"true\" data-url=\"%privacyUrl%\" title=\"Informatie over gegevensbescherming\">privacybeleid</button>.",
+        "doubleOptIn": {
+            "success": "Dank u voor uw bevestiging!",
+            "error": "Er is iets misgegaan, probeer het later opnieuw.",
+            "subscriberNotFound" : "U hebt de Double Opt-in niet binnen de vereiste tijd bevestigd. Neem opnieuw een abonnement op het product en voltooi de Double Opt-in bevestiging."
+        }
+    },
+    "prelaunch": {
+        "buttonLabel": "Voeg toe aan wachtlijst",
+        "confirmationMessage": "Bedankt! Je bent toegevoegd aan de wachtlijst.",
+        "comingSoonLabel": "Binnenkort beschikbaar",
+        "emailRequired": "E-mailadres is vereist",
+        "invalidEmail": "Ongeldig e-mailadres",
+        "productRequired": "Product-ID is vereist",
+        "alreadySubscribed": "Je staat al op de wachtlijst voor dit product",
+        "errorOccurred": "Er is een fout opgetreden",
+        "expectedLaunchDate": "Verwachte lanceringsdatum:"
+    },
+    "error": {
+        "captcha": {
+            "basic-captcha-invalid": "Captcha validatie mislukt. Probeer het opnieuw."
+        }
+    },
+    "zeobv": {
+        "prelaunch": {
+        "buttonLabel": "Voeg toe aan wachtlijst",
+        "confirmationMessage": "Bedankt! Je bent toegevoegd aan de wachtlijst.",
+        "comingSoonLabel": "Binnenkort beschikbaar",
+        "emailRequired": "E-mailadres is vereist",
+        "invalidEmail": "Ongeldig e-mailadres",
+        "productRequired": "Product-ID is vereist",
+        "alreadySubscribed": "Je staat al op de wachtlijst voor dit product",
+        "errorOccurred": "Er is een fout opgetreden",
+        "expectedLaunchDate": "Verwachte lanceringsdatum:"
+    }
+    }
+}
+

@@ -1,0 +1,21 @@
+.prelaunch-widget {
+    #prelaunch-message-container {
+        margin: 15px 0 15px;
+        &.alert-success {
+            .alert-icon-success {
+                display: block;
+            }
+            .alert-icon-danger {
+                display: none;
+            }
+        }
+        &.alert-danger {
+            .alert-icon-danger {
+                display: block;
+            }
+            .alert-icon-success {
+                display: none;
+            }
+        }
+    }
+}

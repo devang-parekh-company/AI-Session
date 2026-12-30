@@ -1,0 +1,19 @@
+.zeobv-waitlist-settings {
+    &__locked {
+        margin-bottom: 16px;
+    }
+
+    &__locked-hint {
+        margin-top: 8px;
+        margin-bottom: 16px;
+        color: #f59e0b;
+        font-size: 12px;
+    }
+
+    .sw-snippet-field {
+        &[disabled] {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    }
+}

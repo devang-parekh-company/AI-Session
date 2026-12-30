@@ -1,0 +1,10 @@
+{
+  "title": "Task workflow rules",
+  "loads": "every task (no paths)",
+  "paths": [],
+  "rules": [
+    "Before starting a development task, read `rules/ai-development-workflow.json` (steps, approval gates, report format).",
+    "Before handing over, go through the Definition of Done checklist in `rules/README.json`."
+  ],
+  "source": "rules/ai-development-workflow.json, rules/README.json, GOVERNANCE.json §6."
+}

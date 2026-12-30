@@ -1,0 +1,214 @@
+{
+  "title": "Storefront Development",
+  "sections": {
+    "purposeAndScope": {
+      "title": "Purpose and scope",
+      "content": [
+        "Twig templates, storefront controllers, JavaScript plugins, SCSS and themes for the Shopware 6.7 Storefront. Active theme on sales channel shop 1 is the default `Storefront` theme with no child theme [Project]."
+      ]
+    },
+    "mandatoryRules": {
+      "title": "Mandatory rules",
+      "subsections": {
+        "templates": {
+          "title": "Templates",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 1,
+                  "source": "Official",
+                  "text": "Override core templates by placing a file with the same relative path under `src/Resources/views/storefront/…` and starting it with `{% sw_extends '@Storefront/storefront/<same path>' %}`."
+                },
+                {
+                  "id": 2,
+                  "source": "Official",
+                  "text": "Override blocks only; call `{{ parent() }}` unless you intend to replace the block entirely. MUST NOT copy whole core templates."
+                },
+                {
+                  "id": 3,
+                  "source": "Official",
+                  "text": "Use `sw_include` (not `include`) and `sw_extends` (not `extends`) so plugin/theme inheritance works."
+                },
+                {
+                  "id": 4,
+                  "source": "Official",
+                  "text": "All user-visible text uses snippets: `{{ 'vendor-plugin-name.area.key'|trans|sw_sanitize }}`. Snippet files: `src/Resources/snippet/<locale>/storefront.<locale>.json` (e.g. `en-GB`, `de-DE` — both languages exist in this shop [Project])."
+                },
+                {
+                  "id": 5,
+                  "source": "Official",
+                  "text": "Output is auto-escaped; use `|raw` only for trusted HTML and `|sw_sanitize` for merchant-provided HTML."
+                },
+                {
+                  "id": 6,
+                  "source": "Official",
+                  "text": "Use `sw_icon`, `sw_thumbnails` and existing components/macros instead of custom markup for icons and media."
+                }
+              ]
+            }
+          ]
+        },
+        "controllers": {
+          "title": "Controllers",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 7,
+                  "source": "Official",
+                  "text": "Storefront controllers extend `StorefrontController`, carry `#[Route(defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [StorefrontRouteScope::ID]])]` and route names `frontend.<vendor>.<action>`."
+                },
+                {
+                  "id": 8,
+                  "source": "Official",
+                  "text": "Load page data through page loaders that call Store API routes; controllers contain no business logic."
+                },
+                {
+                  "id": 9,
+                  "source": "Official",
+                  "text": "State-changing actions use `POST` and, if customer-bound, `PlatformRequest::ATTRIBUTE_LOGIN_REQUIRED => true`."
+                },
+                {
+                  "id": 10,
+                  "source": "Official",
+                  "text": "Mark cacheable GET routes with `PlatformRequest::ATTRIBUTE_HTTP_CACHE => true` only if the response contains no customer-specific data."
+                }
+              ]
+            }
+          ]
+        },
+        "javascript": {
+          "title": "JavaScript",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 11,
+                  "source": "Official",
+                  "text": "JS plugins extend `window.PluginBaseClass`, live in `src/Resources/app/storefront/src/<plugin-name>/` and are registered in `src/Resources/app/storefront/src/main.js` with `window.PluginManager.register('VendorName', () => import('./…'), '[data-vendor-name]')` (async import keeps the main bundle small)."
+                },
+                {
+                  "id": 12,
+                  "source": "Official",
+                  "text": "Plugins attach via `data-*` attributes and read options with `data-<name>-options` (JSON). No inline `<script>` blocks."
+                },
+                {
+                  "id": 13,
+                  "source": "Official",
+                  "text": "Override core JS plugins with `PluginManager.override()`; MUST NOT edit or copy core JS."
+                },
+                {
+                  "id": 14,
+                  "source": "Quality+",
+                  "text": "No jQuery (removed from Shopware). Use native DOM APIs and the `HttpClient` / `fetch` with Store API routes."
+                }
+              ]
+            }
+          ]
+        },
+        "scssAndThemes": {
+          "title": "SCSS and themes",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 15,
+                  "source": "Official",
+                  "text": "Plugin styles go in `src/Resources/app/storefront/src/scss/base.scss`; use Bootstrap/theme variables (`$sw-color-brand-primary`, …) instead of hard-coded colours."
+                },
+                {
+                  "id": 16,
+                  "source": "Official",
+                  "text": "A child theme (`theme.json`) is created only when the merchant needs configurable design; theme config fields go into `theme.json`."
+                }
+              ]
+            }
+          ]
+        },
+        "building": {
+          "title": "Building",
+          "content": [
+            {
+              "rules": [
+                {
+                  "id": 17,
+                  "source": "Project",
+                  "text": "After template changes run `bin/console cache:clear` (shop runs in `prod`). After SCSS/JS changes run `bin/build-storefront.sh` (or `bin/console theme:compile` for SCSS-only changes). The build requires npm ≥ 11.8.0; npm 10.8.2 is installed."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "recommendedPractices": {
+      "title": "Recommended practices",
+      "content": [
+        {
+          "list": [
+            "SHOULD use `bin/console make:plugin:storefront-controller` and `make:plugin:javascript-plugin` to scaffold.",
+            "SHOULD use `bin/watch-storefront.sh` for development (hot reload).",
+            "SHOULD keep templates logic-free: prepare data in page loaders / subscribers to `*PageLoadedEvent`."
+          ]
+        }
+      ]
+    },
+    "prohibitedPractices": {
+      "title": "Prohibited practices",
+      "content": [
+        {
+          "list": [
+            "Copying full core templates or JS files into the plugin.",
+            "Hard-coded text, URLs (`/account/login`) — use `path('frontend.account.login.page')` / `seoUrl()`.",
+            "Inline `<script>`/`<style>`, `|raw` on user input.",
+            "Caching pages with customer-specific content."
+          ]
+        }
+      ]
+    },
+    "examples": {
+      "title": "Examples",
+      "content": [
+        "Correct — block override:",
+        {
+          "code": "{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}\n\n{% block component_product_box_badges %}\n    {{ parent() }}\n    {% if product.extensions.vendorBadge is defined %}\n        <span class=\"badge bg-primary vendor-badge\">{{ 'vendor-plugin-name.badge.new'|trans|sw_sanitize }}</span>\n    {% endif %}\n{% endblock %}",
+          "language": "twig"
+        },
+        "Incorrect:",
+        {
+          "code": "{% extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}  {# breaks inheritance #}\n{% block component_product_box_badges %}<span>NEW</span>{% endblock %}               {# no parent(), no snippet #}",
+          "language": "twig"
+        },
+        "Correct — JS plugin:",
+        {
+          "code": "// src/Resources/app/storefront/src/vendor-badge/vendor-badge.plugin.js\nexport default class VendorBadgePlugin extends window.PluginBaseClass {\n    static options = { label: '' };\n\n    init() {\n        this.el.addEventListener('click', this.onClick.bind(this));\n    }\n\n    onClick() {\n        this.el.classList.toggle('is-active');\n    }\n}\n\n// src/Resources/app/storefront/src/main.js\nwindow.PluginManager.register('VendorBadge', () => import('./vendor-badge/vendor-badge.plugin'), '[data-vendor-badge]');",
+          "language": "js"
+        }
+      ]
+    },
+    "validationCommands": {
+      "title": "Validation commands",
+      "content": [
+        {
+          "code": "bin/console lint:twig custom/plugins/VendorPluginName/src/Resources/views\nbin/console lint:translations\nbin/console cache:clear\nbin/console theme:compile\nbin/build-storefront.sh",
+          "language": "bash"
+        }
+      ]
+    },
+    "references": {
+      "title": "References",
+      "content": [
+        {
+          "list": [
+            "Storefront guides: https://developer.shopware.com/docs/guides/plugins/plugins/storefront/",
+            "Template overrides: https://developer.shopware.com/docs/guides/plugins/plugins/storefront/customize-templates.html",
+            "JavaScript plugins: https://developer.shopware.com/docs/guides/plugins/plugins/storefront/add-custom-javascript.html",
+            "Themes: https://developer.shopware.com/docs/guides/plugins/themes/",
+            "HTTP cache: https://developer.shopware.com/docs/concepts/framework/http_cache.html"
+          ]
+        }
+      ]
+    }
+  }
+}

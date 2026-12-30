@@ -1,0 +1,75 @@
+{% block zeobv_stock_subscriber_overview %}
+    <sw-page class="zeobv-stock-subscriber-overview">
+
+        {% block zeobv_stock_subscriber_overview_header %}
+            <template #smart-bar-header>
+                <h2>
+                    {{ pageTitle }} ({{ total }})
+                </h2>
+            </template>
+        {% endblock %}
+
+        {% block zeobv_stock_subscriber_overview_content %}
+            <template #content>
+                <sw-card-view>
+                    {% block zeobv_stock_subscriber_overview_content_tabs %}
+                        <sw-tabs
+                            class="zeobv-stock-subscriber-overview-page__tabs"
+                        >
+                            {% block zeobv_stock_subscriber_overview_content_tabs_list %}
+                                <sw-tabs-item
+                                    class="zeobv-stock-subscriber-overview__tab-list"
+                                    :route="{ name: 'zeobv.stock.subscriber.index.list' }"
+                                    :title="$tc('zeobv-get-notified.overview.tabList')"
+                                >
+                                    {{ $tc('zeobv-get-notified.overview.tabList') }}
+                                </sw-tabs-item>
+                            {% endblock %}
+
+                            {% block zeobv_stock_subscriber_overview_content_tabs_insights %}
+                                <sw-tabs-item
+                                    class="zeobv-stock-subscriber-overview__tab-insights"
+                                    :route="{ name: 'zeobv.stock.subscriber.index.insights' }"
+                                    :title="$tc('zeobv-get-notified.overview.tabInsights')"
+                                >
+                                    {{ $tc('zeobv-get-notified.overview.tabInsights') }}
+                                </sw-tabs-item>
+                            {% endblock %}
+                        </sw-tabs>
+                    {% endblock %}
+
+                    {% block zeobv_stock_subscriber_content_view %}
+                        <router-view
+                            v-slot="{ Component }"
+                        >
+                            <component
+                                :is="Component"
+                                :item-total="itemTotal"
+                                :is-loading="isLoading"
+                                :refresh="refresh"
+                                @refresh-finished="onRefreshFinished"
+                                @total-updated="onTotalUpdated"
+                                @title-set="onTitleSet"
+                            />
+                        </router-view>
+                    {% endblock %}
+                </sw-card-view>
+            </template>
+        {% endblock %}
+
+
+        <template #sidebar>
+            {% block zeobv_stock_subscriber_overview_sidebar %}
+                <sw-sidebar>
+                    {% block zeobv_stock_subscriber_overview_sidebar_refresh %}
+                        <sw-sidebar-item
+                            icon="regular-undo"
+                            :title="$tc('zeobv-get-notified.general.titleSidebarItemRefresh')"
+                            @click="onRefresh">
+                        </sw-sidebar-item>
+                    {% endblock %}
+                </sw-sidebar>
+            {% endblock %}
+        </template>
+    </sw-page>
+{% endblock %}

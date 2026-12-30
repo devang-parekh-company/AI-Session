@@ -1,0 +1,31 @@
+{% block sw_icon %}
+    <template v-if="show">
+        <sw-alert
+            v-if="statusOK"
+            variant="success"
+        >
+            <span>{{ $tc("zeobv-get-notified.general.statusOK", {}, {datetime: lastRunTimestampHuman}) }}</span>
+        </sw-alert>
+
+        <sw-alert
+            v-else-if="lastRunTimestamp !== null && lastRunTimestamp !== false"
+            variant="warning"
+        >
+            <span>{{ $tc("zeobv-get-notified.general.statusNOK", {}, {datetime: lastRunTimestampHuman}) }}</span>
+        </sw-alert>
+
+        <sw-alert
+            v-else-if="lastRunTimestamp === false"
+            variant="warning"
+        >
+            <span>{{ $tc("zeobv-get-notified.general.statusDisabled") }}</span>
+        </sw-alert>
+
+        <sw-alert
+            v-else
+            variant="warning"
+        >
+            <span>{{ $tc("zeobv-get-notified.general.statusNever") }}</span>
+        </sw-alert>
+    </template>
+{% endblock %}

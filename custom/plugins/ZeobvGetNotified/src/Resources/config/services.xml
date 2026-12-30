@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <imports>
+        <import resource="../services/controller.xml"/>
+        <import resource="../services/entity.xml"/>
+        <import resource="../services/enqueue.xml"/>
+        <import resource="../services/command.xml"/>
+        <import resource="../services/subscriber.xml"/>
+        <import resource="../services/data-resolver.xml"/>
+        <import resource="../services/flow-builder.xml"/>
+        <import resource="../services/waitlist.xml"/>
+    </imports>
+
+    <services>
+        <service id="Zeobv\GetNotified\Service\ConfigService">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService" />
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="Zeobv\GetNotified\Service\MailService">
+            <argument type="service" id="Shopware\Core\Content\Seo\SeoUrlPlaceholderHandlerInterface" />
+            <argument type="service" id="Shopware\Core\System\SalesChannel\Context\SalesChannelContextFactory" />
+            <argument type="service" id="mail_template.repository" />
+            <argument type="service" id="zeo_stock_subscriber.repository" />
+            <argument type="service" id="Shopware\Core\Content\Mail\Service\MailService" />
+        </service>
+
+        <service id="Zeobv\GetNotified\Service\StockSubscriptionService">
+            <argument type="service" id="zeo_stock_subscriber.repository" />
+            <argument type="service" id="zeo_stock_subscriber_product.repository" />
+            <argument type="service" id="Doctrine\DBAL\Connection" />
+            <argument type="service" id="Zeobv\GetNotified\Service\ConfigService" />
+            <argument type="service" id="Zeobv\GetNotified\Service\MailService" />
+            <argument type="service" id="messenger.bus.shopware" />
+            <argument type="service" id="Zeobv\GetNotified\Service\LanguageChainService" />
+            <argument type="service" id="Shopware\Core\System\SalesChannel\Context\SalesChannelContextPersister"/>
+            <argument type="service" id="Shopware\Core\Content\Flow\Dispatching\FlowDispatcher" on-invalid="null"/>
+        </service>
+
+        <service id="zeobv.get_notified.service.plugin_vitals_service" class="Zeobv\GetNotified\Service\PluginVitalsService">
+            <argument type="service" id="Doctrine\DBAL\Connection" />
+            <argument type="service" id="Zeobv\GetNotified\Service\StockSubscriptionService" />
+        </service>
+
+        <service id="Zeobv\GetNotified\Service\LanguageChainService">
+            <argument type="service" id="Doctrine\DBAL\Connection" />
+        </service>
+    </services>
+</container>

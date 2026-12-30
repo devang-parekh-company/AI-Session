@@ -1,0 +1,34 @@
+{
+    "sw-product": {
+        "detailBase": {
+            "cardTitleStockNotificationsInfo": "Stock Notifications"
+        },
+        "settingsForm": {
+            "labelZeobvGetNotifiedNeverNotify": "Disable stock notifications",
+            "labelZeobvGetNotifiedMinStockToNotify": "Minimum stock required before notifications are sent"
+        },
+        "stockOptimisationNotification": {
+            "notificationTitle": "A lot of people are waiting.",
+            "notificationText": "There are many people waiting for this product to come back in stock. Don't miss out on these orders, we have the solution for you.",
+            "notificationActionLabel": "Get a demo",
+            "notificationActionLink": "https://go.shpwr.nl/Q01jcm5n0?utm_source=%source%&utm_medium=notification"
+        },
+        "stockOptimisationAlert": {
+            "alertTitle": "There are %amount% people waiting for this product.",
+            "alertTitleSingular": "Someone is waiting for this product",
+            "alertText": "If you are struggling with keeping the right products in stock we might have a solution for you.",
+            "alertDismissLabel": "Don't show this again",
+            "alertActionLabel": "Read more",
+            "alertActionLink": "https://go.shpwr.nl/Q01jcm5n0?utm_source=%source%&utm_medium=alert"
+        },
+        "preLaunchWaitlist": {
+            "cardTitle": "Pre-Launch Waitlist",
+            "labelPreLaunch": "Pre-Launch",
+            "helpPreLaunch": "<ul style='margin-left:10px'><li>When the admin enables Pre-launch and the stock is greater than 0, the Pre-launch subscription form will be displayed on the frontend.</li><br><li>When the admin disables Pre-launch, regardless of whether the stock is 0 or greater than 0, an email notification will be sent to customers who subscribed during the Pre-launch period.</ul>",
+            "labelExpectedLaunchDate": "Expected Launch Date(Optional)",
+            "helpExpectedLaunchDate": "Set the expected launch date to display to customers",
+            "statusActive": "Pre-Launch active",
+            "statusSubscribers": "{count} subscribers"
+        }
+    }
+}

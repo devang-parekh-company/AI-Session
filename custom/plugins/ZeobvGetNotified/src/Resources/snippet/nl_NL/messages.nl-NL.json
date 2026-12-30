@@ -1,0 +1,26 @@
+{
+    "ZeobvReorder": {
+        "label": "Nabestellen via de administratie",
+        "shortDescription": "Zoekt u een manier om gemakkelijk een bestelling te dupliceren vanuit de backend? Maak direct een nieuwe bestelling aan van een bestaande bestelling, met de extra optie om de bestaande bestelling direct te annuleren."
+    },
+    "ZeobvClickToStorefront": {
+        "label": "Klik naar storefront knop",
+        "shortDescription": "Gemakkelijk toegang tot de productdetailpagina vanuit de administratie om uw wijzigingen direct op de storefront te bekijken. Ondersteuning voor meerdere verkoopkanalen inbegrepen! Maak het uzelf gemakkelijk met één klik"
+    },
+    "ZeobvUnavailableProductRedirects": {
+        "label": "Omleiding van product wanneer niet beschikbaar",
+        "shortDescription": "Geef uw conversies een boost door aanvragen voor niet-beschikbare producten om te leiden naar een andere pagina die de klant een goed alternatief biedt. Stuur door naar andere producten, categorieën of aangepaste paden."
+    },
+    "ZeobvBestPracticeCheckout": {
+        "label": "Best Practice Checkout",
+        "shortDescription": "Deze best practice checkout geeft u een out of the box conversieboost van 20%, gelooft u het niet? Probeer het een maand lang gratis uit en wees klaar om weggeblazen te worden. Lees hier meer."
+    },
+    "ZeobvCartRecovery": {
+        "label": "Herstel winkelwagen na mislukte checkout",
+        "shortDescription": "Herstel automatisch de winkelwagen van een klant die er niet in geslaagd is een bestelling af te ronden. Of een klant nu een bestelling niet kan betalen of gewoon wat aanpassingen wil doen, deze plugin redt de dag."
+    },
+    "ZeobvFacetedNavigation": {
+        "label": "SEO vriendelijke filter URL's en inhoud",
+        "shortDescription": "Worstelt u met het maken van unieke inhoud om in de gunst van de Google bot te komen? Deze plugin voorziet u van SEO filter URL's en inhoud. Unieke inhoud van hoge kwaliteit genereren. Ontdek hier meer"
+    }
+}

@@ -1,0 +1,11 @@
+{% block component_captcha_shopguard_captcha %}
+    {#
+        Compatibility fallback:
+        Some setups have "ShopguardCaptcha" in activeCaptchasV2, but no template provider.
+        This prevents Twig render errors from @Storefront/storefront/component/captcha/base.html.twig.
+    #}
+    <div class="esmx--shop-guard-captcha {{ additionalClass|default('') }}">
+        <input type="hidden" class="captcha" value="{{ random() }}">
+        <input type="hidden" class="time" value="{{ 'now'|date('U') }}">
+    </div>
+{% endblock %}

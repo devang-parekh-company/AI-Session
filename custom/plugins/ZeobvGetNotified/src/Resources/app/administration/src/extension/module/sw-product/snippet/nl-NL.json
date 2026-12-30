@@ -1,0 +1,34 @@
+{
+    "sw-product": {
+        "detailBase": {
+            "cardTitleStockNotificationsInfo": "Voorraadmeldingen"
+        },
+        "settingsForm": {
+               "labelZeobvGetNotifiedNeverNotify": "Voorraad meldingen uitschakelen.",
+            "labelZeobvGetNotifiedMinStockToNotify": "Minimum voorraad om melding te versturen"
+        },
+       "stockOptimisationNotification": {
+            "notificationTitle": "Veel mensen wachten op voorraad",
+            "notificationText": "Er zijn veel mensen die wachten tot dit product weer in voorraad komt. Loop deze bestellingen niet mis, wij hebben de oplossing voor je.",
+            "notificationActionLabel": "Vraag een demo aan",
+            "notificationActionLink": "https://go.shpwr.nl/Q01jkxyy0?utm_source=%source%&utm_medium=notification"
+        },
+        "stockOptimisationAlert": {
+            "alertTitle": "Er wachten %amount% mensen op dit product.",
+            "alertTitleSingular": "Iemand is op dit product aan het wachten.",
+            "alertText": "Als je worstelt met het op voorraad houden van de juiste producten hebben wij wellicht een oplossing voor je.",
+            "alertDismissLabel": "Niet meer tonen",
+            "alertActionLabel": "Meer informatie",
+            "alertActionLink": "https://go.shpwr.nl/Q01jkxyy0?utm_source=%source%&utm_medium=alert"
+        },
+        "preLaunchWaitlist": {
+            "cardTitle": "Pre-Launch Wachtlijst",
+            "labelPreLaunch": "Pre-Launch",
+            "helpPreLaunch": "<ul style='margin-left:10px'><li>Wanneer de beheerder de pre-lancering inschakelt en de voorraad groter is dan 0, wordt het inschrijfformulier voor de pre-lancering weergegeven op de website.</li><br><li>Wanneer de beheerder de pre-lancering uitschakelt, ongeacht of de voorraad nul is of groter dan nul, wordt er een e-mailmelding verzonden naar klanten die zich tijdens de pre-lanceringsperiode hebben aangemeld.</ul>",
+            "labelExpectedLaunchDate": "Verwachte Lanceringsdatum (Optioneel)",
+            "helpExpectedLaunchDate": "Stel de verwachte lanceringsdatum in om aan klanten te tonen",
+            "statusActive": "Pre-Launch actief",
+            "statusSubscribers": "{count} abonnees"
+        }
+    }
+}

@@ -1,0 +1,2 @@
+# Project memory: never serve over HTTP (Apache document root is /var/www/html)
+Require all denied

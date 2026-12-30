@@ -1,0 +1,184 @@
+{
+  "title": "Shopware 6 Development Rules — Index",
+  "introduction": [
+    "Rules for plugin development in the Shopware project at `/var/www/html/sw67162`. Developers and AI coding assistants follow them for implementation, debugging, refactoring, testing and code review."
+  ],
+  "sections": {
+    "targetVersionsVerified20261215": {
+      "title": "Target versions (verified 2026-12-15)",
+      "content": [
+        {
+          "table": [
+            {
+              "component": "Shopware",
+              "version": "6.7.16.2",
+              "rule": "Plugins declare `\"shopware/core\": \"~6.7.0\"`"
+            },
+            {
+              "component": "PHP",
+              "version": "8.2.29 (Shopware supports 8.2–8.5)",
+              "rule": "Use PHP 8.2 language features only"
+            },
+            {
+              "component": "Symfony",
+              "version": "7.4.26 LTS",
+              "rule": "Symfony 7.4 APIs"
+            },
+            {
+              "component": "Node.js / npm",
+              "version": "20.20.2 / 10.8.2",
+              "rule": "Storefront build requires npm ≥ 11.8.0 (upgrade pending)"
+            },
+            {
+              "component": "Composer",
+              "version": "2.8.6",
+              "rule": "—"
+            },
+            {
+              "component": "MySQL",
+              "version": "8.0.46",
+              "rule": "—"
+            }
+          ]
+        },
+        "Project facts: `/var/www/html/sw67162/PROJECT-FACTS.json`."
+      ]
+    },
+    "ruleLabels": {
+      "title": "Rule labels",
+      "content": [
+        "Every rule is tagged with where it comes from:",
+        {
+          "table": [
+            {
+              "label": "[Official]",
+              "meaning": "Shopware, Symfony, PHP-FIG or PHP requirement or documented best practice"
+            },
+            {
+              "label": "[Project]",
+              "meaning": "Fact or constraint specific to this installation"
+            },
+            {
+              "label": "[Quality+]",
+              "meaning": "Additional quality requirement agreed for this project, stricter than Shopware requires"
+            }
+          ]
+        },
+        "Keywords: MUST / MUST NOT = mandatory; SHOULD / SHOULD NOT = recommended, deviations need a stated reason."
+      ]
+    },
+    "files": {
+      "title": "Files",
+      "content": [
+        {
+          "table": [
+            {
+              "file": "shopware-development.json",
+              "covers": "Plugin structure, lifecycle, DI, decoration, events, APIs, scheduled tasks, queues, config, custom fields, sales channels, upgrade safety"
+            },
+            {
+              "file": "php-coding-standards.json",
+              "covers": "PSR-1/4/12, typing, strict types, readonly, exceptions, design principles"
+            },
+            {
+              "file": "code-quality.json",
+              "covers": "PHPStan level 9, PHP Insights, PHP CS Fixer, Composer checks, linting, deprecations"
+            },
+            {
+              "file": "database-dal.json",
+              "covers": "Repositories, Criteria, migrations, raw SQL, versioning, translations"
+            },
+            {
+              "file": "storefront-development.json",
+              "covers": "Twig, JS plugins, SCSS, themes, snippets, HTTP cache"
+            },
+            {
+              "file": "administration-development.json",
+              "covers": "Vue 3 / Meteor components, overrides, ACL, data handling"
+            },
+            {
+              "file": "security.json",
+              "covers": "Validation, injection, XSS, CSRF, ACL, secrets, GDPR, uploads"
+            },
+            {
+              "file": "performance.json",
+              "covers": "Query efficiency, caching, async processing, frontend bundles"
+            },
+            {
+              "file": "testing.json",
+              "covers": "PHPUnit unit/integration tests, API tests, lifecycle tests"
+            },
+            {
+              "file": "git-workflow.json",
+              "covers": "Branches, commits, pull requests, review"
+            },
+            {
+              "file": "ai-development-workflow.json",
+              "covers": "How AI assistants work and report in this project"
+            }
+          ]
+        }
+      ],
+      "subsections": {
+        "rulesIndex": {
+          "title": "Rules index",
+          "content": [
+            "`rules-index.json` maps each rule filename, and each pointer file in `.claude/rules/` (keyed as `.claude/rules/<name>.json`), to a short description with keywords, so assistants can load only the files relevant to a task.",
+            "Whenever a rule file or a `.claude/rules/` pointer is created, updated, renamed or removed, update `rules-index.json` in the same change: keep exactly one key per file (exact filename for `rules/`, `.claude/rules/<name>.json` for pointers) and a 15–30 word description of what the file actually contains, then confirm the JSON is valid (`python3 -m json.tool rules-index.json`)."
+          ]
+        }
+      }
+    },
+    "currentProjectState": {
+      "title": "Current project state [Project]",
+      "source": "Project",
+      "content": [
+        {
+          "list": [
+            "No custom plugins exist yet. `custom/plugins/`, `custom/static-plugins/`, `custom/apps/` and `src/` are empty.",
+            "No quality or test tooling is installed (0 Composer dev packages; no PHPStan, PHP Insights, PHP CS Fixer, PHPUnit, ESLint). The [Quality+] checks in these rules become runnable only after the tools are installed — see code-quality.json. Installing them requires explicit approval.",
+            "Not a git repository; no CI/CD. git-workflow.json contains proposed conventions.",
+            "Shop runs in `APP_ENV=prod`; `BLUE_GREEN_DEPLOYMENT=1` is effective."
+          ]
+        }
+      ]
+    },
+    "definitionOfDone": {
+      "title": "Definition of Done",
+      "content": [
+        "A task is complete only when every applicable item is satisfied. Items that cannot be checked (e.g. a tool is not installed) MUST be reported as not run, never as passed.",
+        {
+          "checklist": [
+            "Implementation meets the task requirements.",
+            "Shopware development standards are followed (shopware-development.json).",
+            "PHP coding standards are followed (php-coding-standards.json).",
+            "PHPStan level 9 passes with no new ignores or baseline entries.",
+            "PHP Insights meets the thresholds (Quality 95, Complexity 90, Architecture 95, Style 95).",
+            "Coding style check (PHP CS Fixer dry run) passes on changed files.",
+            "Relevant tests exist and pass.",
+            "Security considerations are addressed (security.json).",
+            "Performance considerations are addressed (performance.json).",
+            "Compatibility with Shopware 6.7.16.2 / PHP 8.2 is verified; no deprecated APIs where an alternative exists.",
+            "No unrelated changes are introduced.",
+            "Documentation (plugin `CHANGELOG.md`, README, `PROJECT-FACTS.json` if project facts changed) is updated.",
+            "Implementation is ready for code review."
+          ]
+        }
+      ]
+    },
+    "documentationReferences": {
+      "title": "Documentation references",
+      "content": [
+        "Official documentation paths change between releases; if a link is broken, search the same title on the site.",
+        {
+          "list": [
+            "Shopware developer docs: https://developer.shopware.com/docs/",
+            "Plugin guides: https://developer.shopware.com/docs/guides/plugins/plugins/",
+            "Deprecations for the installed version: `@deprecated tag:v6.8.0` annotations in `vendor/shopware/*` (no `UPGRADE-*.md` ships in `vendor/`)",
+            "Upgrade notes and changelog: https://github.com/shopware/shopware (files `UPGRADE-6.7.md`, `UPGRADE-6.8.md`)"
+          ]
+        }
+      ]
+    }
+  }
+}

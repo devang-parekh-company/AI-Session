@@ -1,0 +1,11 @@
+{% block zeobv_get_notified_email_nl_nl_get_notified_new_subscriber_notification_plain %}
+Email: {{ stockSubscriber.email }}
+{% if customer %}
+Klant: {{ customer.firstName }} {{ customer.lastName }}
+{% endif %}
+{% if salesChannel %}
+Sales Channel: {{ salesChannel.name }}
+{% endif %}
+Product: {{ product.translated.name }}
+Aantal: {{ subscriptionProduct.quantity }}
+{% endblock %}

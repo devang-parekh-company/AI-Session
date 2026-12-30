@@ -1,0 +1,56 @@
+{
+    "zeo-get-notified": {
+        "productDetail": {
+            "quantityOption": "%qty% or more %unit%",
+            "unitDefault": "units",
+            "quantityAriaLabel": "Select quantity",
+            "buttonLabel": "Notify me of new stock",
+            "emailLabel": "Your E-mail",
+            "updateSuccessMessage": "You are already subscribed to this product. You will be notified when the specified quantity is back in stock!",
+            "successMessage": "Done. You will be notified when the specified quantity is back in stock!",
+            "doubleOptInSuccessMessage": "Please check your email and confirm your subscription.",
+            "doubleOptInUpdateSuccessMessage": "You are already subscribed to this product. Please check your email and confirm your subscription.",
+            "failedMessage": "Invalid input provided, please try again.",
+            "invalidEmailMessage": "Please provide a valid e-mail address.",
+            "exceptionMessage": "Something unexpected happened, please try again later.",
+            "salesChannelDomainsExceptionMessage": "No matching sales channel domain found.",
+            "alreadySubscribeProduct" : "You have already subscribed to this product"
+        },
+        "title": "Enter your email in the field below and we will notify you when the product is back in stock.",
+        "privacyNotice": "By submitting the form, I accept the <button type=\"button\" class=\"btn btn-link-inline\" data-ajax-modal=\"true\" data-url=\"%confirmUrl%\" title=\"general terms and conditions\">general terms and conditions</button> as well as the <button type=\"button\" class=\"btn btn-link-inline\" data-ajax-modal=\"true\" data-url=\"%privacyUrl%\" title=\"Information on data protection\">privacy policy</button>.",
+        "doubleOptIn": {
+            "success": "Thank you for your confirmation!",
+            "error": "Something went wrong, please try again later.",
+            "subscriberNotFound" : "You have not confirmed the Double Opt-in within the required time. Please subscribe to the product again and complete the Double Opt-in confirmation."
+        }
+    },
+    "prelaunch": {
+        "buttonLabel": "Join Waitlist",
+        "confirmationMessage": "Thank you! You have been added to the waitlist.",
+        "comingSoonLabel": "Coming Soon",
+        "emailRequired": "Email address is required",
+        "invalidEmail": "Invalid email address",
+        "productRequired": "Product ID is required",
+        "alreadySubscribed": "You are already on the waitlist for this product",
+        "errorOccurred": "An error occurred",
+        "expectedLaunchDate": "Expected launch date:"
+    },
+    "error": {
+        "captcha": {
+            "basic-captcha-invalid": "Captcha validation failed. Please try again."
+        }
+    },
+    "zeobv": {
+            "prelaunch": {
+            "buttonLabel": "Join Waitlist",
+            "confirmationMessage": "Thank you! You have been added to the waitlist.",
+            "comingSoonLabel": "Coming Soon",
+            "emailRequired": "Email address is required",
+            "invalidEmail": "Invalid email address",
+            "productRequired": "Product ID is required",
+            "alreadySubscribed": "You are already on the waitlist for this product",
+            "errorOccurred": "An error occurred",
+            "expectedLaunchDate": "Expected launch date:"
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{% block zeobv_waitlist_settings %}
+<div class="zeobv-waitlist-settings">
+    {% block zeobv_waitlist_settings_locked_message %}
+ 
+    {% endblock %}
+
+    {% block zeobv_waitlist_settings_fields %}
+    <sw-snippet-field
+        snippet="zeobv.prelaunch.buttonLabel"
+        :label="$tc('zeobv-waitlist-settings.buttonLabel')"
+        field-type="text"
+        :disabled="isDisabled">
+    </sw-snippet-field>
+
+    <sw-snippet-field
+        snippet="zeobv.prelaunch.confirmationMessage"
+        :label="$t('zeobv-waitlist-settings.confirmationLabel')"
+        field-type="text"
+        :disabled="isDisabled">
+    </sw-snippet-field>
+
+    <sw-snippet-field
+        snippet="zeobv.prelaunch.comingSoonLabel"
+        :label="$t('zeobv-waitlist-settings.comingSoonLabel')"
+        field-type="text"
+        :disabled="isDisabled">
+    </sw-snippet-field>
+    {% endblock %}
+</div>
+{% endblock %}

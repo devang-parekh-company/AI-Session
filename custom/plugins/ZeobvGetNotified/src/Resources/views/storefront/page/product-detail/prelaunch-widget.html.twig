@@ -1,0 +1,68 @@
+{% block prelaunch_widget %}
+
+    <form data-prelaunch-form 
+          data-success-message="{{ page.product.extensions.preLaunchConfig.confirmationMessage }}"
+          data-action="{{ path('zeobv.waitlist.subscribe') }}" 
+          class="prelaunch-widget" 
+          method="POST" 
+          novalidate>
+        
+        <input type="hidden" name="productId" value="{{ page.product.id }}">
+        
+        {% if page.product.extensions.preLaunchConfig.expectedDate %}
+            <p class="delivery-information delivery-restock">
+                <span class="delivery-status-indicator bg-info"></span>
+                {{ "zeobv.prelaunch.expectedLaunchDate"|trans }} {{ page.product.extensions.preLaunchConfig.expectedDate|format_datetime('medium', 'short') }}
+            </p>
+        {% endif %}
+        
+        <div class="d-grid" id="prelaunch-initial-button">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('prelaunch-initial-button').classList.add('d-none'); document.getElementById('prelaunch-email-form').classList.remove('d-none'); return false;">
+                {{ page.product.extensions.preLaunchConfig.buttonLabel }}
+            </button>
+        </div>
+
+        <div id="prelaunch-email-form" class="d-none">
+            <div class="row gx-2">
+                <div class="col">
+                    <div class="input-group">
+                        <label class="form-label visually-hidden" for="preLaunchEmail{{ page.product.id }}">
+                            {{ "Email"|trans }}
+                        </label>
+                        {% if context.customer %}
+                            <input class="form-control" 
+                                   id="preLaunchEmail{{ page.product.id }}" 
+                                   type="email" 
+                                   name="email" 
+                                   value="{{ context.customer.email }}" 
+                                   readonly>
+                        {% else %}
+                            <input class="form-control" 
+                                   id="preLaunchEmail{{ page.product.id }}" 
+                                   type="email" 
+                                   name="email" 
+                                   required 
+                                   placeholder="{{ 'Email'|trans }}">
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-2">
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        {{ "Submit"|trans }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="prelaunch-message-container" role="alert" class="alert d-none mt-3">
+            <span class="alert-icon-success">{% sw_icon 'checkmark-circle' %}</span>
+            <span class="alert-icon-danger">{% sw_icon 'blocked' %}</span>
+            <div class="alert-content-container">
+                <div class="alert-content"></div>
+            </div>
+        </div>
+    </form>
+{% endblock %}

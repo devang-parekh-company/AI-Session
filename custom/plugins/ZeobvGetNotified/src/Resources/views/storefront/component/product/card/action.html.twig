@@ -1,0 +1,56 @@
+{% sw_extends '@Storefront/storefront/component/product/card/action.html.twig' %}
+
+{% set canShowNotificationForm = context.extensions.zeobvGetNotifiedEnabled.enabled and product.extensions.zeobvGetNotifiedConfig.show %}
+
+{% block component_product_box_action_buy %}
+    {% if product.extensions.preLaunchConfig and product.extensions.preLaunchConfig.show %}
+        {# Hide add to cart button for pre-launch products #}
+        <div class="product-action">
+            <div class="d-grid">
+                <a href="{{ seoUrl('frontend.detail.page', {productId: id}) }}"
+                    class="btn btn-light btn-detail"
+                    title="{{ 'listing.boxProductDetails'|trans|striptags }}">
+                    {{ 'listing.boxProductDetails'|trans|sw_sanitize }}
+                </a>
+            </div>
+        </div>
+    {% elseif canShowNotificationForm %}
+        {% if not product.extensions.zeobvGetNotifiedConfig.replaceAddToCart %}
+            {{ parent() }}
+        {% endif %}
+
+        {% block component_product_box_action_buy_get_notified %}
+            {% if not product.extensions.zeobvGetNotifiedConfig.replaceAddToCart %}
+                <hr>
+            {% endif %}
+
+            <div class="product-get-notified-form-container">
+                {% sw_include '@Storefront/storefront/component/product/card/get-notified-widget-form.html.twig' with {
+                    replaceAddToCart: product.extensions.zeobvGetNotifiedConfig.replaceAddToCart
+                } %}
+            </div>
+        {% endblock %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_action_detail %}
+    {% if product.childCount <= 0 and canShowNotificationForm %}
+        {% if not product.extensions.zeobvGetNotifiedConfig.replaceAddToCart %}
+            {{ parent() }}
+        {% endif %}
+
+        {% block component_product_box_action_detail_get_notified %}
+            {% if not product.extensions.zeobvGetNotifiedConfig.replaceAddToCart %}
+                <hr>
+            {% endif %}
+
+            <div class="product-get-notified-form-container">
+                {% sw_include '@Storefront/storefront/component/product/card/get-notified-widget-form.html.twig' %}
+            </div>
+        {% endblock %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

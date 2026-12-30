@@ -1,0 +1,27 @@
+{% sw_extends '@SwagCmsExtensions/storefront/component/quickview/buy-widget-form.html.twig' %}
+
+{% block page_product_detail_buy_form_inner %}
+    {% if page.product.extensions.zeobvGetNotifiedConfig.show %}
+        <div class="swag-cms-extensions-quickview-product-buy-form container-fluid">
+            {% if not page.product.extensions.zeobvGetNotifiedConfig.replaceAddToCart %}
+                {{ parent() }}
+                <hr>
+            {% endif %}
+
+            {% block page_product_detail_buy_form_get_notified %}
+                <div class="product-get-notified-form-container">
+                    {% sw_include '@Storefront/storefront/page/product-detail/get-notified-widget-form.html.twig' with {
+                        replaceAddToCart: product.getNotified.replaceAddToCart,
+                        product: page.product
+                    } %}
+                </div>
+            {% endblock %}
+            <form data-add-to-cart>
+                {# Required by SwagCmsExtensions, if not present a JS error is thrown. #}
+            </form>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+

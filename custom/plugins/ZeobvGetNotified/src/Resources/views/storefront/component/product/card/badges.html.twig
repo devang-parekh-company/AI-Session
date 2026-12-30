@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/component/product/card/badges.html.twig' %}
+
+{% block component_product_badges_new %}
+    {% if product.extensions.preLaunchConfig and product.extensions.preLaunchConfig.show %}
+        <div>
+            <span class="badge bg-info badge-prelaunch">{{ product.extensions.preLaunchConfig.comingSoonLabel }}</span>
+        </div>
+    {% endif %}
+    
+    {{ parent() }}
+{% endblock %}

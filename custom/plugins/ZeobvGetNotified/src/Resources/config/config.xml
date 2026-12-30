@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../../../../../../vendor/shopware/platform/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <component name="config-button-link">
+            <name>knowledgeBasePluginConfig</name>
+        </component>
+    </card>
+
+    <card>
+        <title>Welcome</title>
+        <title lang="de-DE">Willkommen</title>
+        <title lang="nl-NL">Welkom</title>
+
+        <component name="zeobv-notifier-pluginconfig-section-info">
+            <name>intro</name>
+        </component>
+    </card>
+
+    <card>
+        <title>Recommendations</title>
+        <title lang="de-DE">Empfehlungen</title>
+        <title lang="nl-NL">Aanraders</title>
+
+        <component name="zeobv-notifier-pluginconfig-recommendation-list">
+            <name>recommendations</name>
+        </component>
+    </card>
+
+    
+
+    <card>
+        <title>General</title>
+        <title lang="de-DE">Allgemein</title>
+        <title lang="nl-NL">Algemeen</title>
+
+        <input-field type="bool">
+            <name>active</name>
+            <label>Active</label>
+            <label lang="de-DE">Aktiviert</label>
+            <label lang="nl-NL">Geactiveerd</label>
+        </input-field>
+
+        <input-field type="bool">
+            <name>useFlowBuilder</name>
+            <label>Use Flow Builder</label>
+            <label lang="de-DE">Flow Builder verwenden</label>
+            <label lang="nl-NL">Flow Builder gebruiken</label>
+            <helpText>Enabling this setting will disable the automated task to process the back in stock notifications and instead make the plugin depend on the Flow Builder. Follow the instructions in the README or installation manual on how to correctly configure a notification Flow.</helpText>
+            <helpText lang="de-DE">Wenn Sie diese Einstellung aktivieren, wird die automatisierte Aufgabe zur Verarbeitung der Bestandsmeldungen deaktiviert und das Plugin wird stattdessen vom Flow Builder abhängig gemacht. Befolgen Sie die Anweisungen in der README oder im Installationshandbuch zur korrekten Konfiguration eines Benachrichtigungsflows.</helpText>
+            <helpText lang="nl-NL">Het inschakelen van deze instelling zal de automatische taak om de terug in voorraad meldingen te verwerken uitschakelen en in plaats daarvan de plugin afhankelijk maken van de Flow Builder. Volg de instructies in de README of installatie handleiding voor het correct configureren van een notificatie Flow.</helpText>
+        </input-field>
+
+        <input-field type="bool">
+            <name>useFlowBuilderForDoubleOptIn</name>
+            <label>Use Flow Builder for double opt-in</label>
+            <label lang="de-DE">Verwenden Sie Flow Builder für Double Opt-In</label>
+            <label lang="nl-NL">Gebruik Flow Builder voor dubbele opt-in</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>doubleOptInEnabled</name>
+            <label>Enable double opt-in</label>
+            <label lang="de-DE">Double-Opt-In aktivieren</label>
+            <label lang="nl-NL">Dubbele opt-in inschakelen</label>
+            <defaultValue>false</defaultValue>
+        </input-field>
+
+
+        <input-field type="bool">
+            <name>removeDoubleOptinNotConfirm</name>
+            <label>Remove subscribers who have not confirmed Double Opt-in</label>
+            <label lang="de-DE">Entfernen Sie Abonnenten, die Double Opt-in nicht bestätigt haben</label>
+            <label lang="nl-NL">Abonnees verwijderen die geen Double Opt-in hebben bevestigd</label>
+            <helpText>This field is useful when Double Opt-in is enabled. If a user does not confirm their Double Opt-in within a certain period, this setting helps remove their subscription data.</helpText>
+            <helpText lang="de-DE">Dieses Feld ist nützlich, wenn Double Opt-in aktiviert ist. Wenn ein Benutzer sein Double Opt-in nicht innerhalb eines bestimmten Zeitraums bestätigt, hilft diese Einstellung, seine Abonnementdaten zu entfernen.</helpText>
+            <helpText lang="nl-NL">Dit veld is handig als Double Opt-in is ingeschakeld. Als een gebruiker zijn Double Opt-in niet binnen een bepaalde periode bevestigt, helpt deze instelling om zijn abonnementsgegevens te verwijderen.</helpText>
+        </input-field>
+
+        <input-field type="int">
+            <name>removeDoubleOptinNotConfirmHours</name>
+            <label>Removal delay (in hours) for unconfirmed Double Opt-in subscribers</label>
+            <label lang="de-DE">Entfernungsverzögerung (in Stunden) für unbestätigte Double-Opt-In-Abonnenten</label>
+            <label lang="nl-NL">Verwijder vertraging (in uren) voor onbevestigde Double Opt-in abonnees</label>
+            <defaultValue>96</defaultValue>
+        </input-field>
+    </card>
+
+    <card>
+        <title>Notification settings</title>
+        <title lang="de-DE">Einstellungen für Benachrichtigungen</title>
+        <title lang="nl-NL">Instellingen voor meldingen</title>
+
+        <input-field type="bool">
+            <name>autoRemoveOnNotified</name>
+            <label>Automatically remove subscriber information after all notifications have been send.</label>
+            <label lang="de-DE">Entfernen Sie automatisch Teilnehmerinformationen, nachdem alle Benachrichtigungen gesendet wurden.</label>
+            <label lang="nl-NL">Verwijder automatisch abonneegegevens nadat alle meldingen zijn verzonden.</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>useAvailableStock</name>
+            <label>Use available stock</label>
+            <label lang="de-DE">Verwenden Sie den verfügbaren Bestand</label>
+            <label lang="nl-NL">Gebruik beschikbare voorraad</label>
+            <helpText>Take reserved products into account from open or processing orders.</helpText>
+            <helpText lang="de-DE">Berücksichtigen Sie reservierte Produkte aus offenen oder aktiven Bestellungen.</helpText>
+            <helpText lang="nl-NL">Houd rekening met gereserveerde producten van open of actieve bestellingen.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>minimalStockThresholdForNotification</name>
+            <label>Minimal stock threshold</label>
+            <label lang="de-DE">Minimale Bestandsgrenze</label>
+            <label lang="nl-NL">Minimale voorraadgrens</label>
+            <helpText>The minimal stock quantity before sending the stock notification. If the (available) stock is higher or equal than this number notifications will be send. This value will be used as a default value for all products. If the product level configuration contains a higher value it will be used instead of this value.</helpText>
+            <helpText lang="de-DE">Die minimale Bestandsmenge, bevor die Bestandsmeldung gesendet wird. Wenn der (verfügbare) Bestand größer oder gleich dieser Zahl ist, werden Benachrichtigungen gesendet. Dieser Wert wird als Standardwert für alle Produkte verwendet. Wenn die Konfiguration auf Produktebene einen höheren Wert enthält, wird dieser anstelle dieses Wertes verwendet.</helpText>
+            <helpText lang="nl-NL">De minimale voorraadhoeveelheid voordat de voorraadmelding wordt verstuurd. Als de (beschikbare) voorraad groter dan of gelijk is aan dit aantal, worden er meldingen verzonden. Deze waarde wordt gebruikt als standaardwaarde voor alle producten. Als de configuratie op productniveau een hogere waarde bevat, wordt die gebruikt in plaats van deze waarde.</helpText>
+            <defaultValue>0</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>notificationBatchSize</name>
+            <label>Max number of notifications to be send out per processing cycle</label>
+            <label lang="de-DE">Maximale Anzahl der pro Verarbeitungszyklus zu versendenden Benachrichtigungen</label>
+            <label lang="nl-NL">Max. aantal kennisgevingen dat per verwerkingscyclus kan worden verzonden</label>
+            <helpText>Set the max number of mails to be sent out per processing run to avoid your mail server marking the mails as spam.</helpText>
+            <helpText lang="de-DE">Legen Sie die maximale Anzahl der pro Verarbeitungslauf zu versendenden E-Mails fest, um zu vermeiden, dass Ihr Mailserver die E-Mails als Spam markiert.</helpText>
+            <helpText lang="nl-NL">Stel het maximum aantal mails in dat per verwerking mag worden verzonden om te voorkomen dat uw mailserver de mails als spam markeert.</helpText>
+            <defaultValue>30</defaultValue>
+        </input-field>
+
+        <component name="zeobv-notifier-schedule-status">
+            <name>lastRunTimestamp</name>
+        </component>
+
+        <input-field type="text">
+            <name>allowedEmailDomains</name>
+            <label>Allowed Email Domains</label>
+            <label lang="de-DE">Erlaubte E-Mail-Domains</label>
+            <label lang="nl-NL">Toegestane e-maildomeinen</label>
+
+            <helpText>
+                Already top-level domains are added. Add your additional email domains separated by commas. Leave this field empty to allow all email domains — no restriction will be applied.
+            </helpText>
+            <helpText lang="de-DE">
+                Top-Level-Domains sind bereits enthalten. Fügen Sie zusätzliche E-Mail-Domains mit Kommas getrennt hinzu. Lassen Sie dieses Feld leer, um alle E-Mail-Domains zuzulassen — es wird dann keine Einschränkung angewendet.
+            </helpText>
+            <helpText lang="nl-NL">
+                Topniveaudomeinen zijn al toegevoegd. Voeg aanvullende e-maildomeinen toe, gescheiden door komma's. Laat dit veld leeg om alle e-maildomeinen toe te staan — er wordt dan geen beperking toegepast.
+            </helpText>
+
+            <defaultValue>com,net,org,de,co,io,gov,edu,uk,us,ca,biz,info,nl,fr,ch,es,it,in,au,pl,cz,eu</defaultValue>
+
+        </input-field>
+    </card>
+
+    <card>
+        <title>Form Presentation/Visibility</title>
+        <title lang="de-DE">Formular Darstellung/Sichtbarkeit</title>
+        <title lang="nl-NL">Formulier Presentatie/Zichtbaarheid</title>
+
+        <input-field type="bool">
+            <name>showTitle</name>
+            <label>Show title</label>
+            <label lang="de-DE">Titel anzeigen</label>
+            <label lang="nl-NL">Titel weergeven</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+        
+        <input-field type="int">
+            <name>notificationConfirmationMessageTime</name>
+            <label>Subscription confirmation message display time</label>
+            <label lang="de-DE">Anzeigezeit der Bestätigungsnachricht für das Abonnement</label>
+            <label lang="nl-NL">Weergavetijd bevestigingsbericht abonnement</label>
+            <helpText>This settings determines the amount of time the confirmation message, that gets displayed after someone subscribes to the stock of a product, gets shown for.</helpText>
+            <helpText lang="de-DE">Diese Einstellung legt fest, wie lange die Bestätigungsmeldung, die angezeigt wird, nachdem jemand den Bestand eines Produkts abonniert hat, angezeigt wird.</helpText>
+            <helpText lang="nl-NL">Deze instelling bepaalt hoe lang het bevestigingsbericht, dat wordt weergegeven nadat iemand zich abonneert op de voorraad van een product, wordt weergegeven.</helpText>
+            <defaultValue>3500</defaultValue>
+        </input-field>
+
+        <input-field type="int">
+            <name>minimalStockThreshold</name>
+            <label>Minimal stock threshold to show the form</label>
+            <label lang="de-DE">Minimale Bestandsschwelle zur Darstellung des Formulars</label>
+            <label lang="nl-NL">Minimale voorraaddrempel om de vorm te tonen</label>
+            <helpText>The minimal stock quantity before showing the Get Notified form. If the Min. order quantity is set and is higher than this number the Min. order quantity value for the specific product will be used.</helpText>
+            <helpText lang="de-DE">Die minimale Bestandsmenge, bevor das Formular "Benachrichtigung erhalten" angezeigt wird. Wenn die Mindestbestellmenge höher als diese Zahl ist, wird der Wert der Mindestbestellmenge für das jeweilige Produkt verwendet.</helpText>
+            <helpText lang="nl-NL">De minimale voorraad hoeveelheid voor het tonen van het Get Notified formulier. Indien de Min. bestelhoeveelheid is ingesteld en hoger is dan dit getal zal de Min. bestelhoeveelheid waarde voor het specifieke product worden gebruikt.</helpText>
+            <defaultValue>0</defaultValue>
+        </input-field>
+
+        <input-field type="single-select">
+            <name>backordersDeniedPresentation</name>
+            <label>Presentation for products with status backorders denied</label>
+            <label lang="de-DE">Präsentation für Produkte mit Status Rückstand verweigert</label>
+            <label lang="nl-NL">Presentatie voor producten met status backorders geweigerd</label>
+            <helpText>Select the preferred form visibility for products with the backorders denied status.</helpText>
+            <helpText lang="de-DE">Wählen Sie die bevorzugte Sichtbarkeit des Formulars für Produkte mit dem Status "Rückständige Bestellungen verweigert".</helpText>
+            <helpText lang="nl-NL">Selecteer de gewenste formulier zichtbaarheid voor producten met de status backorders geweigerd.</helpText>
+            <defaultValue>do-nothing</defaultValue>
+            <options>
+                <option>
+                    <id>do-nothing</id>
+                    <name>Show form regardless of a products' backorder status</name>
+                    <name lang="de-DE">Formular unabhängig vom Rückstandsstatus eines Produkts anzeigen</name>
+                    <name lang="nl-NL">Toon formulier ongeacht de backorder status van een product</name>
+                </option>
+                <option>
+                    <id>hide</id>
+                    <name>Hide form for products with backorders denied</name>
+                    <name lang="de-DE">Formular für Produkte ausblenden, für die Rückbestellungen abgelehnt werden</name>
+                    <name lang="nl-NL">Verberg formulier voor producten waarvoor nabestellingen worden geweigerd</name>
+                </option>
+                <option>
+                    <id>exclusive</id>
+                    <name>Show form for ONLY products with backorders denied</name>
+                    <name lang="de-DE">Formular NUR für Produkte anzeigen, für die Rückbestellungen deaktiviert sind</name>
+                    <name lang="nl-NL">Toon formulier voor ALLEEN producten waarvoor nabestellingen zijn uitgeschakeld</name>
+                </option>
+            </options>
+        </input-field>
+
+        <input-field type="bool">
+            <name>replaceAddToCart</name>
+            <label>Replace "add to cart" form with the stock-subscription form.</label>
+            <label lang="de-DE">Ersetzen Sie das Formular "In den Warenkorb" durch das Lagerabonnement-Formular.</label>
+            <label lang="nl-NL">Vervang het "voeg toe aan winkelwagen" formulier door het voorraad-abonnement formulier.</label>
+            <helpText>Disabling this will append the stock-subscription form after the add to cart.</helpText>
+            <helpText lang="de-DE">Wenn Sie dies deaktivieren, wird das Lagerabonnement-Formular nach dem "In den Warenkorb" angehängt.</helpText>
+            <helpText lang="nl-NL">Als u dit uitschakelt, wordt het voorraad-abonnement-formulier toegevoegd na het "voeg toe aan winkelwagen" formulier.</helpText>
+            <defaultValue>true</defaultValue>
+        </input-field>
+
+        <input-field type="bool">
+            <name>hideStockSubscriptionFormOnListingPage</name>
+            <label>Don't show the stock subscription form on navigation and search result pages</label>
+            <label lang="de-DE">Das Anmeldeformular nicht auf Navigations- und Suchergebnisseiten anzeigen</label>
+            <label lang="nl-NL">Toon het inschrijvingsformulier niet op navigatie- en zoekresultatenpagina's</label>
+        </input-field>
+
+        <input-field type="bool">
+            <name>disableQuantityField</name>
+            <label>Don't show quantity field in stock subscription form</label>
+            <label lang="de-DE">Mengenfeld im Anmeldeformular nicht anzeigen</label>
+            <label lang="nl-NL">Aantal veld niet tonen in inschrijvingsformulier.</label>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showPrivacyStatement</name>
+            <label>Show privacy statement in notification form.</label>
+            <label lang="de-DE">Datenschutzhinweis im Anmeldeformular anzeigen.</label>
+            <label lang="nl-NL">Toon privacy verklaring in inschrijvingsformulier.</label>
+        </input-field>
+
+        <input-field type="bool">
+            <name>showNotificationBell</name>
+            <label>Show notification bell for unavailable variants</label>
+            <label lang="de-DE">Benachrichtigungsglocke für nicht verfügbare Varianten anzeigen</label>
+            <label lang="nl-NL">Toon meldingsbel voor niet beschikbare varianten</label>
+            <helpText>Due to performance reasons we don't include product level notification form visibility configurations in the presentation of the notification bell.</helpText>
+            <helpText lang="de-DE">Aus Leistungsgründen beziehen wir die Konfigurationen für die Sichtbarkeit der Benachrichtigungsform auf Produktebene nicht in die Darstellung der Benachrichtigungsglocke ein.</helpText>
+            <helpText lang="nl-NL">Om prestatieredenen nemen we de configuraties voor de zichtbaarheid van de meldingsformulieren op productniveau niet mee in de presentatie van de meldingsbel.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title>New Subscriber Notification</title>
+        <title lang="de-DE">Benachrichtigung für neue Abonnenten</title>
+        <title lang="nl-NL">Notificaties nieuwe abonnee</title>
+
+        <input-field type="bool">
+            <name>receiveNotificationEmailOnNewSubscription</name>
+            <label>Receive a notification email on new subscriptions</label>
+            <label lang="de-DE">Benachrichtigung über neue Abonnements per E-Mail erhalten</label>
+            <label lang="nl-NL">Ontvang een e-mailbericht over nieuwe abonnementen</label>
+        </input-field>
+
+        <input-field>
+            <name>notificationEmail</name>
+            <label>Email for notifications</label>
+            <label lang="de-DE">E-Mail für Benachrichtigungen</label>
+            <label lang="nl-NL">E-mail voor notificaties</label>
+            <helpText>You can include multiple email addresses by using commas (,) or semicolons (;)</helpText>
+            <helpText lang="de-DE">Sie können mehrere E-Mail-Adressen angeben, indem Sie Kommas (,) oder Semikolons (;) verwenden.</helpText>
+            <helpText lang="nl-NL">Je kunt meerdere e-mailadressen opnemen door komma's (,) of puntkomma's (;) te gebruiken.</helpText>
+        </input-field>
+    </card>
+
+    <card>
+        <title>B2B Functions</title>
+        <title lang="de-DE">B2B-Funktionen</title>
+        <title lang="nl-NL">B2B-functies</title>
+
+        <input-field type="bool">
+            <name>hideIfNotLoggedIn</name>
+            <label>Hide subscription form if customer is not logged in</label>
+            <label lang="de-DE">Anmeldeformular ausblenden, wenn der Kunde nicht eingeloggt ist</label>
+            <label lang="nl-NL">Verberg meldingsformulier als klant niet is ingelogd</label>
+        </input-field>
+
+        <component name="sw-entity-multi-id-select">
+            <name>customerGroupWhitelist</name>
+            <entity>customer_group</entity>
+            <label>Only show subscription form for selected customer groups</label>
+            <label lang="de-DE">Anmeldeformular nur für ausgewählte Kundengruppen anzeigen</label>
+            <label lang="nl-NL">Toon alleen inschrijvingsformulier voor geselecteerde klantengroepen</label>
+        </component>
+    </card>
+
+    <card>
+        <title>Premium Features</title>
+        <title lang="de-DE">Premium-Funktionen</title>
+        <title lang="nl-NL">Premium-functies</title>
+
+        <component name="zeobv-pack-purchase">
+            <name>packPurchase</name>
+        </component>
+    </card>
+
+    <card>
+        <title>Pre-Launch Waitlist</title>
+        <title lang="de-DE">Pre-Launch Warteliste</title>
+        <title lang="nl-NL">Pre-Launch Wachtlijst</title>
+
+        <input-field type="bool">
+            <name>waitlistEnabled</name>
+            <label>Enable Pre-Launch Waitlist</label>
+            <label lang="de-DE">Pre-Launch Warteliste aktivieren</label>
+            <label lang="nl-NL">Pre-Launch Wachtlijst inschakelen</label>
+        </input-field>
+
+        <component name="zeobv-waitlist-settings">
+            <name>waitlistSettings</name>
+        </component>
+    </card>
+
+</config>
