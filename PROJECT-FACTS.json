@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "title": "Project Facts — sw67162",
+    "description": "Single source of truth for this project's technical overview, architecture, stack, standards and development boundaries. Every developer and AI coding assistant must read this file before starting any task.",
+    "sourceDocument": "/var/www/html/sw67162/PROJECT-FACTS.json",
+    "projectRoot": "/var/www/html/sw67162",
+    "lastAnalysed": "2026-12-15",
+    "analysisMethod": "Read-only inspection of files, composer.lock, bin/console and the database",
+    "statusLegend": {
+      "detected": "Verified at runtime or in lock file",
+      "configured": "Declared in config, not necessarily active",
+      "unableToVerify": "Unable to Verify",
+      "notFound": "Not Found / Not Configured",
+      "warning": "Risk or mismatch requiring attention"
+    }
+  },
+
+  "projectOverview": {
+    "projectName": "sw67162",
+    "projectNameNote": "Directory name; derived from Shopware version 6.7.16.2. No formal product name found.",
+    "applicationType": "Shopware 6 e-commerce shop, Symfony Flex based production template (composer.json \"type\": \"project\")",
+    "composerLicense": "proprietary",
+    "installDate": {
+      "installLockTimestamp": "202612111104",
+      "readable": "2026-12-11 11:04"
+    },
+    "databaseName": "sw_6_7_16_2",
+    "databaseHost": "local MySQL",
+    "runtimeEnvironment": {
+      "APP_ENV": "prod",
+      "debug": false,
+      "source": "bin/console about"
+    },
+    "shopUrlLocal": "http://localhost/sw67162/public",
+    "shopUrlSource": ".env.local APP_URL",
+    "purposeAndBusinessObjectives": {
+      "status": "Not Found",
+      "note": "No README, business documentation or project-specific code exists. The installation looks like a clean / vanilla Shopware 6.7.16.2 instance, most likely a base for plugin development, testing, or a future shop build."
+    },
+    "currentStatus": {
+      "customPlugins": { "path": "custom/plugins/", "status": "Not Found", "detail": "Directory empty" },
+      "staticPlugins": { "path": "custom/static-plugins/", "status": "Not Found", "detail": "Directory empty" },
+      "apps": { "path": "custom/apps/", "status": "Not Found", "detail": "0 apps in DB table app" },
+      "installedPlugins": { "source": "bin/console plugin:list", "total": 0, "installed": 0, "active": 0 },
+      "customAppCodeInSrc": { "status": "Not Found", "detail": "Only src/Controller/.gitignore" },
+      "products": 0,
+      "customers": 0,
+      "orders": 0,
+      "categories": { "count": 1, "detail": "Root category only" },
+      "integrations": { "count": 0, "detail": "API credentials" },
+      "themes": [
+        { "name": "Shopware default theme", "technicalName": "Storefront", "active": true, "childThemes": 0 }
+      ],
+      "languages": ["English", "Deutsch"],
+      "gitRepository": { "status": "Not Found", "detail": "Not a git repository" }
+    },
+    "salesChannels": {
+      "source": "bin/console sales-channel:list",
+      "items": [
+        {
+          "name": "shop 1",
+          "type": "Storefront",
+          "active": true,
+          "maintenance": false,
+          "defaultLanguage": "English",
+          "languages": ["English"],
+          "defaultCurrency": "Euro",
+          "currencies": ["Euro"],
+          "domains": ["http://localhost/sw67162/public", "https://localhost/sw67162/public"]
+        },
+        {
+          "name": "Headless",
+          "type": "Headless / Store API",
+          "active": true,
+          "maintenance": false,
+          "defaultLanguage": "English",
+          "languages": ["English", "Deutsch"],
+          "defaultCurrency": "Euro",
+          "currencies": [],
+          "domains": []
+        }
+      ]
+    },
+    "mainFeatures": "Only the standard features of Shopware 6.7 Core, Storefront, Administration and Elasticsearch bundles are present. No project-specific features exist yet."
+  },
+
+  "technologyStack": {
+    "application": {
+      "source": "composer.lock",
+      "status": "Detected",
+      "packages": [
+        { "name": "shopware/core", "version": "v6.7.16.2", "notes": "Pinned exactly in composer.json" },
+        { "name": "shopware/administration", "version": "v6.7.16.2", "notes": "* constraint, resolved" },
+        { "name": "shopware/storefront", "version": "v6.7.16.2", "notes": "* constraint, resolved" },
+        { "name": "shopware/elasticsearch", "version": "v6.7.16.2", "notes": "Installed, search disabled" },
+        { "name": "shopware/conflicts", "version": "0.6.4", "notes": "Composer conflict guard" },
+        { "name": "symfony (framework-bundle, http-kernel)", "version": "v7.4.26", "notes": "LTS; end of maintenance 11/2028, end of life 11/2029" },
+        { "name": "doctrine/dbal", "version": "4.4.5", "notes": "" },
+        { "name": "twig/twig", "version": "v3.31.1", "notes": "" },
+        { "name": "monolog/monolog", "version": "3.13.0", "notes": "" },
+        { "name": "symfony/messenger", "version": "v7.4.26", "notes": "Plus symfony/doctrine-messenger v7.4.24" },
+        { "name": "symfony/scheduler", "version": "v7.4.26", "notes": "" },
+        { "name": "pentatrion/vite-bundle", "version": "v8.2.4", "notes": "Vite asset integration" },
+        { "name": "symfony/mcp-bundle", "version": "v0.15.0", "notes": "MCP server endpoint" },
+        { "name": "mcp/sdk", "version": "v0.9.0", "notes": "MCP server endpoint" },
+        { "name": "opensearch-project/opensearch-php", "version": "2.7.1", "notes": "" }
+      ],
+      "totalPackages": 173,
+      "devPackages": 0,
+      "installStyle": "--no-dev style install"
+    },
+    "runtime": {
+      "status": "Detected on this machine",
+      "php": {
+        "cli": "8.2.29",
+        "threadSafety": "NTS",
+        "opcache": "Enabled",
+        "apcu": "Not installed",
+        "xdebug": "Not installed",
+        "apacheModule": "php8.2",
+        "supportedByShopware": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0"
+      },
+      "webServer": {
+        "detected": "Apache 2",
+        "modules": ["mod_rewrite"],
+        "documentRoot": "/var/www/html",
+        "supported": "Apache or Nginx"
+      },
+      "database": {
+        "inUse": "MySQL 8.0.46 (Ubuntu 22.04 package)",
+        "required": "MySQL >= 8.0.17 or MariaDB >= 10.11"
+      },
+      "composer": { "detected": "2.8.6", "required": "composer-runtime-api ^2.0" },
+      "nodejs": {
+        "detected": "v20.20.2",
+        "requiredAdministration": "^20.0.0 || ^21.0.0 || ^22.0.0 || ^23.0.0 || ^24.0.0 || ^25.0.0",
+        "requiredStorefront": "^20.19.0 || >=22.12.0"
+      },
+      "npm": {
+        "detected": "10.8.2",
+        "requiredAdministration": ">=10.0.0",
+        "requiredStorefront": ">=11.8.0",
+        "warning": "npm 10.8.2 does not satisfy the Storefront package.json engine requirement (npm >=11.8.0). Storefront JS builds (bin/build-storefront.sh, bin/watch-storefront.sh) may warn or fail until npm is upgraded."
+      },
+      "os": "Linux (Ubuntu 22.04 based on MySQL build string)",
+      "phpIniCli": {
+        "memory_limit": "-1",
+        "max_execution_time": "0",
+        "warning": "Apache/FPM PHP ini values were not verified."
+      }
+    },
+    "infrastructureServices": [
+      { "service": "MySQL", "status": "In use", "detail": "Local localhost:3306" },
+      { "service": "MariaDB 11.8", "status": "Configured", "detail": "Docker service 'database' in compose.yaml only; not the DB currently used" },
+      { "service": "OpenSearch 2", "status": "Configured but disabled", "detail": "compose.yaml and OPENSEARCH_URL present; SHOPWARE_ES_ENABLED=0, SHOPWARE_ES_INDEXING_ENABLED=0" },
+      { "service": "Redis", "status": "Not Configured", "detail": "redis-server binary and ext-redis exist on host, but no env/config uses them" },
+      { "service": "Mailpit", "status": "Configured", "detail": "compose.override.yaml; mail catcher (SMTP 1025 / UI 8025). Mailer DSN for host install: Unable to Verify" },
+      { "service": "Message queue transport", "status": "Unable to Verify", "detail": "Shopware defaults (not overridden); no MESSENGER_TRANSPORT_DSN in env; no config/packages/shopware.yaml" },
+      { "service": "HTTP cache", "status": "Configured (enabled)", "detail": "SHOPWARE_HTTP_CACHE_ENABLED=1, SHOPWARE_HTTP_DEFAULT_TTL=7200" },
+      { "service": "Reverse proxy / Varnish", "status": "Not Configured", "detail": "PROXY_URL declared but no proxy config" },
+      { "service": "Lock store", "status": "Configured", "detail": "LOCK_DSN=flock (filesystem); config/packages/lock.yaml" },
+      { "service": "Docker", "status": "Configured (compose files present)", "detail": "Whether used for this install: Unable to Verify; host-based Apache/MySQL is what is running" },
+      { "service": "CDN strategy", "status": "Configured", "detail": "physical_filename (default) in config/services.yaml" },
+      { "service": "Scheduled tasks", "status": "Detected", "detail": "29 registered (Shopware core); worker/cron setup on host: Unable to Verify" }
+    ]
+  },
+
+  "architecture": {
+    "overview": {
+      "kernel": "Symfony 7.4 Kernel (Shopware\\Core\\Kernel)",
+      "requestFlow": [
+        "Browser -> Apache -> public/index.php -> Storefront bundle (Twig, SCSS/JS theme)",
+        "Admin SPA -> Administration bundle (Vue 3 / Meteor) -> Admin API (/api)",
+        "Headless clients -> Store API (/store-api)"
+      ],
+      "coreLayers": ["Framework", "System", "Content", "Checkout", "Maintenance", "Profiling", "Service"],
+      "coreMechanisms": ["DAL (EntityDefinition -> EntityRepository)", "Events", "Messenger", "Scheduled tasks"],
+      "storage": ["MySQL 8.0", "OpenSearch (disabled)", "Filesystem (files/, public/)"]
+    },
+    "registeredBundles": {
+      "source": "config/bundles.php",
+      "items": [
+        { "bundle": "Symfony FrameworkBundle", "environments": ["all"] },
+        { "bundle": "Symfony TwigComponentBundle", "environments": ["all"] },
+        { "bundle": "Symfony TwigBundle", "environments": ["all"] },
+        { "bundle": "Symfony MonologBundle", "environments": ["all"] },
+        { "bundle": "Symfony\\AI\\McpBundle", "environments": ["all"] },
+        { "bundle": "Symfony DebugBundle", "environments": ["dev"] },
+        { "bundle": "Shopware Core Framework", "environments": ["all"] },
+        { "bundle": "Shopware Core System", "environments": ["all"] },
+        { "bundle": "Shopware Core Content", "environments": ["all"] },
+        { "bundle": "Shopware Core Checkout", "environments": ["all"] },
+        { "bundle": "Shopware Core Maintenance", "environments": ["all"] },
+        { "bundle": "Shopware Core DevOps", "environments": ["e2e"] },
+        { "bundle": "Shopware Core Profiling", "environments": ["all"] },
+        { "bundle": "Shopware Core Service", "environments": ["all"] },
+        { "bundle": "Pentatrion ViteBundle", "environments": ["all"] },
+        { "bundle": "Shopware Administration", "environments": ["all"] },
+        { "bundle": "Shopware Elasticsearch", "environments": ["all"] },
+        { "bundle": "Shopware Storefront", "environments": ["all"] }
+      ]
+    },
+    "customizationApproach": {
+      "currentState": "No customizations exist. The project is a vanilla production template.",
+      "intendedMechanism": "Custom code is delivered as Composer path packages (from composer.json repositories)",
+      "composerPathRepositories": [
+        { "path": "custom/plugins/*", "symlink": true },
+        { "path": "custom/plugins/*/packages/*", "symlink": true },
+        { "path": "custom/static-plugins/*", "symlink": true }
+      ],
+      "additionalComposerRepository": "https://shopware.github.io/conflicts/",
+      "apps": "Shopware Apps (custom/apps/) are supported but none exist.",
+      "srcNamespace": "Project-level Symfony code may live in src/ under namespace App\\ (autowired/autoconfigured per config/services.yaml; attribute routes from src/Controller/). Prefer plugins over src/ for shop functionality."
+    },
+    "customPluginsAndApps": {
+      "status": "Not Found",
+      "detail": "No custom plugin, app, entity definition, repository, subscriber, decorator, migration, controller, template or admin module exists in the project."
+    },
+    "storefront": {
+      "themes": "Default Storefront theme only (active on 'shop 1')",
+      "compiledThemeOutput": "public/theme/ (2 hashed folders)",
+      "themeVariables": "var/theme-variables.scss",
+      "themeConfig": "var/theme-config/",
+      "customizations": "No child theme or custom templates exist."
+    },
+    "administration": {
+      "stack": "Standard Shopware 6.7 Administration (Vue 3 + Meteor component library, built with Vite)",
+      "builtAssets": "public/bundles/administration/",
+      "customizations": "None"
+    },
+    "apiLayer": {
+      "adminApi": { "path": "/api", "auth": "OAuth2 via league/oauth2-server, JWT via lcobucci/jwt", "integrationsConfigured": 0 },
+      "storeApi": { "path": "/store-api", "usedBy": "Headless sales channel" },
+      "jwtDirectory": "config/jwt/ is empty (Shopware 6.7 uses APP_SECRET-based JWT by default)"
+    },
+    "dalEventsMessaging": {
+      "entities": "Only core entities/definitions exist",
+      "active": ["Core DAL", "Event system", "Messenger", "29 core scheduled tasks"],
+      "custom": "No custom message handlers, scheduled tasks or subscribers"
+    },
+    "mcpEndpoint": {
+      "configFiles": ["config/packages/mcp.yaml", "config/routes/mcp.yaml"],
+      "path": "/mcp",
+      "registry": "*",
+      "registryMeaning": "All MCP services, including third-party bundles",
+      "allowedHosts": "Default config only allows localhost",
+      "stdioTransport": "Commented out (disabled)",
+      "rule": "Do not widen allowed_hosts or the registry without explicit approval."
+    }
+  },
+
+  "codeStructure": {
+    "directories": [
+      { "path": "bin/", "purpose": "Console + build scripts", "contents": ["console", "build-administration.sh", "build-storefront.sh", "build-js.sh", "watch-administration.sh", "watch-storefront.sh", "functions.sh", "ci/ (empty)"] },
+      { "path": "config/bundles.php", "purpose": "Bundle registration" },
+      { "path": "config/services.yaml", "purpose": "App\\ autowiring, CDN + OpenSearch params" },
+      { "path": "config/routes.yaml", "purpose": "Attribute routes from src/Controller/" },
+      { "path": "config/routes/mcp.yaml", "purpose": "MCP HTTP routes" },
+      { "path": "config/packages/", "purpose": "Package config", "contents": ["http_discovery.yaml", "lock.yaml", "mcp.yaml"] },
+      { "path": "config/jwt/", "purpose": "JWT keys", "contents": [], "note": "empty" },
+      { "path": "custom/apps/", "purpose": "Shopware apps", "note": "empty" },
+      { "path": "custom/plugins/", "purpose": "Custom/3rd-party plugins (Composer path repo)", "note": "empty" },
+      { "path": "custom/static-plugins/", "purpose": "Static plugins (Composer path repo)", "note": "empty" },
+      { "path": "files/", "purpose": "Private filesystem (documents, etc.)" },
+      { "path": "public/", "purpose": "Web root", "contents": ["index.php", "bundles/", "theme/", "media/", "sitemap/", "maintenance.html"] },
+      { "path": "src/", "purpose": "App\\ namespace", "note": "Currently only Controller/.gitignore" },
+      { "path": "var/", "purpose": "Runtime data", "contents": ["cache/", "log/", "theme-variables.scss", "theme-config/", "services/"] },
+      { "path": "vendor/", "purpose": "Composer packages", "note": "READ ONLY" },
+      { "path": "compose.yaml", "purpose": "Docker: MariaDB 11.8, OpenSearch 2" },
+      { "path": "compose.override.yaml", "purpose": "Docker: Mailpit, port mappings" },
+      { "path": "composer.json / composer.lock / symfony.lock", "purpose": "Dependency definitions and locks" },
+      { "path": ".env / .env.local / .env.dev", "purpose": "Environment configuration" },
+      { "path": ".htaccess", "purpose": "Root redirect rules", "note": "Overwritten on Shopware update" },
+      { "path": "install.lock", "purpose": "Installation marker" }
+    ],
+    "recommendedPluginStructure": {
+      "note": "For future plugins — not yet present",
+      "root": "custom/plugins/<VendorPluginName>/",
+      "entries": [
+        { "path": "composer.json", "purpose": "type: shopware-platform-plugin, extra.shopware-plugin-class" },
+        { "path": "src/<VendorPluginName>.php", "purpose": "Plugin base class" },
+        { "path": "src/Controller/", "purpose": "Storefront / API controllers" },
+        { "path": "src/Service/", "purpose": "Business logic" },
+        { "path": "src/Subscriber/", "purpose": "Event subscribers" },
+        { "path": "src/Core/Content/<Entity>/", "purpose": "EntityDefinition, Entity, Collection" },
+        { "path": "src/Migration/", "purpose": "MigrationXXXXXXXXXX<Name>.php" },
+        { "path": "src/ScheduledTask/", "purpose": "Scheduled tasks" },
+        { "path": "src/MessageQueue/", "purpose": "Message handlers" },
+        { "path": "src/Resources/config/", "purpose": "services.xml|php, routes.xml, config.xml" },
+        { "path": "src/Resources/views/storefront/", "purpose": "Twig overrides" },
+        { "path": "src/Resources/app/storefront/src/", "purpose": "JS plugins + scss/" },
+        { "path": "src/Resources/app/administration/src/", "purpose": "Admin modules/components" },
+        { "path": "src/Resources/snippet/", "purpose": "Translations" }
+      ]
+    }
+  },
+
+  "dependencies": {
+    "rootComposerRequirements": {
+      "source": "composer.json",
+      "require": {
+        "composer-runtime-api": "^2.0",
+        "shopware/core": "v6.7.16.2",
+        "shopware/administration": "*",
+        "shopware/storefront": "*",
+        "shopware/elasticsearch": "*",
+        "symfony/flex": "~2"
+      },
+      "allowedComposerPlugins": ["php-http/discovery", "symfony/flex", "symfony/runtime"],
+      "flexRecipes": "shopware/recipes",
+      "minimumStability": "stable",
+      "preferStable": true,
+      "autoload": { "psr-4": { "App\\": "src/" } },
+      "scripts": { "auto-scripts": ["assets:install"], "triggers": ["post-install-cmd", "post-update-cmd"] }
+    },
+    "importantThirdPartyPackages": {
+      "source": "composer.lock (transitive)",
+      "framework": ["symfony/* 7.4.x", "doctrine/dbal 4.4.5", "twig/twig 3.31"],
+      "auth": ["league/oauth2-server 9.5.0", "lcobucci/jwt 5.6.2"],
+      "http": ["guzzlehttp/guzzle 7.18.0", "symfony/http-client"],
+      "search": ["opensearch-project/opensearch-php 2.7.1", "shyim/opensearch-php-dsl 1.1.6"],
+      "files": ["league/flysystem 3.36.0 (+ local, memory)", "async-aws/core"],
+      "documentsPdfEInvoice": ["dompdf/dompdf 3.1.6", "setasign/fpdi", "setasign/tfpdf", "smalot/pdfparser", "horstoeko/zugferd"],
+      "assets": ["scssphp/scssphp 1.12.0", "pentatrion/vite-bundle 8.2.4"],
+      "misc": ["ezyang/htmlpurifier", "jms/serializer", "ramsey/uuid", "cocur/slugify", "zircote/swagger-php", "mcp/sdk"]
+    },
+    "shopwarePlugins": { "status": "Not Found", "detail": "None installed (Store or custom)" },
+    "externalApisAndIntegrations": { "status": "Not Configured", "detail": "0 integrations, 0 apps, no payment/shipping/ERP plugins" },
+    "frontendDependencies": {
+      "location": "vendor/shopware/{administration,storefront}/Resources/app/*/package.json",
+      "rootPackageJson": "Not Found",
+      "nodeModules": "Not installed (assets are pre-built)"
+    }
+  },
+
+  "environmentAndSetup": {
+    "php": {
+      "currentVersion": "8.2.x",
+      "supportedByShopware": "8.2–8.5",
+      "rule": "Write code compatible with PHP 8.2 unless the runtime is upgraded.",
+      "requiredExtensions": ["ctype", "curl", "dom", "fileinfo", "filter", "gd", "intl", "json", "libxml", "mbstring", "openssl", "pdo", "pdo_mysql", "session", "simplexml", "sodium", "xml", "xmlreader", "zip", "zlib"],
+      "requiredExtensionsStatus": "All present on host",
+      "recommended": { "opcache": "Enabled", "apcu": "Not installed" }
+    },
+    "database": {
+      "inUse": "MySQL 8.0.46",
+      "required": "MySQL >= 8.0.17 / MariaDB >= 10.11",
+      "composeAlternative": {
+        "image": "MariaDB 11.8",
+        "notableSettings": ["strict sql_mode (STRICT_TRANS_TABLES, NO_ZERO_IN_DATE, ERROR_FOR_DIVISION_BY_ZERO, NO_ENGINE_SUBSTITUTION)", "group_concat_max_len=320000"]
+      }
+    },
+    "environmentVariables": {
+      "note": "Names and purposes only — secret values intentionally omitted. Never commit or print values of secret variables.",
+      "items": [
+        { "name": "APP_ENV", "files": [".env", ".env.local"], "purpose": "Symfony environment", "value": "prod", "secret": false },
+        { "name": "APP_URL", "files": [".env", ".env.local"], "purpose": "Base shop URL", "secret": false },
+        { "name": "APP_SECRET", "files": [".env", ".env.local"], "purpose": "Secret for signing/JWT", "secret": true },
+        { "name": "INSTANCE_ID", "files": [".env", ".env.local"], "purpose": "Unique shop instance identifier", "secret": true },
+        { "name": "DATABASE_URL", "files": [".env", ".env.local"], "purpose": "DB connection DSN", "secret": true },
+        { "name": "LOCK_DSN", "files": [".env"], "purpose": "Symfony lock store", "value": "flock", "secret": false },
+        { "name": "BLUE_GREEN_DEPLOYMENT", "files": [".env", ".env.local"], "purpose": "Blue/green migration mode", "value": { ".env": "0", ".env.local": "1 (effective)" }, "secret": false },
+        { "name": "OPENSEARCH_URL", "files": [".env"], "purpose": "OpenSearch endpoint", "secret": false },
+        { "name": "SHOPWARE_ES_ENABLED", "files": [".env", ".env.local"], "purpose": "Enable ES/OpenSearch search", "value": "0", "secret": false },
+        { "name": "SHOPWARE_ES_INDEXING_ENABLED", "files": [".env"], "purpose": "Enable indexing", "value": "0", "secret": false },
+        { "name": "SHOPWARE_ES_INDEX_PREFIX", "files": [".env"], "purpose": "Index name prefix", "secret": false },
+        { "name": "SHOPWARE_ES_THROW_EXCEPTION", "files": [".env"], "purpose": "Throw on ES errors", "value": "1", "secret": false },
+        { "name": "PROXY_URL", "files": [".env"], "purpose": "Reverse proxy URL for cache invalidation", "secret": false },
+        { "name": "SHOPWARE_HTTP_CACHE_ENABLED", "files": [".env"], "purpose": "HTTP cache on/off", "value": "1", "secret": false },
+        { "name": "SHOPWARE_HTTP_DEFAULT_TTL", "files": [".env"], "purpose": "HTTP cache TTL", "value": "7200", "secret": false },
+        { "name": "COMPOSER_HOME", "files": [".env.local"], "purpose": "Composer home for plugin/extension management", "secret": false },
+        { "name": "SHOPWARE_CDN_STRATEGY_DEFAULT", "files": [], "purpose": "Media URL strategy (optional, referenced in config/services.yaml)", "secret": false }
+      ],
+      "notes": [
+        ".env.dev exists but is empty.",
+        "compose.yaml contains hard-coded service passwords for local Docker only — do not reuse them elsewhere."
+      ]
+    },
+    "localDevelopmentSetup": {
+      "servedBy": "Host Apache at http://localhost/sw67162/public (vhost DocumentRoot /var/www/html, no dedicated vhost)",
+      "mode": "prod",
+      "devModeAdvice": "For development, set APP_ENV=dev in .env.local (DebugBundle is dev-only and symfony/debug-bundle is installed).",
+      "docker": "Docker Compose files exist as an alternative (MariaDB, OpenSearch, Mailpit) but are not the active stack."
+    },
+    "commonCommands": [
+      { "task": "List plugins", "command": "bin/console plugin:list" },
+      { "task": "Refresh / install / activate plugin", "command": "bin/console plugin:refresh -> bin/console plugin:install --activate <Name>" },
+      { "task": "Clear cache", "command": "bin/console cache:clear" },
+      { "task": "Run migrations", "command": "bin/console database:migrate --all <Plugin> / bin/console database:migrate-destructive" },
+      { "task": "Compile theme", "command": "bin/console theme:compile" },
+      { "task": "Build administration", "command": "bin/build-administration.sh" },
+      { "task": "Build storefront", "command": "bin/build-storefront.sh", "warning": "npm >= 11.8 required" },
+      { "task": "Watch (HMR)", "command": "bin/watch-administration.sh, bin/watch-storefront.sh" },
+      { "task": "Message queue worker", "command": "bin/console messenger:consume async low_priority" },
+      { "task": "Scheduled tasks", "command": "bin/console scheduled-task:run" },
+      { "task": "Elasticsearch index", "command": "bin/console es:index", "note": "Only if ES enabled" },
+      { "task": "Install assets", "command": "bin/console assets:install", "note": "Also Composer auto-scripts" }
+    ]
+  },
+
+  "shopwareCodingStandards": {
+    "scope": "General Shopware 6.7 / Symfony 7.4 / PHP 8.2 practices. They apply to all future code in this project.",
+    "pluginDevelopment": [
+      "One feature domain per plugin under custom/plugins/<VendorName>.",
+      "Plugin composer.json must have \"type\": \"shopware-platform-plugin\", extra.shopware-plugin-class, extra.label, and a shopware/core constraint matching ~6.7.0.",
+      "Prefix names with a vendor prefix (e.g. IctFoo) to avoid collisions in class names, DB tables, config keys, snippets, and custom fields.",
+      "Implement install/update/activate/deactivate/uninstall lifecycle cleanly; respect UninstallContext::keepUserData()."
+    ],
+    "servicesAndDependencyInjection": [
+      "Register services in Resources/config/services.xml (or services.php); use constructor injection, no service locator / $container->get().",
+      "Use private readonly promoted constructor properties; type-hint interfaces/abstract classes.",
+      "Do not inject the whole container. Mark services public only when required."
+    ],
+    "dataAbstractionLayer": [
+      "Access data through EntityRepository (<entity>.repository) with Criteria, filters, associations and Context; avoid raw SQL except for performance-critical, read-only queries via Doctrine\\DBAL\\Connection.",
+      "Always pass the correct Context / SalesChannelContext; never create Context::createDefaultContext() inside storefront request flows.",
+      "Use EntityExtension to extend core entities; use custom fields for simple extra data.",
+      "Add only needed associations to Criteria to avoid over-fetching."
+    ],
+    "entityDefinitions": [
+      "EntityDefinition + Entity + EntityCollection per entity; ENTITY_NAME snake_case and vendor-prefixed.",
+      "Register via shopware.entity.definition tag; flag fields correctly (PrimaryKey, Required, ApiAware, CascadeDelete, ...)."
+    ],
+    "eventsAndSubscribers": [
+      "Implement EventSubscriberInterface; keep subscribers thin and delegate to services.",
+      "Prefer specific DAL/business events (product.loaded, CheckoutOrderPlacedEvent, page-loaded events) over generic kernel events."
+    ],
+    "decoratorsAndServiceExtensions": [
+      "Decorate via decorates=\"...\" and extend the Abstract* class where Shopware provides one (getDecorated() pattern); always delegate to the inner service.",
+      "Never copy/override a core class wholesale."
+    ],
+    "storefrontControllersAndTemplates": [
+      "Controllers extend StorefrontController, use #[Route(defaults: ['_routeScope' => ['storefront']])].",
+      "Templates: {% sw_extends '@Storefront/storefront/...' %} and override blocks only, calling {{ parent() }} where appropriate.",
+      "JS: extend window.PluginBaseClass and register via PluginManager; SCSS under Resources/app/storefront/src/scss/base.scss; use theme variables.",
+      "Snippets for all user-visible text."
+    ],
+    "administration": [
+      "Vue 3 / Meteor components; register via Shopware.Component.register/override/extend (or Shopware.Module.register).",
+      "Use Shopware.Service('repositoryFactory') for data, ACL privileges for new modules, snippets for texts."
+    ],
+    "apiDevelopment": [
+      "Admin API routes _routeScope: ['api']; Store API routes _routeScope: ['store-api'] extending an Abstract*Route for decoratability.",
+      "Validate input with DataValidator/definitions; return StoreApiResponse / JsonResponse; document with OpenAPI schemas."
+    ],
+    "databaseMigrations": [
+      "Extend MigrationStep, name Migration<timestamp><Name>, implement getCreationTimestamp(), update(), updateDestructive().",
+      "Migrations must be idempotent (IF NOT EXISTS, column checks) and never be edited once shipped.",
+      "Since BLUE_GREEN_DEPLOYMENT=1 in .env.local, keep destructive changes in updateDestructive()."
+    ],
+    "scheduledTasksAndMessages": [
+      "ScheduledTask + ScheduledTaskHandler (#[AsMessageHandler]); async messages implement AsyncMessageInterface / LowPriorityMessageInterface."
+    ],
+    "phpAndSymfonyConventions": [
+      "declare(strict_types=1);, PSR-12 / Shopware coding style, full type declarations, PHP 8.2 features only (readonly props/classes, enums, attributes).",
+      "PSR-4 autoloading; one class per file; meaningful, vendor-prefixed namespaces.",
+      "Use Symfony attributes (#[Route], #[AsEventListener], #[AsCommand]) where supported."
+    ],
+    "namingConventions": [
+      { "item": "Plugin", "convention": "<Vendor><Name> PascalCase", "example": "IctProductBadge" },
+      { "item": "Namespace", "convention": "<Vendor>\\<Name>\\...", "example": "Ict\\ProductBadge\\Service" },
+      { "item": "Entity / table", "convention": "<vendor>_<name> snake_case", "example": "ict_product_badge" },
+      { "item": "Config key", "convention": "<PluginName>.config.<key>", "example": "IctProductBadge.config.enabled" },
+      { "item": "Snippet key", "convention": "<vendor-plugin>.<area>.<key>", "example": "ict-product-badge.detail.title" },
+      { "item": "Custom field set", "convention": "vendor-prefixed snake_case", "example": "ict_product_badge_set" }
+    ]
+  },
+
+  "developmentBoundaries": {
+    "mandatory": true,
+    "rules": [
+      { "id": 1, "name": "Vendor Directory Protection", "rule": "Never modify, create, or delete files inside /vendor." },
+      { "id": 2, "name": "Shopware Core Protection", "rule": "Never modify Shopware core files (vendor/shopware/*), nor generated files in public/bundles, public/theme, var/." },
+      { "id": 3, "name": "Version Compatibility", "rule": "Target Shopware 6.7.16.2, Symfony 7.4, PHP 8.2 (lowest supported runtime here). Do not use features of newer versions." },
+      { "id": 4, "name": "Shopware Standards", "rule": "Follow the shopwareCodingStandards section and official Shopware 6.7 developer documentation." },
+      { "id": 5, "name": "Existing Architecture", "rule": "Respect the production-template layout and Composer path-repository setup." },
+      { "id": 6, "name": "Minimal Changes", "rule": "Modify only files required for the requested task." },
+      { "id": 7, "name": "Plugin-Based Customization", "rule": "Implement functionality as plugins in custom/plugins/ (or apps in custom/apps/) using DAL, events, decorators, template blocks, and admin extension points." },
+      { "id": 8, "name": "Dependency Management", "rule": "Use Composer only (composer require in plugin or root). Never hand-edit composer.lock or installed package files. Do not install/update dependencies without approval." },
+      { "id": 9, "name": "Configuration Safety", "rule": "Do not change .env*, config/, compose*.yaml, .htaccess, symfony.lock without understanding and stating the impact. The root .htaccess is overwritten on Shopware updates." },
+      { "id": 10, "name": "Database Safety", "rule": "Schema changes only through plugin migrations; never manual ALTER TABLE on the live DB." },
+      { "id": 11, "name": "Backward Compatibility", "rule": "Do not break existing functionality, sales channels (shop 1, Headless), or future plugins." },
+      { "id": 12, "name": "Code Quality", "rule": "Clean, reusable, typed, testable, documented code." },
+      { "id": 13, "name": "No Assumptions", "rule": "Verify every class, service ID, method, event, or config exists in the installed version (vendor/shopware/*, bin/console debug:container, bin/console debug:event-dispatcher) before using it." },
+      { "id": 14, "name": "Deprecation Awareness", "rule": "Avoid APIs marked @deprecated in 6.7.16.2 (check vendor/shopware/core and UPGRADE-6.8.md if present) when an alternative exists." },
+      { "id": 15, "name": "Secrets", "rule": "Never print, log, commit or copy values from .env*, compose.yaml passwords, or config/jwt." },
+      { "id": 16, "name": "MCP Endpoint", "rule": "Do not expose /mcp to non-local hosts or widen its registry without explicit approval." }
+    ]
+  },
+
+  "developmentWorkflow": [
+    { "step": 1, "action": "Read and understand PROJECT-FACTS.json." },
+    { "step": 2, "action": "Analyze the existing implementation before making changes." },
+    { "step": 3, "action": "Identify relevant files, classes, services, and dependencies (search custom/plugins, src/, then vendor/shopware read-only)." },
+    { "step": 4, "action": "Verify Shopware 6.7.16.2 / PHP 8.2 compatibility." },
+    { "step": 5, "action": "Follow existing coding patterns and architecture." },
+    { "step": 6, "action": "Implement the requested functionality with minimal changes." },
+    { "step": 7, "action": "Review for compatibility and side effects (cache clear, theme compile, admin build, migrations as applicable)." },
+    { "step": 8, "action": "Verify unrelated functionality is unaffected (storefront, admin, Store API, both sales channels)." },
+    { "step": 9, "action": "Update this document when project-level technical information changes." }
+  ],
+
+  "aiCodingAssistantInstructions": [
+    "Read PROJECT-FACTS.json before starting any development task.",
+    "Treat it as the primary project-specific technical reference.",
+    "Follow all developmentBoundaries rules and shopwareCodingStandards.",
+    "Never assume the latest Shopware or PHP version — this project is Shopware 6.7.16.2, Symfony 7.4.26, PHP 8.2.29.",
+    "Inspect existing implementations (and the installed core source in vendor/, read-only) before creating new code.",
+    "Prefer existing services, utilities, and reusable components.",
+    "Never modify vendor/, Shopware core, or generated directories.",
+    "Never reveal or reuse secret values from environment/config files.",
+    "Ask for clarification when requirements conflict with documented restrictions.",
+    "Avoid unnecessary refactoring or unrelated modifications.",
+    "Remember that the project currently has no custom code — do not reference plugins, services or entities that do not exist."
+  ],
+
+  "knownGapsRisksAndUnverifiedItems": [
+    { "item": "Business purpose, project owner, roadmap", "status": "Unable to Verify", "detail": "Not documented anywhere in the project" },
+    { "item": "README / technical docs", "status": "Not Found" },
+    { "item": "Git / version control", "status": "Not Found", "detail": "Not a git repository" },
+    { "item": "Deployment pipeline / CI", "status": "Not Found", "detail": "bin/ci/ empty, no Deployment Helper config" },
+    { "item": "Production server config", "status": "Unable to Verify", "detail": "Only local Apache default vhost found" },
+    { "item": "Message queue transport & worker (cron/supervisor)", "status": "Unable to Verify", "detail": "Defaults assumed; no worker setup found" },
+    { "item": "Mailer DSN for host install", "status": "Unable to Verify", "detail": "Not found in env files" },
+    { "item": "Apache/FPM PHP ini values", "status": "Unable to Verify", "detail": "Only CLI values verified" },
+    { "item": "Redis", "status": "Not Configured", "detail": "Available on host" },
+    { "item": "OpenSearch", "status": "Configured but disabled" },
+    { "item": "npm version vs Storefront engine (>=11.8.0)", "status": "Warning", "detail": "Mismatch (10.8.2 installed)" },
+    { "item": "Environment mode", "status": "Warning", "detail": "Running in prod with debug off — switch to dev for local development" },
+    { "item": "BLUE_GREEN_DEPLOYMENT", "status": "Warning", "detail": "Differs between .env (0) and .env.local (1, effective)" },
+    { "item": "Test tooling (PHPUnit, PHPStan, ECS)", "status": "Not Found", "detail": "Not installed (0 dev packages)" }
+  ],
+
+  "documentMaintenance": {
+    "updateTriggers": [
+      "Shopware/PHP/Symfony/DB version changes",
+      "Plugins or apps added/removed",
+      "New infrastructure services (Redis, OpenSearch activation, queues)",
+      "Environment variable names change",
+      "Build/deploy process changes",
+      "Project boundaries change"
+    ],
+    "rule": "Record the date in the meta.lastAnalysed field when updating."
+  }
+}

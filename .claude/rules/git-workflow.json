@@ -1,0 +1,17 @@
+{
+  "title": "Release notes and version control rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    ".gitignore",
+    "custom/**/CHANGELOG.md",
+    "custom/**/README.md"
+  ],
+  "rules": [
+    "Release notes and VCS files: first read `rules/git-workflow.json`.",
+    "The project is not a git repository: never run `git init`, commit or push without approval; the conventions in `rules/git-workflow.json` are proposals until a repository exists.",
+    "Keep the existing `.gitignore` entries (they exclude `vendor/`, `var/*`, `public/bundles/*`, `public/theme/*`, `.env.local`, `install.lock`).",
+    "Every plugin release bumps the semver version in the plugin `composer.json` and adds a `CHANGELOG.md` entry."
+  ],
+  "check": "`git status` (once a repository exists)",
+  "source": "rules/git-workflow.json, inventory 2026-12-15 (not a git repository)."
+}

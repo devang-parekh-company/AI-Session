@@ -1,0 +1,16 @@
+{
+  "title": "PHP and plugin code rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "custom/**/*.php",
+    "src/**/*.php",
+    "custom/**/Resources/config/**"
+  ],
+  "rules": [
+    "PHP and plugin config work: first read `rules/shopware-development.json` and `rules/php-coding-standards.json` (services, routes and plugin config in `Resources/config/` follow `rules/shopware-development.json`); for input handling, APIs or auth also `rules/security.json`.",
+    "Target PHP 8.2: no typed class constants, `#[\\Override]`, `json_validate()`, property hooks or other 8.3+ features.",
+    "Verify every core class, service ID and event in `vendor/shopware/` before using it; avoid `@deprecated tag:v6.8.0` APIs."
+  ],
+  "check": "`php -l <file>` (post-edit hook) and `bin/console lint:container`",
+  "source": "rules/php-coding-standards.json, rules/shopware-development.json, rules/security.json, PROJECT-FACTS.json (PHP 8.2.29)."
+}

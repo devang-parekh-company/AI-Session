@@ -1,0 +1,14 @@
+{
+  "title": "Administration rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "custom/**/Resources/app/administration/**"
+  ],
+  "rules": [
+    "Administration work: first read `rules/administration-development.json`.",
+    "Build with `bin/build-administration.sh`; plugin output goes to `<plugin>/src/Resources/public/administration/` and is copied to `public/bundles/` by `assets:install`. Never edit the built files.",
+    "Every new admin module needs ACL privileges and snippets for `en-GB` and `de-DE` (both languages exist in this shop)."
+  ],
+  "check": "`bin/build-administration.sh`",
+  "source": "rules/administration-development.json, vendor/shopware/administration/Resources/app/administration/build/plugins.vite.ts (outDir)."
+}

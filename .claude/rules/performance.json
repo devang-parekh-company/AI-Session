@@ -1,0 +1,21 @@
+{
+  "title": "Performance rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "custom/**/Subscriber/**",
+    "custom/**/*Subscriber.php",
+    "custom/**/MessageQueue/**",
+    "custom/**/*Handler.php",
+    "custom/**/ScheduledTask/**",
+    "custom/**/*Loader.php",
+    "custom/**/Route/**"
+  ],
+  "rules": [
+    "Subscribers, handlers, tasks, loaders and routes: first read `rules/performance.json`.",
+    "OpenSearch is disabled: listing and search changes run on MySQL; extend them through `ProductListingCriteriaEvent` / `ProductSearchCriteriaEvent` so they keep working when OpenSearch is enabled.",
+    "The HTTP cache is on (TTL 7200 s): never put customer-specific data in cacheable responses; invalidate your cache tags with `CacheInvalidator` when your data changes.",
+    "Async messages and scheduled tasks need a running worker (`bin/console messenger:consume async low_priority`, `bin/console scheduled-task:run`); no worker is configured yet, so state this in the plugin README."
+  ],
+  "check": "`bin/console debug:event-dispatcher <event>` and `bin/console messenger:stats`",
+  "source": "rules/performance.json, PROJECT-FACTS.json (SHOPWARE_HTTP_CACHE_ENABLED=1, TTL 7200, SHOPWARE_ES_ENABLED=0, queue worker unverified)."
+}

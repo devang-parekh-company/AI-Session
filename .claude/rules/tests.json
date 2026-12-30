@@ -1,0 +1,15 @@
+{
+  "title": "Test rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "custom/**/tests/**",
+    "custom/**/phpunit.xml*"
+  ],
+  "rules": [
+    "Test work: first read `rules/testing.json`.",
+    "PHPUnit is not installed (0 Composer dev packages): installing it needs approval; until then report tests as \"not run\".",
+    "Integration tests use the database from `DATABASE_URL` with a `_test` suffix (`TestBootstrapper`); never point tests at the shop database."
+  ],
+  "check": "`vendor/bin/phpunit -c <plugin>/phpunit.xml.dist` (once installed)",
+  "source": "rules/testing.json, inventory 2026-12-15 (0 Composer dev packages), vendor/shopware/core/TestBootstrapper.php (_test suffix)."
+}

@@ -1,0 +1,732 @@
+{
+  "title": "Project Governance — Shopware 6 project `sw67162`",
+  "introduction": [
+    {
+      "properties": {
+        "Status": "Draft v0.1 — roles not yet assigned",
+        "Created": "2026-12-15",
+        "Document owner": "Technical Lead (to be assigned)",
+        "Review cycle": "Quarterly, and after every Shopware minor/major upgrade"
+      }
+    },
+    "This document defines who decides, who approves and how changes reach the shop. It sits above the technical documents and does not repeat them:",
+    {
+      "table": [
+        {
+          "document": "`GOVERNANCE.json` (this file)",
+          "answers": "Roles, decision rights, approvals, releases, access, AI use"
+        },
+        {
+          "document": "`PROJECT-FACTS.json`",
+          "answers": "What is installed and configured (versions, services, env variable names)"
+        },
+        {
+          "document": "`rules/` (index: `rules/rules-index.json`)",
+          "answers": "How code is written, tested and reviewed"
+        },
+        {
+          "document": "`CLAUDE.md`",
+          "answers": "How Claude Code works in this repository"
+        }
+      ]
+    },
+    "Precedence when documents conflict: legal/data-protection obligations → this file → `rules/` → `CLAUDE.md`. `PROJECT-FACTS.json` records facts; if it is wrong, fix it rather than overriding it. Conflicts are reported to the Technical Lead, who resolves them and updates the documents.",
+    "Items marked TBD are open decisions listed in §8."
+  ],
+  "sections": {
+    "currentState": {
+      "title": "1. Current state",
+      "number": "1",
+      "content": [
+        "Summary from `PROJECT-FACTS.json` (2026-12-15):",
+        {
+          "list": [
+            "Vanilla Shopware 6.7.16.2 (PHP 8.2.29, Symfony 7.4.26, MySQL 8.0.46) running locally on Apache at `http://localhost/sw67162/public`, `APP_ENV=prod`.",
+            "No custom plugins, apps or third-party plugins; no catalogue data; two sales channels (shop 1, Headless).",
+            "Not a git repository; no CI/CD; no staging or production environment documented.",
+            "No quality or test tooling installed."
+          ]
+        },
+        "Governance processes below that depend on missing infrastructure (repository, CI, staging) are marked [from setup]: they apply as soon as that infrastructure exists. Until then, the interim rules in each section apply."
+      ]
+    },
+    "rolesAndOwnership": {
+      "title": "2. Roles and ownership",
+      "number": "2",
+      "subsections": {
+        "roles": {
+          "title": "2.1 Roles",
+          "number": "2.1",
+          "content": [
+            {
+              "table": [
+                {
+                  "role": "Project Owner",
+                  "responsibilities": "Business goals, scope and priorities; budget; final approval of production releases and of anything affecting customers, legal or revenue",
+                  "assignedTo": "TBD"
+                },
+                {
+                  "role": "Technical Lead",
+                  "responsibilities": "Architecture, technical decisions, code review standard, approval of significant changes, owner of this document, `rules/` and `PROJECT-FACTS.json`",
+                  "assignedTo": "TBD"
+                },
+                {
+                  "role": "Developer",
+                  "responsibilities": "Implements tasks following `rules/`; self-review; writes tests; prepares releases",
+                  "assignedTo": "TBD"
+                },
+                {
+                  "role": "DevOps / Hosting",
+                  "responsibilities": "Servers, web server, database, backups, deployments, monitoring, secrets storage, access provisioning",
+                  "assignedTo": "TBD"
+                },
+                {
+                  "role": "Shop Manager",
+                  "responsibilities": "Shopware Administration: products, content, sales channels, payment/shipping configuration, admin users",
+                  "assignedTo": "TBD"
+                },
+                {
+                  "role": "Data Protection Contact",
+                  "responsibilities": "GDPR compliance, data-processing agreements, personal-data incidents",
+                  "assignedTo": "TBD"
+                }
+              ]
+            },
+            "One person may hold several roles. The Project Owner and Technical Lead roles must be assigned before any production launch. An AI coding assistant is a tool, not a role: it never holds approval rights, and the human who directs it is accountable for its output (see §6)."
+          ]
+        },
+        "ownershipOfAssets": {
+          "title": "2.2 Ownership of assets",
+          "number": "2.2",
+          "content": [
+            {
+              "table": [
+                {
+                  "asset": "Custom plugins (`custom/plugins/`, `custom/static-plugins/`), apps (`custom/apps/`), `src/`",
+                  "owner": "Technical Lead",
+                  "notes": "Currently empty"
+                },
+                {
+                  "asset": "Third-party / Store plugins",
+                  "owner": "Technical Lead (technical), Project Owner (licence/cost)",
+                  "notes": "None installed"
+                },
+                {
+                  "asset": "Shopware version and Composer dependencies (`composer.json`, `composer.lock`)",
+                  "owner": "Technical Lead",
+                  "notes": "Core pinned to `v6.7.16.2`"
+                },
+                {
+                  "asset": "Project configuration (`.env*`, `config/`, `compose*.yaml`, `.htaccess`)",
+                  "owner": "Technical Lead + DevOps",
+                  "notes": "Changes need approval (§3)"
+                },
+                {
+                  "asset": "Infrastructure (Apache, MySQL, OpenSearch, mail, workers, backups)",
+                  "owner": "DevOps / Hosting",
+                  "notes": ""
+                },
+                {
+                  "asset": "Shop configuration in the Administration (sales channels, payment, shipping, rules, flows)",
+                  "owner": "Shop Manager",
+                  "notes": ""
+                },
+                {
+                  "asset": "Catalogue, content, CMS, customer data",
+                  "owner": "Shop Manager (content), Data Protection Contact (personal data)",
+                  "notes": ""
+                },
+                {
+                  "asset": "`GOVERNANCE.json`, `rules/`, `PROJECT-FACTS.json`, `CLAUDE.md`",
+                  "owner": "Technical Lead",
+                  "notes": ""
+                }
+              ]
+            }
+          ]
+        },
+        "decisionRightsRACI": {
+          "title": "2.3 Decision rights (RACI)",
+          "number": "2.3",
+          "content": [
+            "R = responsible, A = accountable (approves), C = consulted, I = informed.",
+            {
+              "table": [
+                {
+                  "decision": "Feature scope and priority",
+                  "projectOwner": "A",
+                  "technicalLead": "C",
+                  "developer": "I",
+                  "devops": "I",
+                  "shopManager": "C"
+                },
+                {
+                  "decision": "Architecture / new custom plugin",
+                  "projectOwner": "I",
+                  "technicalLead": "A",
+                  "developer": "R",
+                  "devops": "C",
+                  "shopManager": "I"
+                },
+                {
+                  "decision": "Install a third-party plugin",
+                  "projectOwner": "A",
+                  "technicalLead": "R",
+                  "developer": "C",
+                  "devops": "C",
+                  "shopManager": "C"
+                },
+                {
+                  "decision": "Add / update Composer or npm dependency",
+                  "projectOwner": "I",
+                  "technicalLead": "A",
+                  "developer": "R",
+                  "devops": "I",
+                  "shopManager": "—"
+                },
+                {
+                  "decision": "Shopware patch update (6.7.x.y)",
+                  "projectOwner": "I",
+                  "technicalLead": "A",
+                  "developer": "R",
+                  "devops": "C",
+                  "shopManager": "I"
+                },
+                {
+                  "decision": "Shopware minor/major upgrade (6.8, …)",
+                  "projectOwner": "A",
+                  "technicalLead": "R",
+                  "developer": "R",
+                  "devops": "C",
+                  "shopManager": "C"
+                },
+                {
+                  "decision": "PHP / MySQL / server version change",
+                  "projectOwner": "I",
+                  "technicalLead": "A",
+                  "developer": "C",
+                  "devops": "R",
+                  "shopManager": "I"
+                },
+                {
+                  "decision": "Database migration (non-destructive)",
+                  "projectOwner": "—",
+                  "technicalLead": "A",
+                  "developer": "R",
+                  "devops": "I",
+                  "shopManager": "—"
+                },
+                {
+                  "decision": "Destructive migration or data deletion",
+                  "projectOwner": "A",
+                  "technicalLead": "R",
+                  "developer": "R",
+                  "devops": "C",
+                  "shopManager": "C"
+                },
+                {
+                  "decision": "Configuration / environment change",
+                  "projectOwner": "I",
+                  "technicalLead": "A",
+                  "developer": "R",
+                  "devops": "R",
+                  "shopManager": "I"
+                },
+                {
+                  "decision": "Production release",
+                  "projectOwner": "A",
+                  "technicalLead": "R",
+                  "developer": "R",
+                  "devops": "R",
+                  "shopManager": "I"
+                },
+                {
+                  "decision": "Rollback / hotfix in an incident",
+                  "projectOwner": "I",
+                  "technicalLead": "A",
+                  "developer": "R",
+                  "devops": "R",
+                  "shopManager": "I"
+                },
+                {
+                  "decision": "Admin user and access rights",
+                  "projectOwner": "I",
+                  "technicalLead": "C",
+                  "developer": "—",
+                  "devops": "R (server)",
+                  "shopManager": "A (admin)"
+                },
+                {
+                  "decision": "Changes to `GOVERNANCE.json` or `rules/`",
+                  "projectOwner": "C",
+                  "technicalLead": "A",
+                  "developer": "C",
+                  "devops": "C",
+                  "shopManager": "I"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "changeAndApprovalProcess": {
+      "title": "3. Change and approval process",
+      "number": "3",
+      "subsections": {
+        "changeClasses": {
+          "title": "3.1 Change classes",
+          "number": "3.1",
+          "content": [
+            {
+              "table": [
+                {
+                  "class": "Standard",
+                  "examples": "Bug fix or small feature inside an existing custom plugin; template/snippet change; tests; documentation",
+                  "requiredApproval": "Code review by a second person (or Technical Lead)"
+                },
+                {
+                  "class": "Significant",
+                  "examples": "New custom plugin; new entity or non-destructive migration; new Store/Admin API route; new scheduled task or queue handler; new dependency; new third-party plugin; configuration or `.env` change; Shopware patch update",
+                  "requiredApproval": "Technical Lead"
+                },
+                {
+                  "class": "Critical",
+                  "examples": "Destructive migration or data deletion; Shopware minor/major upgrade; PHP/database version change; change to payment, checkout, pricing or tax logic; change touching personal data; infrastructure or access change; enabling OpenSearch/Redis; exposing `/mcp` beyond localhost",
+                  "requiredApproval": "Technical Lead and Project Owner (plus Data Protection Contact for personal data)"
+                },
+                {
+                  "class": "Emergency",
+                  "examples": "Fix for a production outage or security incident",
+                  "requiredApproval": "Technical Lead may approve alone; Project Owner informed immediately; retrospective review within 2 working days"
+                }
+              ]
+            },
+            "When unsure, use the higher class."
+          ]
+        },
+        "changeWorkflow": {
+          "title": "3.2 Change workflow",
+          "number": "3.2",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 1,
+                  "text": "Request — ticket with goal, acceptance criteria and change class. (Ticket system: TBD.)"
+                },
+                {
+                  "id": 2,
+                  "text": "Analysis — check `PROJECT-FACTS.json` and the relevant `rules/` files; identify affected sales channels, plugins and data."
+                },
+                {
+                  "id": 3,
+                  "text": "Approval — obtain the approval for the change class before implementation of Significant/Critical changes."
+                },
+                {
+                  "id": 4,
+                  "text": "Implementation — follow `rules/` (Definition of Done in `rules/README.json`)."
+                },
+                {
+                  "id": 5,
+                  "text": "Review — per `rules/git-workflow.json`; the author never approves their own change."
+                },
+                {
+                  "id": 6,
+                  "text": "Release — per §4."
+                },
+                {
+                  "id": 7,
+                  "text": "Documentation — update `PROJECT-FACTS.json`, plugin `CHANGELOG.md` and, if rules changed, `rules/` and `rules/rules-index.json`."
+                }
+              ]
+            },
+            "Interim (no repository yet): changes are reviewed as file diffs before they are applied; the Technical Lead keeps a written change log (TBD location) until version control exists."
+          ]
+        },
+        "alwaysRequiresPriorApproval": {
+          "title": "3.3 Always requires prior approval",
+          "number": "3.3",
+          "content": [
+            "Regardless of class, nobody (human or AI) does the following without the approval named above:",
+            {
+              "list": [
+                "Modifying `vendor/`, Shopware core or generated output — not allowed at all.",
+                "Installing, updating or removing Composer/npm dependencies or plugins.",
+                "Changing `.env*`, `config/`, `compose*.yaml`, `.htaccess` or server configuration.",
+                "Running destructive migrations (`database:migrate-destructive`) or deleting data.",
+                "Changing access rights, credentials or exposed endpoints."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "releaseAndEnvironments": {
+      "title": "4. Release and environments",
+      "number": "4",
+      "subsections": {
+        "environments": {
+          "title": "4.1 Environments",
+          "number": "4.1",
+          "content": [
+            {
+              "table": [
+                {
+                  "environment": "Local",
+                  "status": "Exists: `/var/www/html/sw67162`, Apache + MySQL, `APP_ENV=prod`",
+                  "purpose": "Development and testing",
+                  "data": "Test data only"
+                },
+                {
+                  "environment": "Staging",
+                  "status": "TBD — not configured",
+                  "purpose": "Acceptance testing, upgrade rehearsal",
+                  "data": "Anonymised copy of production, never raw personal data"
+                },
+                {
+                  "environment": "Production",
+                  "status": "TBD — not configured",
+                  "purpose": "Live shop",
+                  "data": "Real customer data"
+                }
+              ]
+            },
+            "Rules:",
+            {
+              "list": [
+                "Code moves only Local → Staging → Production; no direct changes on production (except Emergency, documented afterwards).",
+                "Each environment has its own secrets (`APP_SECRET`, `INSTANCE_ID`, database credentials); they are never copied between environments or into documents.",
+                "Production must not be served with the web root at `/var/www/html` as on the local machine: its document root must be the project's `public/` folder, so that `CLAUDE.md`, `GOVERNANCE.json`, `PROJECT-FACTS.json` and `rules/` are not publicly reachable."
+              ]
+            }
+          ]
+        },
+        "releaseProcess": {
+          "title": "4.2 Release process [from setup]",
+          "number": "4.2",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 1,
+                  "text": "Release candidate built from the default branch with a version tag (plugins follow semantic versioning; see `rules/git-workflow.json`)."
+                },
+                {
+                  "id": 2,
+                  "text": "Quality gates passed (Definition of Done in `rules/README.json`; checks that cannot run are listed as not run)."
+                },
+                {
+                  "id": 3,
+                  "text": "Deployed to staging; smoke test of storefront (shop 1), Store API (Headless) and Administration; Shop Manager acceptance for visible changes."
+                },
+                {
+                  "id": 4,
+                  "text": "Project Owner approves the production release."
+                },
+                {
+                  "id": 5,
+                  "text": "Backup of database and `files/`/`public/media` taken and verified before deploying."
+                },
+                {
+                  "id": 6,
+                  "text": "Deploy: `composer install --no-dev`, `bin/console plugin:update` / `database:migrate`, theme compile, cache clear (exact procedure TBD with DevOps)."
+                },
+                {
+                  "id": 7,
+                  "text": "Post-release check and release notes to stakeholders."
+                }
+              ]
+            },
+            "`BLUE_GREEN_DEPLOYMENT=1` is effective: releases run non-destructive migrations first; `database:migrate-destructive` runs only in a later release, after the previous code version is fully retired, and only with Critical approval."
+          ]
+        },
+        "rollback": {
+          "title": "4.3 Rollback",
+          "number": "4.3",
+          "content": [
+            {
+              "list": [
+                "Every production release has a rollback plan before it starts: previous code version + the pre-release backup.",
+                "Because destructive migrations are deferred (above), rolling back code is possible without restoring the database in normal releases.",
+                "Rollback decision: Technical Lead (Project Owner informed)."
+              ]
+            }
+          ]
+        },
+        "shopwareAndPlatformUpgrades": {
+          "title": "4.4 Shopware and platform upgrades",
+          "number": "4.4",
+          "content": [
+            {
+              "table": [
+                {
+                  "upgrade": "Shopware patch (6.7.16.x → 6.7.y)",
+                  "class": "Significant",
+                  "requirements": "Changelog reviewed, all plugins tested on staging"
+                },
+                {
+                  "upgrade": "Shopware minor/major (e.g. 6.8)",
+                  "class": "Critical",
+                  "requirements": "Compatibility check of every plugin; remove use of `@deprecated tag:v6.8.0` APIs first; full staging rehearsal; rollback plan"
+                },
+                {
+                  "upgrade": "PHP version",
+                  "class": "Critical",
+                  "requirements": "Shopware 6.7.16.2 supports PHP 8.2–8.5; code currently targets 8.2 (`rules/php-coding-standards.json`); raising the minimum requires a rules update"
+                }
+              ]
+            },
+            "Security patches for Shopware and dependencies are assessed within 2 working days of publication (`composer audit`, Shopware security advisories) and applied as Emergency changes if actively exploited."
+          ]
+        },
+        "thirdPartyPluginIntake": {
+          "title": "4.5 Third-party plugin intake",
+          "number": "4.5",
+          "content": [
+            "A third-party or Store plugin is installed only after the Technical Lead checks: compatibility with the installed Shopware version, vendor maintenance and support, licence and cost (Project Owner), security record, data it processes (Data Protection Contact), performance impact, and an exit plan (how to uninstall without data loss)."
+          ]
+        }
+      }
+    },
+    "securityAccessAndDataProtection": {
+      "title": "5. Security, access and data protection",
+      "number": "5",
+      "subsections": {
+        "access": {
+          "title": "5.1 Access",
+          "number": "5.1",
+          "content": [
+            {
+              "table": [
+                {
+                  "access": "Shopware Administration users and ACL roles",
+                  "grantedBy": "Shop Manager",
+                  "principle": "Personal accounts only, least privilege, no shared logins"
+                },
+                {
+                  "access": "Admin API integrations",
+                  "grantedBy": "Technical Lead",
+                  "principle": "One integration per consumer, minimum scopes, documented owner"
+                },
+                {
+                  "access": "Server / SSH, database",
+                  "grantedBy": "DevOps",
+                  "principle": "Named accounts, key-based access, production access limited to DevOps and Technical Lead"
+                },
+                {
+                  "access": "Secrets (`.env.local`, credentials)",
+                  "grantedBy": "DevOps",
+                  "principle": "Stored in a secrets manager or the server only (TBD); never in documents, tickets, chat or version control"
+                }
+              ]
+            },
+            {
+              "list": [
+                "Access is reviewed quarterly and removed on the day a person leaves the project.",
+                "Default or Docker example passwords (e.g. in `compose.yaml`) are never used outside local development."
+              ]
+            }
+          ]
+        },
+        "exposedEndpoints": {
+          "title": "5.2 Exposed endpoints",
+          "number": "5.2",
+          "content": [
+            {
+              "list": [
+                "The Symfony MCP server at `/mcp` (`registry: '*'`) stays localhost-only; any wider exposure is a Critical change.",
+                "Local finding: Apache serves `/var/www/html`, so project documents are reachable over HTTP on this machine (see §4.1 for production)."
+              ]
+            }
+          ]
+        },
+        "incidents": {
+          "title": "5.3 Incidents",
+          "number": "5.3",
+          "content": [
+            {
+              "steps": [
+                {
+                  "id": 1,
+                  "text": "Anyone noticing a security incident, data leak or outage informs the Technical Lead immediately (contact channel TBD)."
+                },
+                {
+                  "id": 2,
+                  "text": "Technical Lead classifies severity and leads the response; DevOps contains (e.g. maintenance mode, rotate credentials)."
+                },
+                {
+                  "id": 3,
+                  "text": "Personal-data incidents go to the Data Protection Contact at once; GDPR requires notification of the supervisory authority within 72 hours where applicable."
+                },
+                {
+                  "id": 4,
+                  "text": "After resolution: root-cause analysis, fixes tracked as changes, lessons added to `rules/` if relevant."
+                }
+              ]
+            }
+          ]
+        },
+        "dataProtection": {
+          "title": "5.4 Data protection",
+          "number": "5.4",
+          "content": [
+            {
+              "list": [
+                "Personal data is processed only for documented purposes; new processing (plugins, integrations, tracking) needs Data Protection Contact approval.",
+                "Production personal data is never copied to local or staging environments unanonymised.",
+                "Technical rules: `rules/security.json`."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "aiCodingAssistants": {
+      "title": "6. AI coding assistants",
+      "number": "6",
+      "content": [
+        "AI assistants (e.g. Claude Code) may be used for analysis, implementation, tests and documentation under these conditions:",
+        {
+          "steps": [
+            {
+              "id": 1,
+              "text": "They work under `CLAUDE.md`, `rules/ai-development-workflow.json` and this document."
+            },
+            {
+              "id": 2,
+              "text": "They act only on behalf of a named human, who reviews and is accountable for every change they make."
+            },
+            {
+              "id": 3,
+              "text": "They never approve changes, deploy to staging/production, or act on production systems."
+            },
+            {
+              "id": 4,
+              "text": "Everything in §3.3 requires explicit human approval in the session, whatever the assistant's permission settings."
+            },
+            {
+              "id": 5,
+              "text": "They never read out, store or transmit secrets or personal data, and do not send project data to external services without approval."
+            },
+            {
+              "id": 6,
+              "text": "They report what they changed and which checks actually ran; unverified claims are treated as not done."
+            },
+            {
+              "id": 7,
+              "text": "AI-written code follows the same review and approval classes as human-written code."
+            }
+          ]
+        }
+      ]
+    },
+    "documentationGovernance": {
+      "title": "7. Documentation governance",
+      "number": "7",
+      "content": [
+        {
+          "table": [
+            {
+              "document": "`GOVERNANCE.json`",
+              "owner": "Technical Lead (Project Owner approves)",
+              "updateWhen": "Roles, processes or environments change; quarterly review"
+            },
+            {
+              "document": "`PROJECT-FACTS.json`",
+              "owner": "Technical Lead",
+              "updateWhen": "Versions, plugins, services, env variables or infrastructure change (update `meta.lastAnalysed`)"
+            },
+            {
+              "document": "`rules/*.json` + `rules/rules-index.json`",
+              "owner": "Technical Lead",
+              "updateWhen": "Standards change; after incidents or upgrades; index updated in the same change"
+            },
+            {
+              "document": "`CLAUDE.md`",
+              "owner": "Technical Lead",
+              "updateWhen": "Commands, architecture or rule locations change"
+            },
+            {
+              "document": "Plugin `README.md` / `CHANGELOG.md`",
+              "owner": "Developer",
+              "updateWhen": "Every plugin release"
+            }
+          ]
+        },
+        "All documents must remain free of secrets: on the local machine they are reachable over HTTP."
+      ]
+    },
+    "openDecisions": {
+      "title": "8. Open decisions",
+      "number": "8",
+      "content": [
+        {
+          "table": [
+            {
+              "section": "1",
+              "decision": "Assign people to all roles in §2.1",
+              "owner": "Project Owner"
+            },
+            {
+              "section": "2",
+              "decision": "Create a git repository, hosting platform and default branch protection",
+              "owner": "Technical Lead"
+            },
+            {
+              "section": "3",
+              "decision": "Choose ticket system and change-log location",
+              "owner": "Project Owner + Technical Lead"
+            },
+            {
+              "section": "4",
+              "decision": "Set up staging and production environments, deployment method and backup policy",
+              "owner": "DevOps"
+            },
+            {
+              "section": "5",
+              "decision": "Set up CI with the quality gates from `rules/code-quality.json` (requires installing dev tools)",
+              "owner": "Technical Lead"
+            },
+            {
+              "section": "6",
+              "decision": "Choose a secrets-management solution",
+              "owner": "DevOps"
+            },
+            {
+              "section": "7",
+              "decision": "Define incident contact channel and on-call",
+              "owner": "Project Owner"
+            },
+            {
+              "section": "8",
+              "decision": "Decide on OpenSearch, Redis, queue worker/cron and mailer setup for production",
+              "owner": "Technical Lead + DevOps"
+            },
+            {
+              "section": "9",
+              "decision": "Upgrade npm to ≥ 11.8.0 for storefront builds",
+              "owner": "DevOps"
+            }
+          ]
+        }
+      ]
+    },
+    "documentHistory": {
+      "title": "9. Document history",
+      "number": "9",
+      "content": [
+        {
+          "table": [
+            {
+              "version": "0.1",
+              "date": "2026-12-15",
+              "change": "Initial draft",
+              "approvedBy": "Pending"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

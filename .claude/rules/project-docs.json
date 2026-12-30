@@ -1,0 +1,21 @@
+{
+  "title": "Project documentation rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "rules/**",
+    ".claude/rules/**",
+    "PROJECT-FACTS.json",
+    "GOVERNANCE.json",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "rules": [
+    "After creating, changing, renaming or removing a file in `rules/` or `.claude/rules/`, update `rules/rules-index.json` (exact filename key for `rules/`, `.claude/rules/<name>.json` key for pointers; 15–30 word description of the actual content) and the table in `CLAUDE.md` in the same change.",
+    "After changing `PROJECT-FACTS.json`, update `meta.lastAnalysed`.",
+    "Never put secrets, credentials or customer data in these files: they are reachable over HTTP (Apache document root is `/var/www/html`).",
+    "`/var/www/html/After/PROJECT-FACTS.json` is an outdated copy; edit only the one in this project.",
+    "Pointers in `.claude/rules/` are JSON like the other rules; do not create Markdown files there."
+  ],
+  "check": "`python3 -m json.tool <file> >/dev/null` (also run by the post-edit hook)",
+  "source": "chat 2026-12-15 (developer replaced project-fact.md, rules/*.md and GOVERNANCE.md with JSON), rules/README.json \"Rules index\", CLAUDE.md."
+}

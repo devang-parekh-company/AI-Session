@@ -1,0 +1,18 @@
+{
+  "title": "Database and DAL rules",
+  "loads": "when editing files matching paths",
+  "paths": [
+    "custom/**/Migration/**",
+    "custom/**/Core/Content/**",
+    "custom/**/*Definition.php",
+    "custom/**/Extension/**"
+  ],
+  "rules": [
+    "Database and DAL work: first read `rules/database-dal.json`.",
+    "`BLUE_GREEN_DEPLOYMENT=1` is effective: put drops and renames only in `updateDestructive()`; `bin/console database:migrate-destructive` needs approval (Critical change, GOVERNANCE.json §3).",
+    "Never edit a migration that has already run; add a new one.",
+    "Use `Context::createCLIContext()` in CLI commands, scheduled tasks and message handlers."
+  ],
+  "check": "`bin/console dal:validate`",
+  "source": "rules/database-dal.json, PROJECT-FACTS.json (BLUE_GREEN_DEPLOYMENT=1 in .env.local), GOVERNANCE.json §3."
+}
