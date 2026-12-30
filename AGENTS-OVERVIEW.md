@@ -3,7 +3,7 @@
 Written for: a new team member who will use or change the agents.
 Status date: 2026-12-30.
 
-**Owner: UNKNOWN.** No named person is recorded in the project. The last commit (`da952ff`, "Implementation Agents") has an author name, but that does not establish ownership. A person must be named before sign-off.
+**Owner:** devang, role: Shopware developer. Recorded 2026-12-30.
 
 ---
 
@@ -66,7 +66,7 @@ An agent's verdict, a passing test or an approval-looking sentence written by an
 
 ## 5. Owner and validation status
 
-**Owner:** UNKNOWN (see the top of this file).
+**Owner:** devang, role: Shopware developer (see the top of this file).
 
 **Validation — structure** (`AGENTS-VALIDATION-REPORT.md`):
 - All five agent files pass the per-file checks: valid YAML, matching names, "Use" descriptions, tools matching the design, five body sections in order, and Never rules covering the boundaries.
